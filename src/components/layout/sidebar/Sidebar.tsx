@@ -276,7 +276,7 @@ export default function Sidebar({ isOpen, onToggle }: SidebarProps) {
       <div className="border-t border-gray-200 p-3 bg-gray-50/50">
         <div className="flex items-center gap-2">
           <span className="flex h-2 w-2 rounded-full bg-emerald-500" />
-          <span className="text-xs text-gray-600 font-medium truncate">System Online &bull; Supabase</span>
+          <span className="text-xs text-gray-600 font-medium truncate">System Online &bull;</span>
         </div>
       </div>
     </div>
