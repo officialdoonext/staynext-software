@@ -287,7 +287,7 @@ export default function MobileBottomNav({ moreOpen, onMoreOpenChange }: MobileBo
             href="/dashboard"
             onClick={closeAllOverlays}
             className={cn(
-              'flex flex-col items-center justify-center h-full gap-1 text-[11px] font-medium transition-colors cursor-pointer',
+              'flex flex-col items-center justify-center h-full gap-1 text-[10px] font-medium transition-colors cursor-pointer',
               isDashboardActive && !requestsSheetOpen && !moreOpen
                 ? 'text-[#1868DB]'
                 : 'text-gray-500 hover:text-gray-900'
@@ -299,7 +299,7 @@ export default function MobileBottomNav({ moreOpen, onMoreOpenChange }: MobileBo
                 isDashboardActive && !requestsSheetOpen && !moreOpen && 'scale-105'
               )}
             />
-            <span className="leading-none truncate max-w-full px-1">Dashboard</span>
+            <span className="leading-none truncate max-w-full px-0.5">Dashboard</span>
           </Link>
 
           {/* Left 2: Calendar View */}
@@ -307,7 +307,7 @@ export default function MobileBottomNav({ moreOpen, onMoreOpenChange }: MobileBo
             href="/reservations/calendar"
             onClick={closeAllOverlays}
             className={cn(
-              'flex flex-col items-center justify-center h-full gap-1 text-[11px] font-medium transition-colors cursor-pointer',
+              'flex flex-col items-center justify-center h-full gap-1 text-[10px] font-medium transition-colors cursor-pointer',
               isCalendarActive && !requestsSheetOpen && !moreOpen
                 ? 'text-[#1868DB]'
                 : 'text-gray-500 hover:text-gray-900'
@@ -319,7 +319,7 @@ export default function MobileBottomNav({ moreOpen, onMoreOpenChange }: MobileBo
                 isCalendarActive && !requestsSheetOpen && !moreOpen && 'scale-105'
               )}
             />
-            <span className="leading-none truncate max-w-full px-1">Calendar</span>
+            <span className="leading-none truncate max-w-full px-0.5">Calendar</span>
           </Link>
 
           {/* Center Floating Plus Button: New Reservation */}
@@ -345,7 +345,7 @@ export default function MobileBottomNav({ moreOpen, onMoreOpenChange }: MobileBo
                 isNewReservationActive ? 'text-[#1868DB]' : 'text-gray-700'
               )}
             >
-              Reserve
+              Book
             </span>
           </Link>
 
@@ -355,7 +355,7 @@ export default function MobileBottomNav({ moreOpen, onMoreOpenChange }: MobileBo
             onClick={() => void handleOpenRequests()}
             aria-expanded={requestsSheetOpen}
             className={cn(
-              'flex flex-col items-center justify-center h-full gap-1 text-[11px] font-medium transition-colors cursor-pointer focus:outline-none',
+              'flex flex-col items-center justify-center h-full gap-1 text-[10px] font-medium transition-colors cursor-pointer focus:outline-none',
               requestsSheetOpen || (isRequestsRouteActive && !moreOpen)
                 ? 'text-[#1868DB]'
                 : 'text-gray-500 hover:text-gray-900'
@@ -367,7 +367,7 @@ export default function MobileBottomNav({ moreOpen, onMoreOpenChange }: MobileBo
                 (requestsSheetOpen || (isRequestsRouteActive && !moreOpen)) && 'scale-105'
               )}
             />
-            <span className="leading-none truncate max-w-full px-1">Requests</span>
+            <span className="leading-none truncate max-w-full px-0.5">Requests</span>
           </button>
 
           {/* Right 2: More (Full-screen app menu modal) */}
@@ -376,12 +376,12 @@ export default function MobileBottomNav({ moreOpen, onMoreOpenChange }: MobileBo
             onClick={handleOpenMore}
             aria-expanded={moreOpen}
             className={cn(
-              'flex flex-col items-center justify-center h-full gap-1 text-[11px] font-medium transition-colors cursor-pointer focus:outline-none',
+              'flex flex-col items-center justify-center h-full gap-1 text-[10px] font-medium transition-colors cursor-pointer focus:outline-none',
               moreOpen ? 'text-[#1868DB]' : 'text-gray-500 hover:text-gray-900'
             )}
           >
             <Menu className={cn('h-5 w-5 transition-transform', moreOpen && 'scale-105')} />
-            <span className="leading-none truncate max-w-full px-1">More</span>
+            <span className="leading-none truncate max-w-full px-0.5">More</span>
           </button>
         </div>
       </nav>

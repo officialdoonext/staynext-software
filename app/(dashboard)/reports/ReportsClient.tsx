@@ -68,14 +68,15 @@ export function ReportsClient({ report, propertyId }: ReportsClientProps) {
             Real-time RevPAR, ADR, occupancy yield, P&amp;L margins, and financial audit reports.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button
             size="sm"
             onClick={handleExportCSV}
             className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
           >
             <Download className="h-4 w-4 mr-1.5" />
-            Export Executive Report
+            <span className="sm:hidden">Export</span>
+            <span className="hidden sm:inline">Export Executive Report</span>
           </Button>
         </div>
       </div>

@@ -112,7 +112,7 @@ export default function PropertiesListClient({ initialProperties, propertyStats 
             Manage your hotel branches, buildings, floors, facilities, and property settings.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button
             variant="outline"
             size="sm"
@@ -120,7 +120,8 @@ export default function PropertiesListClient({ initialProperties, propertyStats 
             className="text-xs h-9 rounded-md cursor-pointer border-gray-200"
           >
             <Download className="h-3.5 w-3.5 mr-1.5 text-gray-500" />
-            Export CSV
+            <span className="sm:hidden">Export</span>
+            <span className="hidden sm:inline">Export CSV</span>
           </Button>
           {propertyStats && !propertyStats.canAdd ? (
             <Button
@@ -129,13 +130,15 @@ export default function PropertiesListClient({ initialProperties, propertyStats 
               className="bg-gray-100 text-gray-400 text-xs h-9 font-medium rounded-md cursor-not-allowed border border-gray-200"
             >
               <Plus className="h-4 w-4 mr-1.5" />
-              Limit Reached ({propertyStats.allowedCount}/{propertyStats.allowedCount})
+              <span className="sm:hidden">Limit ({propertyStats.allowedCount}/{propertyStats.allowedCount})</span>
+              <span className="hidden sm:inline">Limit Reached ({propertyStats.allowedCount}/{propertyStats.allowedCount})</span>
             </Button>
           ) : (
             <Link href="/properties/new">
               <Button className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 font-medium rounded-md cursor-pointer">
                 <Plus className="h-4 w-4 mr-1.5" />
-                Add Property
+                <span className="sm:hidden">New</span>
+                <span className="hidden sm:inline">Add Property</span>
               </Button>
             </Link>
           )}

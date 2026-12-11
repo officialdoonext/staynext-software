@@ -185,14 +185,16 @@ export default function MaintenanceClient({
               className="border-[#BFDBFE] text-[#1868DB] hover:bg-[#EFF6FF] text-xs h-9 font-medium rounded-md cursor-pointer"
             >
               <Wrench className="h-4 w-4 mr-1.5 text-[#1868DB]" />
-              Maintenance Types
+              <span className="sm:hidden">Types</span>
+              <span className="hidden sm:inline">Maintenance Types</span>
             </Button>
           </Link>
 
           <Link href="/maintenance/new">
             <Button size="sm" className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 font-medium rounded-md cursor-pointer">
               <Plus className="h-4 w-4 mr-1.5" />
-              Log Work Order
+              <span className="sm:hidden">Log Issue</span>
+              <span className="hidden sm:inline">Log Work Order</span>
             </Button>
           </Link>
         </div>

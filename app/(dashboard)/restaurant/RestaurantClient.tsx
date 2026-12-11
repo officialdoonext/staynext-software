@@ -229,25 +229,29 @@ export function RestaurantClient({
           <Link href="/restaurant/food-requests">
             <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium border-[#BFDBFE] text-[#1868DB] hover:bg-[#EFF6FF]">
               <UtensilsCrossed className="h-4 w-4 mr-1.5" />
-              Food Requests (QR)
+              <span className="sm:hidden">Requests</span>
+              <span className="hidden sm:inline">Food Requests (QR)</span>
             </Button>
           </Link>
           <Link href="/restaurant/tables">
             <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium">
               <LayoutGrid className="h-4 w-4 mr-1.5 text-[#1868DB]" />
-              Tables Layout
+              <span className="sm:hidden">Tables</span>
+              <span className="hidden sm:inline">Tables Layout</span>
             </Button>
           </Link>
           <Link href="/restaurant/menu">
             <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium">
               <MenuSquare className="h-4 w-4 mr-1.5 text-[#1868DB]" />
-              Menu Catalog
+              <span className="sm:hidden">Menu</span>
+              <span className="hidden sm:inline">Menu Catalog</span>
             </Button>
           </Link>
           <Link href="/restaurant/reports">
             <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium">
               <FileBarChart className="h-4 w-4 mr-1.5 text-[#1868DB]" />
-              F&amp;B Sales
+              <span className="sm:hidden">Sales</span>
+              <span className="hidden sm:inline">F&amp;B Sales</span>
             </Button>
           </Link>
           <Button
@@ -256,7 +260,8 @@ export function RestaurantClient({
             className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
           >
             <Plus className="h-4 w-4 mr-1.5" />
-            New POS Order
+            <span className="sm:hidden">New KOT</span>
+            <span className="hidden sm:inline">New POS Order</span>
           </Button>
         </div>
       </div>

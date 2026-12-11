@@ -197,7 +197,8 @@ export default function RoomsListClient({
           <Link href="/rooms/buildings">
             <Button variant="outline" size="sm" className="text-xs h-9 rounded-md cursor-pointer border-gray-200">
               <Building2 className="h-3.5 w-3.5 mr-1.5 text-gray-500" />
-              Blocks &amp; Wings
+              <span className="sm:hidden">Wings</span>
+              <span className="hidden sm:inline">Blocks &amp; Wings</span>
             </Button>
           </Link>
 
@@ -210,21 +211,24 @@ export default function RoomsListClient({
 
           <Link href="/rooms/types">
             <Button variant="outline" size="sm" className="text-xs h-9 rounded-md cursor-pointer border-gray-200">
-              Room Categories
+              <span className="sm:hidden">Types</span>
+              <span className="hidden sm:inline">Room Categories</span>
             </Button>
           </Link>
 
           <Link href="/rooms/blocking">
             <Button variant="outline" size="sm" className="text-xs h-9 rounded-md cursor-pointer border-gray-200">
               <Ban className="h-3.5 w-3.5 mr-1.5 text-gray-500" />
-              Room Blocking
+              <span className="sm:hidden">Block</span>
+              <span className="hidden sm:inline">Room Blocking</span>
             </Button>
           </Link>
 
           <Link href="/rooms/qr-codes">
             <Button variant="outline" size="sm" className="text-xs h-9 rounded-md cursor-pointer border-[#BFDBFE] text-[#1868DB] hover:bg-[#EFF6FF]">
               <QrCode className="h-3.5 w-3.5 mr-1.5" />
-              QR Codes
+              <span className="sm:hidden">QR</span>
+              <span className="hidden sm:inline">QR Codes</span>
             </Button>
           </Link>
 
@@ -235,13 +239,15 @@ export default function RoomsListClient({
             className="text-xs h-9 rounded-md cursor-pointer border-[#BFDBFE] text-[#1868DB] hover:bg-[#EFF6FF] font-medium"
           >
             <Upload className="h-3.5 w-3.5 mr-1.5" />
-            Bulk Upload
+            <span className="sm:hidden">Upload</span>
+            <span className="hidden sm:inline">Bulk Upload</span>
           </Button>
 
           <Link href="/rooms/new">
             <Button className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 font-medium rounded-md cursor-pointer">
               <Plus className="h-4 w-4 mr-1.5" />
-              Add Room
+              <span className="sm:hidden">Add</span>
+              <span className="hidden sm:inline">Add Room</span>
             </Button>
           </Link>
         </div>

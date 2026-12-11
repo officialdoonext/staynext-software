@@ -223,11 +223,12 @@ export default function ReservationsListClient({
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Link href="/reservations/calendar">
             <Button variant="outline" size="sm" className="text-xs h-9 rounded-md cursor-pointer border-gray-200">
               <Calendar className="h-3.5 w-3.5 mr-1.5 text-gray-500" />
-              Stay Calendar View
+              <span className="sm:hidden">Calendar</span>
+              <span className="hidden sm:inline">Stay Calendar View</span>
             </Button>
           </Link>
 
@@ -238,13 +239,15 @@ export default function ReservationsListClient({
             className="text-xs h-9 rounded-md cursor-pointer border-gray-200"
           >
             <Download className="h-3.5 w-3.5 mr-1.5 text-gray-500" />
-            Export CSV
+            <span className="sm:hidden">Export</span>
+            <span className="hidden sm:inline">Export CSV</span>
           </Button>
 
           <Link href="/reservations/new">
             <Button className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 font-medium rounded-md cursor-pointer">
               <Plus className="h-4 w-4 mr-1.5" />
-              Create Reservation
+              <span className="sm:hidden">Book</span>
+              <span className="hidden sm:inline">Create Reservation</span>
             </Button>
           </Link>
         </div>
