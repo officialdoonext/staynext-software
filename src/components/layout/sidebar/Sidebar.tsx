@@ -24,7 +24,6 @@ import {
   Settings,
   ChevronDown,
   ChevronRight,
-  Hotel,
   X,
   PanelLeftClose,
   PanelLeftOpen,
@@ -158,18 +157,13 @@ export default function Sidebar({ isOpen, mobileOpen, onMobileClose, onToggle }:
     <div className="flex h-full flex-col bg-white select-none" style={{borderRight: '1px solid lightgray'}}>
       {/* Brand Header */}
       <div className="flex h-16 items-center justify-between px-4 border-b border-gray-200 bg-white">
-        <Link href="/dashboard" className="flex items-center gap-3 cursor-pointer">
-          <div className="flex h-9 w-9 items-center justify-center rounded-md bg-[#1868DB] text-white shadow-sm">
-            <Hotel className="h-5 w-5" />
-          </div>
-          <div className="flex flex-col">
-            <span className="text-base font-semibold tracking-tight text-gray-900 leading-none">
-              STAYNEXT
-            </span>
-            <span className="text-[10px] font-medium uppercase tracking-wider text-[#1868DB] mt-0.5">
-              Hotel &amp; Resort SaaS
-            </span>
-          </div>
+        <Link href="/dashboard" className="flex items-center cursor-pointer min-w-0">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/headerlogo.png"
+            alt="StayNext"
+            className="h-9 w-auto max-w-[170px] object-contain"
+          />
         </Link>
         <div className="flex items-center gap-1">
           {/* Desktop Collapse Button */}
@@ -307,9 +301,12 @@ export default function Sidebar({ isOpen, mobileOpen, onMobileClose, onToggle }:
       {/* Brand Header (Icon Only) */}
       <div className="flex h-16 w-full items-center justify-center border-b border-gray-200 bg-white relative">
         <Link href="/dashboard" className="cursor-pointer" title="STAYNEXT Dashboard">
-          <div className="flex h-9 w-9 items-center justify-center rounded-md bg-[#1868DB] text-white shadow-sm hover:scale-105 transition-transform">
-            <Hotel className="h-5 w-5" />
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/appicon.png"
+            alt="StayNext App Icon"
+            className="h-9 w-9 rounded-md object-contain shadow-2xs hover:scale-105 transition-transform"
+          />
         </Link>
       </div>
 

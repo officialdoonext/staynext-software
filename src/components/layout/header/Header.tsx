@@ -9,7 +9,7 @@ import {
   ChevronRight,
   PanelLeftClose,
   PanelLeftOpen,
-  Hotel,
+  RefreshCw,
 } from 'lucide-react'
 import PropertySelector from './PropertySelector'
 import NotificationPanel from './NotificationPanel'
@@ -33,6 +33,26 @@ export default function Header({
 }: HeaderProps) {
   const pathname = usePathname()
   const [searchOpen, setSearchOpen] = useState(false)
+  const [isReloading, setIsReloading] = useState(false)
+
+  const handleReloadPage = async () => {
+    if (isReloading) return
+    setIsReloading(true)
+    try {
+      if ('serviceWorker' in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration()
+        if (reg) {
+          await Promise.race([
+            reg.update(),
+            new Promise((resolve) => setTimeout(resolve, 400)),
+          ]).catch(() => {})
+        }
+      }
+    } catch {
+      // Ignore service worker lookup errors
+    }
+    window.location.reload()
+  }
 
   // Generate breadcrumb path segments
   const pathSegments = pathname.split('/').filter(Boolean)
@@ -76,6 +96,28 @@ export default function Header({
               <PanelLeftOpen className="h-4 w-4 text-[#1868DB]" />
             )}
           </button>
+
+          {/* Mobile Header Brand Logo */}
+          <Link href="/dashboard" className="md:hidden shrink-0 flex items-center cursor-pointer mr-1">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/headerlogo.png"
+              alt="StayNext"
+              className="h-7 w-auto max-w-[130px] object-contain"
+            />
+          </Link>
+
+          {/* Desktop Brand Logo when Sidebar is Collapsed */}
+          {!sidebarOpen && (
+            <Link href="/dashboard" className="hidden md:flex shrink-0 items-center cursor-pointer mr-1">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/headerlogo.png"
+                alt="StayNext"
+                className="h-7 w-auto max-w-[130px] object-contain"
+              />
+            </Link>
+          )}
 
           {/* Breadcrumbs */}
           <nav className="hidden sm:flex items-center gap-1.5 text-xs text-gray-500 font-medium truncate ml-1">
@@ -135,6 +177,18 @@ export default function Header({
 
           {/* Notification Bell */}
           <NotificationPanel />
+
+          {/* Reload Page Button */}
+          <button
+            type="button"
+            onClick={handleReloadPage}
+            disabled={isReloading}
+            title="Reload page"
+            aria-label="Reload page"
+            className="p-2 text-gray-500 hover:text-[#1868DB] hover:bg-[#EFF6FF] border border-transparent hover:border-[#BFDBFE] rounded-md transition-colors focus:outline-none cursor-pointer disabled:opacity-60"
+          >
+            <RefreshCw className={cn('h-4 w-4', isReloading && 'animate-spin text-[#1868DB]')} />
+          </button>
 
           <div className="h-6 w-px bg-gray-200 hidden sm:block" />
 

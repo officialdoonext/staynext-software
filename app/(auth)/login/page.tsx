@@ -1,6 +1,6 @@
 import { Metadata } from "next"
 import AuthForm from "@/components/forms/AuthForm"
-import { Building2 } from "lucide-react"
+import { PwaInstallButton } from "@/components/pwa/PwaInstallButton"
 import { Suspense } from "react"
 
 export const metadata: Metadata = {
@@ -12,9 +12,12 @@ export default function LoginPage() {
     <div className="bg-white border border-gray-200 rounded-md shadow-sm p-6 sm:p-8 max-w-md w-full mx-auto">
       <div className="text-center mb-6">
         <div className="flex justify-center mb-3">
-          <div className="w-12 h-12 bg-[#1868DB] rounded-md flex items-center justify-center shadow-md shadow-[#1868DB]/10">
-            <Building2 className="h-6 w-6 text-white" />
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/headerlogo.png"
+            alt="StayNext"
+            className="h-10 w-auto max-w-[200px] object-contain"
+          />
         </div>
         <h1 className="text-xl font-medium text-gray-900">StayNext Multi-Tenant Portal</h1>
         <p className="text-gray-500 text-xs mt-1">
@@ -25,6 +28,8 @@ export default function LoginPage() {
       <Suspense fallback={<div className="h-48 flex items-center justify-center text-xs text-gray-400">Loading portal...</div>}>
         <AuthForm initialTab="signin" />
       </Suspense>
+
+      <PwaInstallButton />
     </div>
   )
 }
