@@ -24,7 +24,6 @@ import {
   Settings,
   ChevronDown,
   ChevronRight,
-  X,
   PanelLeftClose,
   PanelLeftOpen,
   LucideIcon,
@@ -36,8 +35,8 @@ import { cn } from '@/lib/utils'
 
 interface SidebarProps {
   isOpen: boolean
-  mobileOpen: boolean
-  onMobileClose: () => void
+  mobileOpen?: boolean
+  onMobileClose?: () => void
   onToggle?: () => void
 }
 
@@ -71,7 +70,7 @@ const iconMap: Record<string, LucideIcon> = {
   ShieldCheck,
 }
 
-export default function Sidebar({ isOpen, mobileOpen, onMobileClose, onToggle }: SidebarProps) {
+export default function Sidebar({ isOpen, onToggle }: SidebarProps) {
   const pathname = usePathname()
 
   // Requirement 3: By default, open ALL accordions across the sidebar (skipping hidden ones)
@@ -176,18 +175,6 @@ export default function Sidebar({ isOpen, mobileOpen, onMobileClose, onToggle }:
               aria-label="Collapse Sidebar"
             >
               <PanelLeftClose className="h-5 w-5" />
-            </button>
-          )}
-
-          {/* Mobile Close Button */}
-          {mobileOpen && (
-            <button
-              type="button"
-              onClick={onMobileClose}
-              className="md:hidden p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-md cursor-pointer"
-              aria-label="Close Mobile Sidebar"
-            >
-              <X className="h-5 w-5" />
             </button>
           )}
         </div>
@@ -462,24 +449,6 @@ export default function Sidebar({ isOpen, mobileOpen, onMobileClose, onToggle }:
           )}
         </div>
       )}
-
-      {/* Mobile Drawer Overlay */}
-      {mobileOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-black/40 md:hidden backdrop-blur-xs cursor-pointer"
-          onClick={onMobileClose}
-        />
-      )}
-
-      {/* Mobile Drawer */}
-      <div
-        className={cn(
-          "fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-xl transition-transform duration-300 ease-in-out md:hidden",
-          mobileOpen ? "translate-x-0" : "-translate-x-full"
-        )}
-      >
-        {fullSidebarContent}
-      </div>
     </>
   )
 }
