@@ -1,4 +1,5 @@
 import React from 'react'
+import { resolveAuthContext } from '@/services/tenant.service'
 import { getRoomTypes } from '@/services/room.service'
 import { getProperties } from '@/services/property.service'
 import RoomTypesClient from '@/components/rooms/RoomTypesClient'
@@ -9,7 +10,8 @@ import { Button } from '@/components/ui/button'
 export const metadata = { title: 'Room Categories & Pricing | StayNext' }
 
 export default async function RoomTypesPage() {
-  const properties = await getProperties()
+  const ctx = await resolveAuthContext()
+  const properties = await getProperties(undefined, undefined, undefined, ctx?.tenantId)
   const primaryProp = properties[0]
 
   if (!primaryProp) {
@@ -29,7 +31,7 @@ export default async function RoomTypesPage() {
     )
   }
 
-  const roomTypes = await getRoomTypes(primaryProp.id)
+  const roomTypes = await getRoomTypes(primaryProp.id, ctx?.allowedPropertyIds)
 
   return (
     <RoomTypesClient

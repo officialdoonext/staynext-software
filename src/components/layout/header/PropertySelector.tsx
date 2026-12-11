@@ -10,7 +10,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { createClient } from '@/lib/supabase/client'
 import { getProperties } from '@/services/property.service'
 import { cn } from '@/lib/utils'
 
@@ -38,10 +37,7 @@ export default function PropertySelector() {
   useEffect(() => {
     async function loadProperties() {
       try {
-        const supabase = createClient()
-        const { data: { user } } = await supabase.auth.getUser()
-
-        // 1. Fetch properties assigned strictly to this tenant via secure server action
+        // Fetch properties assigned strictly to this tenant via secure server action
         const data = await getProperties()
 
         if (data && data.length > 0) {
@@ -55,11 +51,9 @@ export default function PropertySelector() {
           return
         }
 
-        // Fallback to user metadata property name if database has no entries
-        const propName = user?.user_metadata?.property_name || 'My Property'
         const defaultProp: Property = {
           id: 'primary',
-          name: propName,
+          name: 'My Property',
           type: 'Primary Property',
         }
         setProperties([defaultProp])

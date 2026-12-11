@@ -1,4 +1,5 @@
 import React from 'react'
+import { resolveAuthContext } from '@/services/tenant.service'
 import { getProperties } from '@/services/property.service'
 import { getRoomTypes, getRooms } from '@/services/room.service'
 import ReservationForm from '@/components/forms/ReservationForm'
@@ -9,7 +10,8 @@ import { Button } from '@/components/ui/button'
 export const metadata = { title: 'New Reservation | StayNext' }
 
 export default async function NewReservationPage() {
-  const properties = await getProperties()
+  const ctx = await resolveAuthContext()
+  const properties = await getProperties(undefined, undefined, undefined, ctx?.tenantId)
   const primaryProp = properties[0]
 
   if (!primaryProp) {
@@ -30,8 +32,8 @@ export default async function NewReservationPage() {
   }
 
   const [roomTypes, { rooms: availableRooms }] = await Promise.all([
-    getRoomTypes(primaryProp.id),
-    getRooms(primaryProp.id),
+    getRoomTypes(primaryProp.id, ctx?.allowedPropertyIds),
+    getRooms(primaryProp.id, undefined, ctx?.allowedPropertyIds),
   ])
 
   return (

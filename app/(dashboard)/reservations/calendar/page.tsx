@@ -1,4 +1,5 @@
 import React from 'react'
+import { resolveAuthContext } from '@/services/tenant.service'
 import { getReservations } from '@/services/reservation.service'
 import { getRooms } from '@/services/room.service'
 import { getProperties } from '@/services/property.service'
@@ -18,8 +19,9 @@ export default async function ReservationCalendarPage({
   searchParams?: Promise<{ propertyId?: string }>
 }) {
   const resolvedParams = searchParams ? await searchParams : {}
-  const properties = await getProperties()
-  
+  const ctx = await resolveAuthContext(resolvedParams.propertyId)
+  const properties = await getProperties(undefined, undefined, undefined, ctx?.tenantId)
+
   const currentPropertyId = resolvedParams.propertyId || properties[0]?.id
   const currentProp = properties.find((p) => p.id === currentPropertyId) || properties[0]
 
@@ -41,8 +43,8 @@ export default async function ReservationCalendarPage({
   }
 
   const [{ reservations }, { rooms }] = await Promise.all([
-    getReservations(currentProp.id, { limit: 500 }),
-    getRooms(currentProp.id),
+    getReservations(currentProp.id, { limit: 500 }, ctx?.allowedPropertyIds),
+    getRooms(currentProp.id, undefined, ctx?.allowedPropertyIds),
   ])
 
   return (

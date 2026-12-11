@@ -1,5 +1,5 @@
 import React from 'react'
-import { getActiveTenantPropertyId } from '@/services/tenant.service'
+import { resolveAuthContext } from '@/services/tenant.service'
 import {
   getInventoryItems,
   getInventoryCategories,
@@ -10,11 +10,16 @@ import { InventoryClient } from './InventoryClient'
 export const metadata = { title: 'Inventory Management | StayNext' }
 
 export default async function InventoryPage() {
-  const propertyId = (await getActiveTenantPropertyId()) || ''
+  const ctx = await resolveAuthContext()
+  const propertyId = ctx?.activePropertyId || ''
 
-  const items = propertyId ? await getInventoryItems(propertyId) : []
-  const categories = propertyId ? await getInventoryCategories(propertyId) : []
-  const suppliers = propertyId ? await getSuppliers(propertyId) : []
+  const [items, categories, suppliers] = propertyId
+    ? await Promise.all([
+        getInventoryItems(propertyId, undefined, ctx?.allowedPropertyIds),
+        getInventoryCategories(propertyId, ctx?.allowedPropertyIds),
+        getSuppliers(propertyId, ctx?.allowedPropertyIds),
+      ])
+    : [[], [], []]
 
   return (
     <InventoryClient

@@ -1,4 +1,5 @@
 import React from 'react'
+import { resolveAuthContext } from '@/services/tenant.service'
 import { getRoomBlocks, getRooms } from '@/services/room.service'
 import { getProperties } from '@/services/property.service'
 import RoomBlockingClient from './RoomBlockingClient'
@@ -9,7 +10,8 @@ import { Button } from '@/components/ui/button'
 export const metadata = { title: 'Room Blocking & Out of Order | StayNext' }
 
 export default async function RoomBlockingPage() {
-  const properties = await getProperties()
+  const ctx = await resolveAuthContext()
+  const properties = await getProperties(undefined, undefined, undefined, ctx?.tenantId)
   const primaryProp = properties[0]
 
   if (!primaryProp) {
@@ -30,8 +32,8 @@ export default async function RoomBlockingPage() {
   }
 
   const [blocks, { rooms }] = await Promise.all([
-    getRoomBlocks(primaryProp.id),
-    getRooms(primaryProp.id),
+    getRoomBlocks(primaryProp.id, ctx?.allowedPropertyIds),
+    getRooms(primaryProp.id, undefined, ctx?.allowedPropertyIds),
   ])
 
   return (

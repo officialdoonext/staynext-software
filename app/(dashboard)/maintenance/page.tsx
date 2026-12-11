@@ -1,4 +1,5 @@
 import React from 'react'
+import { resolveAuthContext } from '@/services/tenant.service'
 import { getMaintenanceRequests } from '@/services/maintenance.service'
 import { getProperties } from '@/services/property.service'
 import MaintenanceClient from '@/components/maintenance/MaintenanceClient'
@@ -10,7 +11,11 @@ export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Maintenance Management | StayNext' }
 
 export default async function MaintenancePage() {
-  const properties = await getProperties()
+  const ctx = await resolveAuthContext()
+  const [properties, tickets] = await Promise.all([
+    getProperties(undefined, undefined, undefined, ctx?.tenantId),
+    getMaintenanceRequests(undefined, ctx?.allowedPropertyIds),
+  ])
   const primaryProp = properties[0]
 
   if (!primaryProp) {
@@ -29,9 +34,6 @@ export default async function MaintenancePage() {
       </div>
     )
   }
-
-  // Fetch all maintenance tickets so tickets across all branches or QR scans are visible
-  const tickets = await getMaintenanceRequests()
 
   return (
     <MaintenanceClient

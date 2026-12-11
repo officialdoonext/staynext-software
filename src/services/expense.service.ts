@@ -35,26 +35,29 @@ export interface ExpenseRecord {
 /**
  * Fetch all expense categories for a property, with aggregated spend
  */
-export async function getExpenseCategories(propertyId: string): Promise<ExpenseCategoryRecord[]> {
+export async function getExpenseCategories(
+  propertyId: string,
+  preloadedAllowedIds?: string[]
+): Promise<ExpenseCategoryRecord[]> {
   try {
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
     if (!propertyId || !allowedPropertyIds.includes(propertyId)) return []
 
     const supabase = await createClient()
 
-    const { data: categories, error } = await supabase
-      .from('expense_categories')
-      .select('*')
-      .eq('property_id', propertyId)
-      .order('name', { ascending: true })
+    const [{ data: categories, error }, { data: expenses }] = await Promise.all([
+      supabase
+        .from('expense_categories')
+        .select('id, property_id, name, code, description, budget, created_at')
+        .eq('property_id', propertyId)
+        .order('name', { ascending: true }),
+      supabase
+        .from('expenses')
+        .select('category_id, amount')
+        .eq('property_id', propertyId),
+    ])
 
     if (error || !categories) return []
-
-    // Fetch all expenses to compute spent per category
-    const { data: expenses } = await supabase
-      .from('expenses')
-      .select('category_id, amount')
-      .eq('property_id', propertyId)
 
     const spendMap: Record<string, { spent: number; count: number }> = {}
     ;(expenses || []).forEach((e: any) => {
@@ -143,10 +146,12 @@ export async function getExpenses(
     startDate?: string
     endDate?: string
     search?: string
-  }
+    limit?: number
+  },
+  preloadedAllowedIds?: string[]
 ): Promise<ExpenseRecord[]> {
   try {
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
     if (!propertyId || !allowedPropertyIds.includes(propertyId)) return []
 
     const supabase = await createClient()
@@ -172,6 +177,7 @@ export async function getExpenses(
       `)
       .eq('property_id', propertyId)
       .order('expense_date', { ascending: false })
+      .limit(options?.limit || 250)
 
     if (options?.categoryId && options.categoryId !== 'all') {
       query = query.eq('category_id', options.categoryId)

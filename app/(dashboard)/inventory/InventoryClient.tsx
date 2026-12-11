@@ -174,8 +174,23 @@ export function InventoryClient({
 
     if (res.success) {
       toast.success('Stock adjusted successfully')
+      const qty = Number(adjustForm.quantity)
+      const type = adjustForm.transactionType
+      setItems((prev) =>
+        prev.map((it) => {
+          if (it.id !== adjustItem.id) return it
+          let nextStock = it.currentStock
+          if (type === 'in') nextStock += qty
+          else if (type === 'out') nextStock = Math.max(0, nextStock - qty)
+          else nextStock = qty
+          return {
+            ...it,
+            currentStock: nextStock,
+            isLowStock: nextStock <= it.minimumStock,
+          }
+        })
+      )
       setAdjustItem(null)
-      router.refresh()
     } else {
       toast.error(res.error || 'Failed to adjust stock')
     }
@@ -192,7 +207,6 @@ export function InventoryClient({
       toast.success('Item deleted')
       setItems((prev) => prev.filter((i) => i.id !== deleteId))
       setDeleteId(null)
-      router.refresh()
     } else {
       toast.error(res.error || 'Failed to delete item')
     }

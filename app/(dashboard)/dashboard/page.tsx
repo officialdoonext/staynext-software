@@ -35,22 +35,14 @@ import RecentReservationsTable from '@/components/dashboard/RecentReservationsTa
 import HousekeepingWidget from '@/components/dashboard/HousekeepingWidget'
 import AlertsWidget from '@/components/dashboard/AlertsWidget'
 import QuickActions from '@/components/dashboard/QuickActions'
-import RevenueChart from '@/components/charts/RevenueChart'
-import OccupancyChart from '@/components/charts/OccupancyChart'
-import BookingSourcesChart from '@/components/charts/BookingSourcesChart'
-import BookingTrendsChart from '@/components/charts/BookingTrendsChart'
 import {
-  getDashboardStats,
-  getTodayArrivals,
-  getTodayDepartures,
-  getRecentReservations,
-  getRevenueChartData,
-  getRoomTypePerformance,
-  getHousekeepingOverview,
-  getBookingSourcesData,
-  getBookingTrendsData,
-} from '@/services/dashboard.service'
-import { getActiveTenantPropertyId } from '@/services/tenant.service'
+  LazyRevenueChart,
+  LazyOccupancyChart,
+  LazyBookingSourcesChart,
+  LazyBookingTrendsChart,
+} from '@/components/charts/LazyDashboardCharts'
+import { getDashboardBundle } from '@/services/dashboard.service'
+import { resolveAuthContext } from '@/services/tenant.service'
 import { formatCurrency, formatDate } from '@/lib/utils'
 import Link from 'next/link'
 
@@ -64,10 +56,10 @@ interface DashboardPageProps {
 
 export default async function DashboardPage({ searchParams }: DashboardPageProps) {
   const resolvedParams = searchParams ? await searchParams : {}
-  const activePropertyId = await getActiveTenantPropertyId(resolvedParams?.propertyId)
-  const propertyId = activePropertyId || undefined
+  const authContext = await resolveAuthContext(resolvedParams?.propertyId)
+  const propertyId = authContext?.activePropertyId || resolvedParams?.propertyId
 
-  const [
+  const {
     stats,
     arrivals,
     departures,
@@ -77,17 +69,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
     housekeeping,
     bookingSources,
     bookingTrends,
-  ] = await Promise.all([
-    getDashboardStats(propertyId),
-    getTodayArrivals(propertyId),
-    getTodayDepartures(propertyId),
-    getRecentReservations(propertyId, 8),
-    getRevenueChartData(propertyId),
-    getRoomTypePerformance(propertyId),
-    getHousekeepingOverview(propertyId),
-    getBookingSourcesData(propertyId),
-    getBookingTrendsData(propertyId),
-  ])
+  } = await getDashboardBundle(propertyId, authContext?.allowedPropertyIds)
 
   const today = new Date()
 
@@ -529,7 +511,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
               Detailed Report
             </Link>
           </div>
-          <RevenueChart data={revenueData} />
+          <LazyRevenueChart data={revenueData} />
         </div>
 
         {/* Occupancy Overview (Donut chart) */}
@@ -543,7 +525,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
                   : '0% Occupancy'}
               </span>
             </div>
-            <OccupancyChart data={occupancyChartData} />
+            <LazyOccupancyChart data={occupancyChartData} />
           </div>
           <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
             <span>Total Capacity: <strong>{stats.totalRooms} rooms</strong></span>
@@ -559,7 +541,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             <h3 className="text-sm font-medium text-gray-900">Channel &amp; Booking Sources</h3>
             <span className="text-xs text-gray-400 font-normal">Distribution</span>
           </div>
-          <BookingSourcesChart data={bookingSources} />
+          <LazyBookingSourcesChart data={bookingSources} />
         </div>
 
         {/* Booking Trends (Bar chart) */}
@@ -568,7 +550,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             <h3 className="text-sm font-medium text-gray-900">14-Day Reservation Volume</h3>
             <span className="text-xs text-gray-400 font-normal">Bookings / day</span>
           </div>
-          <BookingTrendsChart data={bookingTrends} />
+          <LazyBookingTrendsChart data={bookingTrends} />
         </div>
 
         {/* Room Type Performance */}

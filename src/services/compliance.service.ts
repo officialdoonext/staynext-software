@@ -2,7 +2,11 @@
 
 import { createClient } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'
-import { getTenantPropertyIds, getAuthenticatedTenantId } from '@/services/tenant.service'
+import {
+  resolveAuthContext,
+  getTenantPropertyIds,
+  getAuthenticatedTenantId,
+} from '@/services/tenant.service'
 
 export interface ForeignGuestRecord {
   id: string
@@ -78,10 +82,14 @@ export interface ComplianceAuditLog {
 /**
  * Compliance dashboard summary metrics
  */
-export async function getComplianceOverview(propertyId?: string) {
+export async function getComplianceOverview(
+  propertyId?: string,
+  preloadedAuth?: { tenantId: string; allowedPropertyIds: string[] }
+) {
   try {
-    const tenantId = await getAuthenticatedTenantId()
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const ctx = preloadedAuth ?? (await resolveAuthContext(propertyId))
+    const tenantId = ctx?.tenantId
+    const allowedPropertyIds = ctx?.allowedPropertyIds || []
     if (!tenantId || allowedPropertyIds.length === 0) {
       return {
         totalForeign: 0,
@@ -100,23 +108,20 @@ export async function getComplianceOverview(propertyId?: string) {
 
     const supabase = await createClient()
 
-    // 1. Fetch foreign guests scoped to tenant guests
-    const foreignQuery = supabase
-      .from('foreign_guest_details')
-      .select('id, form_iii_status, created_at, guest:guests!inner(tenant_id)')
-      .eq('guest.tenant_id', tenantId)
-
-    const { data: foreignList } = await foreignQuery
+    const [{ data: foreignList }, { data: licenses }] = await Promise.all([
+      supabase
+        .from('foreign_guest_details')
+        .select('id, form_iii_status, created_at, guest:guests!inner(tenant_id)')
+        .eq('guest.tenant_id', tenantId),
+      supabase
+        .from('property_licenses')
+        .select('id, status')
+        .in('property_id', targetPropertyIds),
+    ])
 
     const totalForeign = foreignList?.length || 0
     const formIIIPending = foreignList?.filter((f) => f.form_iii_status === 'Pending').length || 0
     const formIIISubmitted = foreignList?.filter((f) => f.form_iii_status === 'Submitted' || f.form_iii_status === 'Acknowledged').length || 0
-
-    // 2. Fetch licenses scoped to tenant/properties
-    const { data: licenses } = await supabase
-      .from('property_licenses')
-      .select('*')
-      .in('property_id', targetPropertyIds)
 
     const totalLicenses = licenses?.length || 0
     const expiringSoonLicenses = licenses?.filter((l) => l.status === 'Expiring Soon').length || 0
@@ -147,9 +152,12 @@ export async function getComplianceOverview(propertyId?: string) {
 /**
  * Fetch foreign guests list under Rule 17 Immigration & Foreigners Rules 2025
  */
-export async function getForeignGuests(propertyId?: string): Promise<ForeignGuestRecord[]> {
+export async function getForeignGuests(
+  propertyId?: string,
+  preloadedTenantId?: string | null
+): Promise<ForeignGuestRecord[]> {
   try {
-    const tenantId = await getAuthenticatedTenantId()
+    const tenantId = preloadedTenantId ?? (await getAuthenticatedTenantId())
     if (!tenantId) return []
 
     const supabase = await createClient()
@@ -157,7 +165,11 @@ export async function getForeignGuests(propertyId?: string): Promise<ForeignGues
     const { data, error } = await supabase
       .from('foreign_guest_details')
       .select(`
-        *,
+        id, guest_id, reservation_id, passport_number, passport_issue_country,
+        passport_issue_date, passport_expiry_date, visa_number, visa_type,
+        visa_expiry_date, is_oci_cardholder, arrival_date_in_india, arrived_from,
+        proceeding_to, purpose_of_visit, address_in_india, permanent_overseas_address,
+        form_iii_status, form_iii_reference_number, form_iii_submitted_at, created_at,
         guest:guests!inner(first_name, last_name, phone, nationality, tenant_id),
         reservation:reservations(
           reservation_number,
@@ -246,9 +258,12 @@ export async function submitFormIIIAcknowledgment(
 /**
  * Fetch official police statutory guest register
  */
-export async function getStatutoryGuestRegister(propertyId?: string): Promise<StatutoryRegisterRecord[]> {
+export async function getStatutoryGuestRegister(
+  propertyId?: string,
+  preloadedAllowedIds?: string[]
+): Promise<StatutoryRegisterRecord[]> {
   try {
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
     if (allowedPropertyIds.length === 0) return []
 
     const targetPropertyIds = propertyId && allowedPropertyIds.includes(propertyId)
@@ -328,9 +343,12 @@ export async function getStatutoryGuestRegister(propertyId?: string): Promise<St
 /**
  * Fetch hotel statutory licenses and operating permits
  */
-export async function getPropertyLicenses(propertyId?: string): Promise<PropertyLicenseRecord[]> {
+export async function getPropertyLicenses(
+  propertyId?: string,
+  preloadedAllowedIds?: string[]
+): Promise<PropertyLicenseRecord[]> {
   try {
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
     if (allowedPropertyIds.length === 0) return []
 
     const targetPropertyIds = propertyId && allowedPropertyIds.includes(propertyId)
@@ -341,7 +359,7 @@ export async function getPropertyLicenses(propertyId?: string): Promise<Property
 
     const { data } = await supabase
       .from('property_licenses')
-      .select('*')
+      .select('id, tenant_id, property_id, license_type, license_number, issuing_authority, issue_date, expiry_date, document_url, status, alert_days, created_at')
       .in('property_id', targetPropertyIds)
       .order('expiry_date', { ascending: true })
 
@@ -361,8 +379,9 @@ export async function getPropertyLicenses(propertyId?: string): Promise<Property
  */
 export async function savePropertyLicense(payload: Partial<PropertyLicenseRecord>): Promise<{ success: boolean; error?: string }> {
   try {
-    const tenantId = await getAuthenticatedTenantId()
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const ctx = await resolveAuthContext(payload.property_id)
+    if (!ctx) return { success: false, error: 'Unauthorized session' }
+    const { tenantId, allowedPropertyIds } = ctx
     const targetPropertyId = (payload.property_id && allowedPropertyIds.includes(payload.property_id))
       ? payload.property_id
       : allowedPropertyIds[0]
@@ -413,12 +432,14 @@ export async function savePropertyLicense(payload: Partial<PropertyLicenseRecord
 /**
  * Fetch DPDP Act 2023 / 2025 Audit Access Logs
  */
-export async function getComplianceAuditLogs(propertyId?: string): Promise<ComplianceAuditLog[]> {
+export async function getComplianceAuditLogs(
+  propertyId?: string,
+  preloadedAuth?: { tenantId: string; allowedPropertyIds: string[] }
+): Promise<ComplianceAuditLog[]> {
   try {
-    const tenantId = await getAuthenticatedTenantId()
-    if (!tenantId) return []
-
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const ctx = preloadedAuth ?? (await resolveAuthContext(propertyId))
+    if (!ctx) return []
+    const { tenantId, allowedPropertyIds } = ctx
     const targetPropertyIds = propertyId && allowedPropertyIds.includes(propertyId)
       ? [propertyId]
       : allowedPropertyIds
@@ -427,7 +448,7 @@ export async function getComplianceAuditLogs(propertyId?: string): Promise<Compl
 
     let query = supabase
       .from('compliance_audit_logs')
-      .select('*')
+      .select('id, user_name, action_type, resource_type, resource_id, ip_address, details, created_at')
       .order('created_at', { ascending: false })
       .limit(50)
 

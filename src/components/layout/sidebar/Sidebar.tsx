@@ -46,6 +46,7 @@ interface HoveredFlyoutState {
   item: (typeof navigationSections)[0]['items'][0]
   sectionTitle: string
   top: number
+  pathname: string
 }
 
 const iconMap: Record<string, LucideIcon> = {
@@ -98,10 +99,8 @@ export default function Sidebar({ isOpen, mobileOpen, onMobileClose, onToggle }:
     }
   }, [])
 
-  // Close flyout when route changes
-  useEffect(() => {
-    setHoveredFlyout(null)
-  }, [pathname])
+  // Derive active flyout scoped to current route (eliminates synchronous setState in useEffect)
+  const activeFlyout = hoveredFlyout && hoveredFlyout.pathname === pathname ? hoveredFlyout : null
 
   const toggleSubmenu = (title: string) => {
     setExpandedMenus((prev) => ({
@@ -129,6 +128,7 @@ export default function Sidebar({ isOpen, mobileOpen, onMobileClose, onToggle }:
       item,
       sectionTitle,
       top: clampedTop,
+      pathname,
     })
   }
 
@@ -340,7 +340,7 @@ export default function Sidebar({ isOpen, mobileOpen, onMobileClose, onToggle }:
                   const Icon = iconMap[item.icon || 'LayoutDashboard'] || LayoutDashboard
                   const hasChildren = item.children && item.children.length > 0
                   const isActive = pathname === item.href || pathname.startsWith(item.href + '/')
-                  const isHovered = hoveredFlyout?.item.title === item.title
+                  const isHovered = activeFlyout?.item.title === item.title
 
                 return (
                   <div
@@ -397,12 +397,12 @@ export default function Sidebar({ isOpen, mobileOpen, onMobileClose, onToggle }:
 
       {/* Requirement 5: Fixed Viewport Hover Flyout for Collapsed Sidebar
           Using position: fixed outside the scroll container guarantees it is NEVER cut off! */}
-      {!isOpen && hoveredFlyout && (
+      {!isOpen && activeFlyout && (
         <div
           style={{
             position: 'fixed',
             left: '70px',
-            top: `${hoveredFlyout.top}px`,
+            top: `${activeFlyout.top}px`,
           }}
           onMouseEnter={handleFlyoutMouseEnter}
           onMouseLeave={handleFlyoutMouseLeave}
@@ -415,23 +415,23 @@ export default function Sidebar({ isOpen, mobileOpen, onMobileClose, onToggle }:
           <div className="px-3 py-1.5 border-b border-gray-100 mb-1 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="p-1 rounded bg-[#f7f2fd] text-[#5e2b9d]">
-                {React.createElement(iconMap[hoveredFlyout.item.icon || 'LayoutDashboard'] || LayoutDashboard, {
+                {React.createElement(iconMap[activeFlyout.item.icon || 'LayoutDashboard'] || LayoutDashboard, {
                   className: "h-4 w-4"
                 })}
               </div>
               <span className="font-semibold text-xs text-gray-900 tracking-tight">
-                {hoveredFlyout.item.title}
+                {activeFlyout.item.title}
               </span>
             </div>
             <span className="text-[10px] text-gray-400 uppercase tracking-wider font-medium">
-              {hoveredFlyout.sectionTitle}
+              {activeFlyout.sectionTitle}
             </span>
           </div>
 
           {/* Submenu links */}
-          {hoveredFlyout.item.children && hoveredFlyout.item.children.length > 0 ? (
+          {activeFlyout.item.children && activeFlyout.item.children.length > 0 ? (
             <div className="space-y-0.5 mt-1 max-h-72 overflow-y-auto scrollbar-thin">
-              {hoveredFlyout.item.children.map((sub) => {
+              {activeFlyout.item.children.map((sub) => {
                 const isSubActive = pathname === sub.href
                 return (
                   <Link
@@ -455,11 +455,11 @@ export default function Sidebar({ isOpen, mobileOpen, onMobileClose, onToggle }:
             </div>
           ) : (
             <Link
-              href={hoveredFlyout.item.href || '#'}
+              href={activeFlyout.item.href || '#'}
               onClick={() => setHoveredFlyout(null)}
               className="flex items-center justify-between px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-[#f7f2fd] hover:text-[#5e2b9d] rounded-md transition-colors mt-1"
             >
-              <span>Open {hoveredFlyout.item.title}</span>
+              <span>Open {activeFlyout.item.title}</span>
               <ExternalLink className="h-3 w-3 opacity-50" />
             </Link>
           )}

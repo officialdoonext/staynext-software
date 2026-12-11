@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect, useRef, useCallback } from 'react'
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import {
   Bell,
   Check,
@@ -64,14 +64,14 @@ export default function NotificationPanel() {
   const knownIdsRef = useRef<Set<string>>(new Set())
   const isFirstLoadRef = useRef(true)
 
-  // 1. Initialize read IDs from localStorage on client
+  // 1. Initialize read IDs from localStorage on client after hydration
   useEffect(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY)
       if (stored) {
         const parsed = JSON.parse(stored)
         if (Array.isArray(parsed)) {
-          setReadIds(new Set(parsed))
+          queueMicrotask(() => setReadIds(new Set(parsed)))
         }
       }
     } catch (e) {
@@ -159,14 +159,23 @@ export default function NotificationPanel() {
     setActiveAlert(null)
   }, [notifications, readIds])
 
-  // 5. Initial fetch and Realtime + Polling subscription
+  // 5. Initial fetch and Realtime + visibility-aware fallback polling
   useEffect(() => {
     loadNotifications(true)
 
-    // Polling fallback every 10 seconds for 100% reliable detection
+    // Visibility-aware 60s fallback poll (Realtime handles instant inserts when active)
     const pollInterval = setInterval(() => {
-      loadNotifications(false)
-    }, 10000)
+      if (typeof document === 'undefined' || !document.hidden) {
+        loadNotifications(false)
+      }
+    }, 60000)
+
+    const handleVisibilityChange = () => {
+      if (typeof document !== 'undefined' && !document.hidden) {
+        loadNotifications(false)
+      }
+    }
+    document.addEventListener('visibilitychange', handleVisibilityChange)
 
     // Supabase Realtime channel subscription
     const supabase = createClient()
@@ -201,18 +210,31 @@ export default function NotificationPanel() {
 
     return () => {
       clearInterval(pollInterval)
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
       supabase.removeChannel(channel)
       window.removeEventListener('new-service-request', handleCustomEvent)
     }
   }, [loadNotifications])
 
-  // Calculate unread counts
-  const unreadNotifications = notifications.filter((n) => !readIds.has(n.id))
-  const unreadCount = unreadNotifications.length
-
-  const foodCount = notifications.filter((n) => n.category === 'food' && !readIds.has(n.id)).length
-  const hkCount = notifications.filter((n) => n.category === 'housekeeping' && !readIds.has(n.id)).length
-  const maintCount = notifications.filter((n) => n.category === 'maintenance' && !readIds.has(n.id)).length
+  // Calculate unread counts once per list/readIds change
+  const { unreadNotifications, unreadCount, foodCount, hkCount, maintCount } = useMemo(() => {
+    const unread = notifications.filter((n) => !readIds.has(n.id))
+    let food = 0
+    let hk = 0
+    let maint = 0
+    for (const n of unread) {
+      if (n.category === 'food') food++
+      else if (n.category === 'housekeeping') hk++
+      else if (n.category === 'maintenance') maint++
+    }
+    return {
+      unreadNotifications: unread,
+      unreadCount: unread.length,
+      foodCount: food,
+      hkCount: hk,
+      maintCount: maint,
+    }
+  }, [notifications, readIds])
 
   // Filter list by active tab
   const filteredList = notifications.filter((item) => {

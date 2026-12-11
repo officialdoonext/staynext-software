@@ -62,18 +62,12 @@ export function CustomDatePicker({
     return new Date(y, m - 1, d)
   }, [currentValue])
 
-  // Active view year & month for navigation
-  const [viewDate, setViewDate] = useState<Date>(() => {
-    if (selectedDateObj) return new Date(selectedDateObj)
-    return new Date()
-  })
-
-  // Synchronize viewDate when currentValue changes
-  useEffect(() => {
-    if (selectedDateObj) {
-      setViewDate(new Date(selectedDateObj))
-    }
-  }, [selectedDateObj])
+  // Active view year & month for navigation (derives cleanly from selectedDateObj unless manually paged)
+  const [navState, setNavState] = useState<{ date: Date; valueSnapshot: string } | null>(null)
+  const viewDate =
+    navState && navState.valueSnapshot === currentValue
+      ? navState.date
+      : selectedDateObj || navState?.date || new Date()
 
   // Close on outside click
   useEffect(() => {
@@ -113,11 +107,11 @@ export function CustomDatePicker({
 
   // Month navigation
   const handlePrevMonth = () => {
-    setViewDate(new Date(currentYear, currentMonth - 1, 1))
+    setNavState({ date: new Date(currentYear, currentMonth - 1, 1), valueSnapshot: currentValue })
   }
 
   const handleNextMonth = () => {
-    setViewDate(new Date(currentYear, currentMonth + 1, 1))
+    setNavState({ date: new Date(currentYear, currentMonth + 1, 1), valueSnapshot: currentValue })
   }
 
   const handleSelectDate = (date: Date) => {

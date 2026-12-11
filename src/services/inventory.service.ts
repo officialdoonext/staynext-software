@@ -59,16 +59,19 @@ export interface InventoryTransactionRecord {
 /**
  * Fetch inventory categories
  */
-export async function getInventoryCategories(propertyId: string): Promise<InventoryCategoryRecord[]> {
+export async function getInventoryCategories(
+  propertyId: string,
+  preloadedAllowedIds?: string[]
+): Promise<InventoryCategoryRecord[]> {
   try {
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
     if (!propertyId || !allowedPropertyIds.includes(propertyId)) return []
 
     const supabase = await createClient()
 
     const { data, error } = await supabase
       .from('inventory_categories')
-      .select('*')
+      .select('id, property_id, name, description')
       .eq('property_id', propertyId)
       .order('name', { ascending: true })
 
@@ -119,16 +122,19 @@ export async function createInventoryCategory(data: {
 /**
  * Fetch suppliers
  */
-export async function getSuppliers(propertyId: string): Promise<SupplierRecord[]> {
+export async function getSuppliers(
+  propertyId: string,
+  preloadedAllowedIds?: string[]
+): Promise<SupplierRecord[]> {
   try {
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
     if (!propertyId || !allowedPropertyIds.includes(propertyId)) return []
 
     const supabase = await createClient()
 
     const { data, error } = await supabase
       .from('suppliers')
-      .select('*')
+      .select('id, property_id, name, contact_person, email, phone, address, tax_id, payment_terms, created_at')
       .eq('property_id', propertyId)
       .order('name', { ascending: true })
 
@@ -214,10 +220,11 @@ export async function deleteSupplier(supplierId: string): Promise<{ success: boo
  */
 export async function getInventoryItems(
   propertyId: string,
-  options?: { categoryId?: string; lowStockOnly?: boolean; search?: string }
+  options?: { categoryId?: string; lowStockOnly?: boolean; search?: string; limit?: number },
+  preloadedAllowedIds?: string[]
 ): Promise<InventoryItemRecord[]> {
   try {
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
     if (!propertyId || !allowedPropertyIds.includes(propertyId)) return []
 
     const supabase = await createClient()
@@ -247,6 +254,7 @@ export async function getInventoryItems(
       `)
       .eq('property_id', propertyId)
       .order('name', { ascending: true })
+      .limit(options?.limit || 300)
 
     if (options?.categoryId && options.categoryId !== 'all') {
       query = query.eq('category_id', options.categoryId)
@@ -371,8 +379,22 @@ export async function adjustStock(data: {
 }): Promise<{ success: boolean; error?: string }> {
   try {
     const supabase = await createClient()
+    const refNumber = data.referenceNumber || `ADJ-${Date.now().toString(36).toUpperCase()}`
 
-    // 1. Fetch current item
+    const { error: rpcError } = await supabase.rpc('adjust_inventory_stock_atomic', {
+      p_item_id: data.itemId,
+      p_transaction_type: data.transactionType,
+      p_quantity: data.quantity,
+      p_reference_number: refNumber,
+      p_notes: data.notes || null,
+    })
+
+    if (!rpcError) {
+      revalidatePath('/inventory')
+      return { success: true }
+    }
+
+    // Fallback when RPC is not yet migrated
     const { data: item, error: itemErr } = await supabase
       .from('inventory_items')
       .select('current_stock, unit_price')
@@ -390,23 +412,22 @@ export async function adjustStock(data: {
       newStock = data.quantity
     }
 
-    // 2. Update stock
-    await supabase
-      .from('inventory_items')
-      .update({ current_stock: newStock })
-      .eq('id', data.itemId)
-
-    // 3. Record transaction
     const unitPrice = Number(item.unit_price || 0)
-    await supabase.from('inventory_transactions').insert({
-      item_id: data.itemId,
-      transaction_type: data.transactionType,
-      quantity: data.quantity,
-      unit_price: unitPrice,
-      total_cost: Number((data.quantity * unitPrice).toFixed(2)),
-      reference_number: data.referenceNumber || `ADJ-${Date.now().toString(36).toUpperCase()}`,
-      notes: data.notes || null,
-    })
+    await Promise.all([
+      supabase
+        .from('inventory_items')
+        .update({ current_stock: newStock })
+        .eq('id', data.itemId),
+      supabase.from('inventory_transactions').insert({
+        item_id: data.itemId,
+        transaction_type: data.transactionType,
+        quantity: data.quantity,
+        unit_price: unitPrice,
+        total_cost: Number((data.quantity * unitPrice).toFixed(2)),
+        reference_number: refNumber,
+        notes: data.notes || null,
+      }),
+    ])
 
     revalidatePath('/inventory')
     return { success: true }
@@ -453,10 +474,11 @@ export interface PurchaseOrderRecord {
  */
 export async function getPurchaseOrders(
   propertyId: string,
-  status?: string
+  status?: string,
+  preloadedAllowedIds?: string[]
 ): Promise<PurchaseOrderRecord[]> {
   try {
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
     if (!propertyId || !allowedPropertyIds.includes(propertyId)) return []
 
     const supabase = await createClient()
@@ -481,6 +503,7 @@ export async function getPurchaseOrders(
       `)
       .eq('property_id', propertyId)
       .order('created_at', { ascending: false })
+      .limit(200)
 
     if (status && status !== 'all') {
       query = query.eq('status', status)

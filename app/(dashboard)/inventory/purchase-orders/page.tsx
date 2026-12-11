@@ -1,15 +1,20 @@
 import React from 'react'
-import { getActiveTenantPropertyId } from '@/services/tenant.service'
+import { resolveAuthContext } from '@/services/tenant.service'
 import { getPurchaseOrders, getSuppliers } from '@/services/inventory.service'
 import { PurchaseOrdersClient } from './PurchaseOrdersClient'
 
 export const metadata = { title: 'Purchase Orders | StayNext' }
 
 export default async function PurchaseOrdersPage() {
-  const propertyId = (await getActiveTenantPropertyId()) || ''
+  const ctx = await resolveAuthContext()
+  const propertyId = ctx?.activePropertyId || ''
 
-  const orders = propertyId ? await getPurchaseOrders(propertyId) : []
-  const suppliers = propertyId ? await getSuppliers(propertyId) : []
+  const [orders, suppliers] = propertyId
+    ? await Promise.all([
+        getPurchaseOrders(propertyId, undefined, ctx?.allowedPropertyIds),
+        getSuppliers(propertyId, ctx?.allowedPropertyIds),
+      ])
+    : [[], []]
 
   return (
     <PurchaseOrdersClient

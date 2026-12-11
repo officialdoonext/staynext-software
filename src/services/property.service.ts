@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { revalidatePath } from 'next/cache'
 import {
+  resolveAuthContext,
   getAuthenticatedTenantId,
   getTenantPropertyIds,
   getActiveTenantPropertyId,
@@ -16,6 +17,19 @@ export {
   getActiveTenantPropertyId,
   verifyPropertyOwnership,
 }
+
+export interface PropertyOption {
+  id: string
+  name: string
+}
+
+const PROPERTY_COLUMNS = `
+  id, tenant_id, name, property_type, address, city, state, country, postal_code,
+  phone, email, website, currency, timezone, check_in_time, check_out_time, logo_url,
+  description, is_active, gstin, pan_number, business_reg_no, tax_id,
+  latitude, longitude, star_rating, invoice_prefix, receipt_prefix,
+  terms_and_conditions, cancellation_policy, created_at
+`
 
 export interface PropertyItem {
   id: string
@@ -94,30 +108,50 @@ export interface TenantPropertyStats {
   plan: string
 }
 
+export async function getPropertyOptions(
+  preloadedTenantId?: string | null
+): Promise<PropertyOption[]> {
+  const tenantId = preloadedTenantId ?? (await getAuthenticatedTenantId())
+  if (!tenantId) return []
+
+  const supabase = await createClient()
+  const { data, error } = await supabase
+    .from('properties')
+    .select('id, name')
+    .eq('tenant_id', tenantId)
+    .order('created_at', { ascending: true })
+
+  if (error || !data) return []
+  return data.map((p: { id: string; name: string }) => ({ id: p.id, name: p.name }))
+}
+
 /**
  * Get tenant property limit and current count
  */
-export async function getTenantPropertyStats(): Promise<TenantPropertyStats> {
+export async function getTenantPropertyStats(
+  preloadedTenantId?: string | null
+): Promise<TenantPropertyStats> {
   try {
     const supabase = await createClient()
-    const tenantId = await getAuthenticatedTenantId()
+    const tenantId = preloadedTenantId ?? (await getAuthenticatedTenantId())
     if (!tenantId) return { currentCount: 0, allowedCount: 1, canAdd: false, plan: 'starter' }
 
-    const { data: tenant } = await supabase
-      .from('tenants')
-      .select('allowed_properties_count, subscription_plan')
-      .eq('id', tenantId)
-      .maybeSingle()
+    const [{ data: tenant }, { count: currentCount }] = await Promise.all([
+      supabase
+        .from('tenants')
+        .select('allowed_properties_count, subscription_plan')
+        .eq('id', tenantId)
+        .maybeSingle(),
+      supabase
+        .from('properties')
+        .select('id', { count: 'exact', head: true })
+        .eq('tenant_id', tenantId),
+    ])
 
     const allowedCount = tenant?.allowed_properties_count ?? 1
     const plan = tenant?.subscription_plan ?? 'starter'
-
-    const { count: currentCount } = await supabase
-      .from('properties')
-      .select('*', { count: 'exact', head: true })
-      .eq('tenant_id', tenantId)
-
     const curr = currentCount ?? 0
+
     return {
       currentCount: curr,
       allowedCount,
@@ -133,18 +167,20 @@ export async function getTenantPropertyStats(): Promise<TenantPropertyStats> {
 /**
  * Fetch all properties for the authenticated tenant with room counts
  */
-export async function getProperties(search?: string, propertyType?: string, status?: string): Promise<PropertyItem[]> {
-  const tenantId = await getAuthenticatedTenantId()
+export async function getProperties(
+  search?: string,
+  propertyType?: string,
+  status?: string,
+  preloadedTenantId?: string | null
+): Promise<PropertyItem[]> {
+  const tenantId = preloadedTenantId ?? (await getAuthenticatedTenantId())
   if (!tenantId) return []
 
   const supabase = await createClient()
 
   let query = supabase
     .from('properties')
-    .select(`
-      *,
-      rooms:rooms(id, status)
-    `)
+    .select(`${PROPERTY_COLUMNS}, rooms:rooms(id, status)`)
     .eq('tenant_id', tenantId)
     .order('created_at', { ascending: false })
 
@@ -160,17 +196,16 @@ export async function getProperties(search?: string, propertyType?: string, stat
     query = query.eq('is_active', status === 'active')
   }
 
-  let { data, error } = await query
+  const initialRes = await query
+  let data = initialRes.data
+  let error = initialRes.error
 
-  if (error || !data || data.length === 0) {
+  if (error) {
     try {
       const admin = createAdminClient()
       let adminQuery = admin
         .from('properties')
-        .select(`
-          *,
-          rooms:rooms(id, status)
-        `)
+        .select(`${PROPERTY_COLUMNS}, rooms:rooms(id, status)`)
         .eq('tenant_id', tenantId)
         .order('created_at', { ascending: false })
 
@@ -185,7 +220,7 @@ export async function getProperties(search?: string, propertyType?: string, stat
       }
 
       const adminRes = await adminQuery
-      if (adminRes.data && adminRes.data.length > 0) {
+      if (!adminRes.error && adminRes.data) {
         data = adminRes.data
         error = null
       }
@@ -252,30 +287,28 @@ export async function getProperties(search?: string, propertyType?: string, stat
 /**
  * Fetch a single property by ID (strictly tenant scoped)
  */
-export async function getPropertyById(propertyId: string): Promise<PropertyItem | null> {
-  const tenantId = await getAuthenticatedTenantId()
+export async function getPropertyById(
+  propertyId: string,
+  preloadedTenantId?: string | null
+): Promise<PropertyItem | null> {
+  const tenantId = preloadedTenantId ?? (await getAuthenticatedTenantId())
   if (!tenantId || !propertyId) return null
 
   const supabase = await createClient()
 
-  let { data, error } = await supabase
+  const initialRes = await supabase
     .from('properties')
-    .select(`
-      *,
-      rooms:rooms(id, status)
-    `)
+    .select(`${PROPERTY_COLUMNS}, rooms:rooms(id, status)`)
     .eq('id', propertyId)
     .eq('tenant_id', tenantId)
     .maybeSingle()
 
-  if (error || !data) {
+  let data = initialRes.data
+  if (initialRes.error) {
     const admin = createAdminClient()
     const adminRes = await admin
       .from('properties')
-      .select(`
-        *,
-        rooms:rooms(id, status)
-      `)
+      .select(`${PROPERTY_COLUMNS}, rooms:rooms(id, status)`)
       .eq('id', propertyId)
       .eq('tenant_id', tenantId)
       .maybeSingle()
@@ -284,11 +317,11 @@ export async function getPropertyById(propertyId: string): Promise<PropertyItem 
 
   if (!data) return null
 
-  const rooms = data.rooms || []
+  const rooms = (data as { rooms?: { status: string }[] }).rooms || []
   return {
-    ...data,
+    ...(data as unknown as PropertyItem),
     total_rooms: rooms.length,
-    occupied_rooms: rooms.filter((r: any) => r.status === 'occupied').length,
+    occupied_rooms: rooms.filter((r) => r.status === 'occupied').length,
   }
 }
 
@@ -298,27 +331,24 @@ export async function getPropertyById(propertyId: string): Promise<PropertyItem 
 export async function createProperty(payload: Partial<PropertyItem>): Promise<{ success: boolean; data?: any; error?: string }> {
   try {
     const supabase = await createClient()
+    const authContext = await resolveAuthContext()
+    if (!authContext) throw new Error('Not authenticated')
+    const { tenantId } = authContext
+    const user = { id: authContext.userId }
 
-    // Retrieve active tenant
-    const tenantId = await getAuthenticatedTenantId()
-    if (!tenantId) throw new Error('No tenant associated with user')
-
-    const { data: { user } } = await supabase.auth.getUser()
-    if (!user) throw new Error('Not authenticated')
-
-    // Verify allowed properties limit before inserting
-    const { data: tenant } = await supabase
-      .from('tenants')
-      .select('allowed_properties_count')
-      .eq('id', tenantId)
-      .maybeSingle()
+    const [{ data: tenant }, { count: currentCount }] = await Promise.all([
+      supabase
+        .from('tenants')
+        .select('allowed_properties_count')
+        .eq('id', tenantId)
+        .maybeSingle(),
+      supabase
+        .from('properties')
+        .select('id', { count: 'exact', head: true })
+        .eq('tenant_id', tenantId),
+    ])
 
     const allowedCount = tenant?.allowed_properties_count ?? 1
-
-    const { count: currentCount } = await supabase
-      .from('properties')
-      .select('*', { count: 'exact', head: true })
-      .eq('tenant_id', tenantId)
 
     if ((currentCount ?? 0) >= allowedCount) {
       return {
@@ -443,8 +473,11 @@ export async function togglePropertyStatus(propertyId: string, isActive: boolean
 // BUILDINGS MANAGEMENT
 // ============================================================================
 
-export async function getBuildings(propertyId?: string): Promise<BuildingItem[]> {
-  const allowedPropertyIds = await getTenantPropertyIds()
+export async function getBuildings(
+  propertyId?: string,
+  preloadedAllowedIds?: string[]
+): Promise<BuildingItem[]> {
+  const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
   if (allowedPropertyIds.length === 0) return []
 
   const admin = createAdminClient()
@@ -452,7 +485,7 @@ export async function getBuildings(propertyId?: string): Promise<BuildingItem[]>
   let query = admin
     .from('buildings')
     .select(`
-      *,
+      id, property_id, name, code, description, is_active, created_at,
       floors:floors(id),
       rooms:rooms(id)
     `)
@@ -552,8 +585,12 @@ export async function deleteBuilding(id: string): Promise<{ success: boolean; er
 // FLOORS MANAGEMENT
 // ============================================================================
 
-export async function getFloors(propertyId?: string, buildingId?: string): Promise<FloorItem[]> {
-  const allowedPropertyIds = await getTenantPropertyIds()
+export async function getFloors(
+  propertyId?: string,
+  buildingId?: string,
+  preloadedAllowedIds?: string[]
+): Promise<FloorItem[]> {
+  const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
   if (allowedPropertyIds.length === 0) return []
 
   const admin = createAdminClient()
@@ -561,7 +598,7 @@ export async function getFloors(propertyId?: string, buildingId?: string): Promi
   let query = admin
     .from('floors')
     .select(`
-      *,
+      id, property_id, building_id, floor_number, name, is_active, created_at,
       building:buildings(name),
       rooms:rooms(id)
     `)
@@ -693,8 +730,14 @@ export async function getFacilitiesWithPropertyStatus(propertyId: string): Promi
     { name: 'Wheelchair Accessible', icon: 'Accessibility', category: 'accessibility', description: 'Accessible elevators and ramps' },
   ]
 
-  // Query facilities from database
-  const { data: dbFacilities } = await supabase.from('facilities').select('*')
+  // Query facilities and property mappings in parallel
+  const [{ data: dbFacilities }, { data: propFacilities }] = await Promise.all([
+    supabase.from('facilities').select('id, name, icon, category, description'),
+    supabase
+      .from('property_facilities')
+      .select('facility_id, is_available, notes')
+      .eq('property_id', propertyId),
+  ])
 
   // If table empty, return defaults
   if (!dbFacilities || dbFacilities.length === 0) {
@@ -707,12 +750,6 @@ export async function getFacilitiesWithPropertyStatus(propertyId: string): Promi
       is_available: true,
     }))
   }
-
-  // Get property mapped facilities
-  const { data: propFacilities } = await supabase
-    .from('property_facilities')
-    .select('facility_id, is_available, notes')
-    .eq('property_id', propertyId)
 
   const mappedMap = new Map((propFacilities || []).map((pf: any) => [pf.facility_id, pf]))
 

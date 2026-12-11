@@ -1,4 +1,5 @@
 import React from 'react'
+import { resolveAuthContext } from '@/services/tenant.service'
 import { getProperties, getFloors, getBuildings } from '@/services/property.service'
 import RoomFloorsClient from '@/components/rooms/RoomFloorsClient'
 import Link from 'next/link'
@@ -9,7 +10,8 @@ export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Floors Management | StayNext' }
 
 export default async function RoomsFloorsPage() {
-  const properties = await getProperties()
+  const ctx = await resolveAuthContext()
+  const properties = await getProperties(undefined, undefined, undefined, ctx?.tenantId)
   const primaryProp = properties[0]
 
   if (!primaryProp) {
@@ -30,8 +32,8 @@ export default async function RoomsFloorsPage() {
   }
 
   const [floors, buildings] = await Promise.all([
-    getFloors(primaryProp.id),
-    getBuildings(primaryProp.id),
+    getFloors(primaryProp.id, undefined, ctx?.allowedPropertyIds),
+    getBuildings(primaryProp.id, ctx?.allowedPropertyIds),
   ])
 
   return (

@@ -1,4 +1,5 @@
 import React from 'react'
+import { resolveAuthContext } from '@/services/tenant.service'
 import { getHousekeepingTasks } from '@/services/housekeeping.service'
 import { getRooms } from '@/services/room.service'
 import { getProperties } from '@/services/property.service'
@@ -11,7 +12,11 @@ export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Housekeeping Operations | StayNext' }
 
 export default async function HousekeepingPage() {
-  const properties = await getProperties()
+  const ctx = await resolveAuthContext()
+  const [properties, tasks] = await Promise.all([
+    getProperties(undefined, undefined, undefined, ctx?.tenantId),
+    getHousekeepingTasks(undefined, ctx?.allowedPropertyIds),
+  ])
   const primaryProp = properties[0]
 
   if (!primaryProp) {
@@ -31,10 +36,7 @@ export default async function HousekeepingPage() {
     )
   }
 
-  const [tasks, { rooms }] = await Promise.all([
-    getHousekeepingTasks(),
-    getRooms(primaryProp.id),
-  ])
+  const { rooms } = await getRooms(primaryProp.id, undefined, ctx?.allowedPropertyIds)
 
   return (
     <HousekeepingClient

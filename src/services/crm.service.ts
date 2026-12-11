@@ -53,8 +53,19 @@ export interface GuestFilterOptions {
 /**
  * Fetch guest directory with filters and stay counts
  */
-export async function getGuests(options?: GuestFilterOptions): Promise<{ guests: GuestItem[]; totalCount: number }> {
-  const tenantId = await getAuthenticatedTenantId()
+const GUEST_LIST_COLUMNS = `
+  id, first_name, last_name, email, phone, nationality, id_type, id_number,
+  address, city, country, is_vip, total_stays, total_spent, preferences,
+  guest_code, guest_category, gender, date_of_birth, whatsapp_number,
+  state, district, pincode, company_name, company_gstin,
+  is_blacklisted, blacklist_reason, preferred_meal_plan, preferred_language, created_at
+`
+
+export async function getGuests(
+  options?: GuestFilterOptions,
+  preloadedTenantId?: string | null
+): Promise<{ guests: GuestItem[]; totalCount: number }> {
+  const tenantId = preloadedTenantId ?? (await getAuthenticatedTenantId())
   if (!tenantId) {
     return { guests: [], totalCount: 0 }
   }
@@ -64,7 +75,7 @@ export async function getGuests(options?: GuestFilterOptions): Promise<{ guests:
   let query = supabase
     .from('guests')
     .select(`
-      *,
+      ${GUEST_LIST_COLUMNS},
       reservations:reservations(id, total_amount, status)
     `, { count: 'exact' })
     .eq('tenant_id', tenantId)
@@ -144,8 +155,11 @@ export async function getGuests(options?: GuestFilterOptions): Promise<{ guests:
 /**
  * Fetch guest profile with full stay history
  */
-export async function getGuestById(id: string) {
-  const tenantId = await getAuthenticatedTenantId()
+export async function getGuestById(
+  id: string,
+  preloadedTenantId?: string | null
+) {
+  const tenantId = preloadedTenantId ?? (await getAuthenticatedTenantId())
   if (!tenantId || !id) return null
 
   const supabase = await createClient()
@@ -153,7 +167,7 @@ export async function getGuestById(id: string) {
   const { data, error } = await supabase
     .from('guests')
     .select(`
-      *,
+      ${GUEST_LIST_COLUMNS},
       reservations:reservations(
         id,
         reservation_number,

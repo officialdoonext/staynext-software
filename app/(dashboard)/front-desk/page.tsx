@@ -1,4 +1,5 @@
 import React from 'react'
+import { resolveAuthContext } from '@/services/tenant.service'
 import { getFrontDeskOperations } from '@/services/reservation.service'
 import { getFrontDeskRoomMatrix } from '@/services/frontdesk.service'
 import { getRooms } from '@/services/room.service'
@@ -12,7 +13,8 @@ export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Front Desk Operations | StayNext' }
 
 export default async function FrontDeskPage() {
-  const properties = await getProperties()
+  const ctx = await resolveAuthContext()
+  const properties = await getProperties(undefined, undefined, undefined, ctx?.tenantId)
   const primaryProp = properties[0]
 
   if (!primaryProp) {
@@ -33,9 +35,9 @@ export default async function FrontDeskPage() {
   }
 
   const [ops, matrix, { rooms: availableRooms }] = await Promise.all([
-    getFrontDeskOperations(primaryProp.id),
-    getFrontDeskRoomMatrix(primaryProp.id),
-    getRooms(primaryProp.id),
+    getFrontDeskOperations(primaryProp.id, ctx?.allowedPropertyIds),
+    getFrontDeskRoomMatrix(primaryProp.id, ctx?.allowedPropertyIds),
+    getRooms(primaryProp.id, undefined, ctx?.allowedPropertyIds),
   ])
 
   return (

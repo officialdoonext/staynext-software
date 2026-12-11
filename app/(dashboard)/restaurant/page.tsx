@@ -1,6 +1,6 @@
 import React from 'react'
-import { createAdminClient } from '@/lib/supabase/admin'
-import { getProperties } from '@/services/property.service'
+import { createClient } from '@/lib/supabase/server'
+import { resolveAuthContext } from '@/services/tenant.service'
 import {
   getRestaurantOrders,
   getRestaurantTables,
@@ -12,30 +12,37 @@ export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Restaurant & POS | StayNext' }
 
 export default async function RestaurantPage() {
-  const properties = await getProperties()
-  const primaryProp = properties[0]
-  const propertyId = primaryProp?.id || ''
+  const ctx = await resolveAuthContext()
+  const propertyId = ctx?.activePropertyId || ''
 
-  const orders = propertyId ? await getRestaurantOrders(propertyId) : []
-  const tables = propertyId ? await getRestaurantTables(propertyId) : []
-  const menuItems = await getMenuItems(propertyId)
-
-  // Fetch rooms for room delivery
-  let rooms: Array<{ id: string; roomNumber: string }> = []
-  if (propertyId) {
-    try {
-      const admin = createAdminClient()
-      const { data: roomsData } = await admin
-        .from('rooms')
-        .select('id, room_number')
-        .eq('property_id', propertyId)
-        .order('room_number', { ascending: true })
-
-      if (roomsData) {
-        rooms = roomsData.map((r: any) => ({ id: r.id, roomNumber: r.room_number }))
-      }
-    } catch {}
+  if (!propertyId) {
+    return (
+      <RestaurantClient
+        initialOrders={[]}
+        tables={[]}
+        menuItems={[]}
+        propertyId=""
+        rooms={[]}
+      />
+    )
   }
+
+  const supabase = await createClient()
+  const [orders, tables, menuItems, roomsRes] = await Promise.all([
+    getRestaurantOrders(propertyId, undefined, ctx?.allowedPropertyIds),
+    getRestaurantTables(propertyId, ctx?.allowedPropertyIds),
+    getMenuItems(propertyId, undefined, ctx?.allowedPropertyIds),
+    supabase
+      .from('rooms')
+      .select('id, room_number')
+      .eq('property_id', propertyId)
+      .order('room_number', { ascending: true }),
+  ])
+
+  const rooms = (roomsRes.data || []).map((r: { id: string; room_number: string }) => ({
+    id: r.id,
+    roomNumber: r.room_number,
+  }))
 
   return (
     <RestaurantClient

@@ -1,4 +1,5 @@
 import React from 'react'
+import { resolveAuthContext } from '@/services/tenant.service'
 import { getProperties, getFacilitiesWithPropertyStatus } from '@/services/property.service'
 import FacilitiesClient from './FacilitiesClient'
 import Link from 'next/link'
@@ -8,7 +9,8 @@ import { Button } from '@/components/ui/button'
 export const metadata = { title: 'Hotel Facilities | StayNext' }
 
 export default async function FacilitiesPage() {
-  const properties = await getProperties()
+  const ctx = await resolveAuthContext()
+  const properties = await getProperties(undefined, undefined, undefined, ctx?.tenantId)
   const primaryProp = properties[0]
 
   if (!primaryProp) {

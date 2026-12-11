@@ -3,114 +3,164 @@
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 
+export interface RequestAuthContext {
+  userId: string
+  email?: string | null
+  tenantId: string
+  allowedPropertyIds: string[]
+  activePropertyId: string | null
+}
+
+type AuthUserLike = {
+  id: string
+  email?: string | null
+  user_metadata?: any
+}
+
 /**
- * Resolves the authenticated tenant ID for the current session.
- * Uses hierarchical lookup:
- * 1. tenant_users mapping table (via admin client to ensure reliable resolution)
- * 2. user.user_metadata.tenant_id
- * 3. email match in tenants table (with self-healing upsert into tenant_users)
- * 4. property_users -> properties(tenant_id)
+ * Resolves the authenticated user, tenantId, and allowed property IDs in minimal round trips.
+ * Strictly read-only on normal requests and never trusts client-supplied tenant IDs without DB verification.
  */
-export async function getAuthenticatedTenantId(): Promise<string | null> {
+export async function resolveAuthContext(
+  requestedPropertyId?: string,
+  preloadedUser?: AuthUserLike | null
+): Promise<RequestAuthContext | null> {
   try {
-    const supabase = await createClient()
-    const { data: { user } } = await supabase.auth.getUser()
+    let user = preloadedUser ?? null
+    if (!user) {
+      const supabase = await createClient()
+      const {
+        data: { user: fetchedUser },
+      } = await supabase.auth.getUser()
+      user = fetchedUser
+    }
     if (!user) return null
 
     const admin = createAdminClient()
+    const metaTenantId = user.user_metadata?.tenant_id as string | undefined
 
-    // 1. Direct check in tenant_users
-    const { data: tu } = await admin
-      .from('tenant_users')
-      .select('tenant_id')
-      .eq('user_id', user.id)
-      .limit(1)
-      .maybeSingle()
+    // Run tenant_users lookup in parallel with speculative properties lookup when metadata has tenant_id
+    const [tuRes, speculativePropsRes] = await Promise.all([
+      admin
+        .from('tenant_users')
+        .select('tenant_id')
+        .eq('user_id', user.id)
+        .limit(1)
+        .maybeSingle(),
+      metaTenantId
+        ? admin
+            .from('properties')
+            .select('id')
+            .eq('tenant_id', metaTenantId)
+            .order('created_at', { ascending: true })
+        : Promise.resolve({ data: null, error: null }),
+    ])
 
-    if (tu?.tenant_id) {
-      return tu.tenant_id
+    let tenantId: string | null = tuRes.data?.tenant_id ?? null
+
+    // Fallback resolution only when tenant_users mapping is absent
+    if (!tenantId && metaTenantId) {
+      // Verify the tenant exists in DB rather than blindly trusting metadata
+      const { data: verifiedTenant } = await admin
+        .from('tenants')
+        .select('id')
+        .eq('id', metaTenantId)
+        .maybeSingle()
+      if (verifiedTenant?.id) {
+        tenantId = verifiedTenant.id
+      }
     }
 
-    // 2. Check user metadata
-    const metaTenantId = user.user_metadata?.tenant_id
-    if (metaTenantId) {
-      // Self-heal: link user to tenant_users
-      try {
-        await admin.from('tenant_users').upsert({
-          user_id: user.id,
-          tenant_id: metaTenantId,
-          role: 'owner',
-        }, { onConflict: 'user_id,tenant_id' })
-      } catch {}
-      return metaTenantId
-    }
-
-    // 3. Fallback search tenants by email
-    if (user.email) {
+    if (!tenantId && user.email) {
       const { data: tenant } = await admin
         .from('tenants')
         .select('id')
         .ilike('email', user.email.trim())
         .limit(1)
         .maybeSingle()
-
       if (tenant?.id) {
-        // Self-heal: link user to tenant_users
-        try {
-          await admin.from('tenant_users').upsert({
-            user_id: user.id,
-            tenant_id: tenant.id,
-            role: 'owner',
-          }, { onConflict: 'user_id,tenant_id' })
-        } catch {}
-        return tenant.id
+        tenantId = tenant.id
       }
     }
 
-    // 4. Fallback search property_users -> properties(tenant_id)
-    const { data: pu } = await admin
-      .from('property_users')
-      .select('properties(tenant_id)')
-      .eq('user_id', user.id)
-      .limit(1)
-      .maybeSingle()
-
-    const propTenantId = (pu as any)?.properties?.tenant_id
-    if (propTenantId) {
-      try {
-        await admin.from('tenant_users').upsert({
-          user_id: user.id,
-          tenant_id: propTenantId,
-          role: 'owner',
-        }, { onConflict: 'user_id,tenant_id' })
-      } catch {}
-      return propTenantId
+    if (!tenantId) {
+      const { data: pu } = await admin
+        .from('property_users')
+        .select('properties(tenant_id)')
+        .eq('user_id', user.id)
+        .limit(1)
+        .maybeSingle()
+      const propTenantId = (pu as any)?.properties?.tenant_id
+      if (propTenantId) {
+        tenantId = propTenantId
+      }
     }
 
-    return null
+    if (!tenantId) return null
+
+    let allowedPropertyIds: string[] = []
+    if (metaTenantId && tenantId === metaTenantId && speculativePropsRes.data) {
+      allowedPropertyIds = speculativePropsRes.data.map((p: any) => p.id)
+    } else {
+      const { data: props } = await admin
+        .from('properties')
+        .select('id')
+        .eq('tenant_id', tenantId)
+        .order('created_at', { ascending: true })
+      allowedPropertyIds = (props || []).map((p: any) => p.id)
+    }
+
+    const activePropertyId =
+      requestedPropertyId && allowedPropertyIds.includes(requestedPropertyId)
+        ? requestedPropertyId
+        : allowedPropertyIds[0] || null
+
+    return {
+      userId: user.id,
+      email: user.email,
+      tenantId,
+      allowedPropertyIds,
+      activePropertyId,
+    }
   } catch (err: any) {
     if (err?.digest === 'DYNAMIC_SERVER_USAGE') throw err
-    console.error('getAuthenticatedTenantId error:', err)
+    console.error('resolveAuthContext error:', err)
     return null
   }
 }
 
 /**
- * Returns all property IDs belonging strictly to the authenticated tenant.
+ * Resolves the authenticated tenant ID for the current session (read-only).
  */
-export async function getTenantPropertyIds(): Promise<string[]> {
+export async function getAuthenticatedTenantId(
+  preloadedUser?: AuthUserLike | null
+): Promise<string | null> {
+  const ctx = await resolveAuthContext(undefined, preloadedUser)
+  return ctx?.tenantId ?? null
+}
+
+/**
+ * Returns all property IDs belonging strictly to the authenticated tenant.
+ * Accepts optional pre-resolved tenantId to avoid redundant auth lookups.
+ */
+export async function getTenantPropertyIds(
+  preloadedTenantId?: string | null
+): Promise<string[]> {
   try {
-    const tenantId = await getAuthenticatedTenantId()
-    if (!tenantId) return []
+    if (preloadedTenantId) {
+      const admin = createAdminClient()
+      const { data: props, error } = await admin
+        .from('properties')
+        .select('id')
+        .eq('tenant_id', preloadedTenantId)
+        .order('created_at', { ascending: true })
 
-    const admin = createAdminClient()
-    const { data: props, error } = await admin
-      .from('properties')
-      .select('id')
-      .eq('tenant_id', tenantId)
+      if (error || !props) return []
+      return props.map((p: any) => p.id)
+    }
 
-    if (error || !props) return []
-    return props.map((p: any) => p.id)
+    const ctx = await resolveAuthContext()
+    return ctx?.allowedPropertyIds ?? []
   } catch (err: any) {
     if (err?.digest === 'DYNAMIC_SERVER_USAGE') throw err
     console.error('getTenantPropertyIds error:', err)
@@ -121,10 +171,12 @@ export async function getTenantPropertyIds(): Promise<string[]> {
 /**
  * Validates requested propertyId against the tenant's properties,
  * or returns the tenant's primary/first property.
- * Returns null if tenant has no properties registered yet.
  */
-export async function getActiveTenantPropertyId(requestedPropertyId?: string): Promise<string | null> {
-  const allowedIds = await getTenantPropertyIds()
+export async function getActiveTenantPropertyId(
+  requestedPropertyId?: string,
+  preloadedAllowedIds?: string[]
+): Promise<string | null> {
+  const allowedIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
   if (allowedIds.length === 0) return null
 
   if (requestedPropertyId && allowedIds.includes(requestedPropertyId)) {
@@ -137,8 +189,11 @@ export async function getActiveTenantPropertyId(requestedPropertyId?: string): P
 /**
  * Verifies if a specific property belongs strictly to the authenticated tenant.
  */
-export async function verifyPropertyOwnership(propertyId: string): Promise<boolean> {
+export async function verifyPropertyOwnership(
+  propertyId: string,
+  preloadedAllowedIds?: string[]
+): Promise<boolean> {
   if (!propertyId) return false
-  const allowedIds = await getTenantPropertyIds()
+  const allowedIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
   return allowedIds.includes(propertyId)
 }

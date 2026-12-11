@@ -175,7 +175,9 @@ export function RestaurantClient({
 
     if (res.success) {
       toast.success(`Order status updated to ${nextStatus.replace('_', ' ')}`)
-      router.refresh()
+      setOrders((prev) =>
+        prev.map((o) => (o.id === orderId ? { ...o, status: nextStatus } : o))
+      )
     } else {
       toast.error(res.error || 'Failed to update status')
     }
@@ -198,8 +200,14 @@ export function RestaurantClient({
           ? 'Bill posted directly to guest room folio'
           : `Bill settled with ${settleMethod}`
       )
+      setOrders((prev) =>
+        prev.map((o) =>
+          o.id === settleOrder.id
+            ? { ...o, status: 'settled', paymentStatus: 'paid' }
+            : o
+        )
+      )
       setSettleOrder(null)
-      router.refresh()
     } else {
       toast.error(res.error || 'Failed to settle order')
     }

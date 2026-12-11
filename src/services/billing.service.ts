@@ -83,10 +83,11 @@ export interface InvoiceRecord {
  */
 export async function getFolios(
   propertyId: string,
-  options?: { status?: string; search?: string }
+  options?: { status?: string; search?: string; limit?: number },
+  preloadedAllowedIds?: string[]
 ): Promise<FolioRecord[]> {
   try {
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
     if (allowedPropertyIds.length === 0) return []
     const targetPropertyId = propertyId && allowedPropertyIds.includes(propertyId) ? propertyId : allowedPropertyIds[0]
     if (!targetPropertyId) return []
@@ -127,6 +128,7 @@ export async function getFolios(
       `)
       .eq('property_id', targetPropertyId)
       .order('updated_at', { ascending: false })
+      .limit(options?.limit || 200)
 
     if (options?.status && options.status !== 'all') {
       query = query.eq('status', options.status)
@@ -187,58 +189,60 @@ export async function getFolios(
 /**
  * Get detailed folio by ID including itemized line items and payments
  */
-export async function getFolioById(folioId: string): Promise<FolioRecord | null> {
+export async function getFolioById(
+  folioId: string,
+  preloadedAllowedIds?: string[]
+): Promise<FolioRecord | null> {
   try {
     const supabase = await createClient()
 
-    const { data: f, error } = await supabase
-      .from('guest_folios')
-      .select(`
-        id,
-        property_id,
-        reservation_id,
-        guest_id,
-        folio_number,
-        status,
-        total_charges,
-        total_payments,
-        balance,
-        closed_at,
-        created_at,
-        updated_at,
-        guests (
+    const [{ data: f, error }, allowedPropertyIds, { data: itemsData }] = await Promise.all([
+      supabase
+        .from('guest_folios')
+        .select(`
           id,
-          first_name,
-          last_name,
-          email,
-          phone
-        ),
-        reservations (
-          id,
-          reservation_number,
-          check_in_date,
-          check_out_date,
-          reservation_rooms (
-            rooms (
-              room_number
+          property_id,
+          reservation_id,
+          guest_id,
+          folio_number,
+          status,
+          total_charges,
+          total_payments,
+          balance,
+          closed_at,
+          created_at,
+          updated_at,
+          guests (
+            id,
+            first_name,
+            last_name,
+            email,
+            phone
+          ),
+          reservations (
+            id,
+            reservation_number,
+            check_in_date,
+            check_out_date,
+            reservation_rooms (
+              rooms (
+                room_number
+              )
             )
           )
-        )
-      `)
-      .eq('id', folioId)
-      .single()
+        `)
+        .eq('id', folioId)
+        .single(),
+      preloadedAllowedIds ? Promise.resolve(preloadedAllowedIds) : getTenantPropertyIds(),
+      supabase
+        .from('folio_items')
+        .select('id, folio_id, description, item_type, quantity, unit_price, total_price, item_date, is_void, created_at')
+        .eq('folio_id', folioId)
+        .order('created_at', { ascending: true }),
+    ])
 
     if (error || !f) return null
-
-    const allowedPropertyIds = await getTenantPropertyIds()
     if (!allowedPropertyIds.includes(f.property_id)) return null
-
-    // Fetch line items
-    const { data: itemsData } = await supabase
-      .from('folio_items')
-      .select('*')
-      .eq('folio_id', folioId)
-      .order('created_at', { ascending: true })
 
     const items: FolioItem[] = (itemsData || []).map((item: any) => ({
       id: item.id,
@@ -297,6 +301,21 @@ export async function addFolioItem(data: {
 }): Promise<{ success: boolean; error?: string }> {
   try {
     const supabase = await createClient()
+    const itemDate = data.itemDate || new Date().toISOString().split('T')[0]
+
+    const { error: rpcError } = await supabase.rpc('add_folio_item_atomic', {
+      p_folio_id: data.folioId,
+      p_description: data.description,
+      p_item_type: data.itemType,
+      p_quantity: data.quantity,
+      p_unit_price: data.unitPrice,
+      p_item_date: itemDate,
+    })
+
+    if (!rpcError) {
+      revalidatePath('/billing')
+      return { success: true }
+    }
 
     const totalPrice = Number((data.quantity * data.unitPrice).toFixed(2))
 
@@ -307,7 +326,7 @@ export async function addFolioItem(data: {
       quantity: data.quantity,
       unit_price: data.unitPrice,
       total_price: totalPrice,
-      item_date: data.itemDate || new Date().toISOString().split('T')[0],
+      item_date: itemDate,
       is_void: false,
     })
 
@@ -315,7 +334,6 @@ export async function addFolioItem(data: {
       return { success: false, error: insertError.message }
     }
 
-    // Recalculate total_charges on guest_folios
     const { data: allItems } = await supabase
       .from('folio_items')
       .select('total_price, is_void')
@@ -347,6 +365,16 @@ export async function voidFolioItem(
   try {
     const supabase = await createClient()
 
+    const { error: rpcError } = await supabase.rpc('void_folio_item_atomic', {
+      p_item_id: itemId,
+      p_folio_id: folioId,
+    })
+
+    if (!rpcError) {
+      revalidatePath('/billing')
+      return { success: true }
+    }
+
     const { error } = await supabase
       .from('folio_items')
       .update({ is_void: true })
@@ -354,7 +382,6 @@ export async function voidFolioItem(
 
     if (error) return { success: false, error: error.message }
 
-    // Recalculate total_charges on guest_folios
     const { data: allItems } = await supabase
       .from('folio_items')
       .select('total_price, is_void')
@@ -390,12 +417,39 @@ export async function recordPayment(data: {
   notes?: string
 }): Promise<{ success: boolean; error?: string; paymentId?: string }> {
   try {
+    const isOwner = await verifyPropertyOwnership(data.propertyId)
+    if (!isOwner) {
+      return { success: false, error: 'Unauthorized property access' }
+    }
+
     const supabase = await createClient()
+    const paymentRef = data.paymentReference || `PAY-${Date.now().toString(36).toUpperCase()}`
+
+    if (data.folioId) {
+      const { data: rpcData, error: rpcError } = await supabase.rpc('record_folio_payment_atomic', {
+        p_property_id: data.propertyId,
+        p_folio_id: data.folioId,
+        p_reservation_id: data.reservationId || null,
+        p_guest_id: data.guestId || null,
+        p_amount: data.amount,
+        p_payment_method: data.paymentMethod,
+        p_payment_reference: paymentRef,
+        p_notes: data.notes || null,
+      })
+
+      if (!rpcError && rpcData) {
+        revalidatePath('/billing')
+        revalidatePath('/billing/payments')
+        return {
+          success: true,
+          paymentId: (rpcData as { payment_id?: string })?.payment_id,
+        }
+      }
+    }
 
     let guestId = data.guestId
     let reservationId = data.reservationId
 
-    // If folio provided but no guestId, lookup from folio
     if (data.folioId && (!guestId || !reservationId)) {
       const { data: f } = await supabase
         .from('guest_folios')
@@ -410,7 +464,6 @@ export async function recordPayment(data: {
     }
 
     if (!guestId) {
-      // Find fallback or first guest
       const { data: g } = await supabase.from('guests').select('id').limit(1).single()
       guestId = g?.id
     }
@@ -428,7 +481,7 @@ export async function recordPayment(data: {
         guest_id: guestId,
         amount: data.amount,
         payment_method: data.paymentMethod,
-        payment_reference: data.paymentReference || `PAY-${Date.now().toString(36).toUpperCase()}`,
+        payment_reference: paymentRef,
         status: 'completed',
         notes: data.notes || null,
       })
@@ -437,26 +490,24 @@ export async function recordPayment(data: {
 
     if (error) return { success: false, error: error.message }
 
-    // If payment belongs to a folio, recalculate total_payments on guest_folios
     if (data.folioId) {
-      const { data: payments } = await supabase
-        .from('payments')
-        .select('amount, status')
-        .eq('folio_id', data.folioId)
-        .eq('status', 'completed')
+      const [{ data: payments }, { data: currentFolio }] = await Promise.all([
+        supabase
+          .from('payments')
+          .select('amount')
+          .eq('folio_id', data.folioId)
+          .eq('status', 'completed'),
+        supabase
+          .from('guest_folios')
+          .select('total_charges')
+          .eq('id', data.folioId)
+          .single(),
+      ])
 
       const sumPayments = (payments || []).reduce(
         (sum: number, p: any) => sum + Number(p.amount || 0),
         0
       )
-
-      // Check current total charges
-      const { data: currentFolio } = await supabase
-        .from('guest_folios')
-        .select('total_charges')
-        .eq('id', data.folioId)
-        .single()
-
       const totalCharges = Number(currentFolio?.total_charges || 0)
       const balance = totalCharges - sumPayments
 
@@ -483,10 +534,11 @@ export async function recordPayment(data: {
  */
 export async function getPayments(
   propertyId: string,
-  options?: { method?: string; startDate?: string; endDate?: string }
+  options?: { method?: string; startDate?: string; endDate?: string; limit?: number },
+  preloadedAllowedIds?: string[]
 ): Promise<PaymentRecord[]> {
   try {
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
     if (allowedPropertyIds.length === 0) return []
     const targetPropertyId = propertyId && allowedPropertyIds.includes(propertyId) ? propertyId : allowedPropertyIds[0]
     if (!targetPropertyId) return []
@@ -517,6 +569,7 @@ export async function getPayments(
       `)
       .eq('property_id', targetPropertyId)
       .order('created_at', { ascending: false })
+      .limit(options?.limit || 200)
 
     if (options?.method && options.method !== 'all') {
       query = query.eq('payment_method', options.method)
@@ -564,10 +617,11 @@ export async function getPayments(
  */
 export async function getInvoices(
   propertyId: string,
-  options?: { status?: string; search?: string }
+  options?: { status?: string; search?: string; limit?: number },
+  preloadedAllowedIds?: string[]
 ): Promise<InvoiceRecord[]> {
   try {
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
     if (allowedPropertyIds.length === 0) return []
     const targetPropertyId = propertyId && allowedPropertyIds.includes(propertyId) ? propertyId : allowedPropertyIds[0]
     if (!targetPropertyId) return []
@@ -605,6 +659,7 @@ export async function getInvoices(
       `)
       .eq('property_id', targetPropertyId)
       .order('issued_at', { ascending: false })
+      .limit(options?.limit || 200)
 
     if (options?.status && options.status !== 'all') {
       query = query.eq('status', options.status)

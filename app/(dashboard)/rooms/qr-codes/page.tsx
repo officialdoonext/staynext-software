@@ -1,4 +1,5 @@
 import React from 'react'
+import { resolveAuthContext } from '@/services/tenant.service'
 import { getRoomQRCodes } from '@/services/qr.service'
 import { getProperties } from '@/services/property.service'
 import RoomQRCodesClient from '@/components/rooms/RoomQRCodesClient'
@@ -9,7 +10,13 @@ import { Button } from '@/components/ui/button'
 export const metadata = { title: 'Room QR Code Management | StayNext' }
 
 export default async function RoomQRCodesPage() {
-  const properties = await getProperties()
+  const ctx = await resolveAuthContext()
+  const [properties, preloadedQr] = await Promise.all([
+    getProperties(undefined, undefined, undefined, ctx?.tenantId),
+    ctx?.activePropertyId
+      ? getRoomQRCodes(ctx.activePropertyId, ctx.allowedPropertyIds)
+      : Promise.resolve(null),
+  ])
   const primaryProp = properties[0]
 
   if (!primaryProp) {
@@ -29,7 +36,10 @@ export default async function RoomQRCodesPage() {
     )
   }
 
-  const qrCodes = await getRoomQRCodes(primaryProp.id)
+  const qrCodes =
+    preloadedQr && primaryProp.id === ctx?.activePropertyId
+      ? preloadedQr
+      : await getRoomQRCodes(primaryProp.id, ctx?.allowedPropertyIds)
 
   return (
     <RoomQRCodesClient

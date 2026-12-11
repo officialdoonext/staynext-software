@@ -94,14 +94,34 @@ export interface RoomFilterOptions {
   limit?: number
 }
 
+const ROOM_COLUMNS = `
+  id, property_id, room_number, floor_id, building_id, room_type_id, status,
+  is_smoking, is_active, notes, created_at, max_adults, max_children,
+  weekday_price, weekend_price, is_ac, gst_category
+`
+
+const ROOM_TYPE_COLUMNS = `
+  id, property_id, name, code, description, base_rate, max_occupancy, base_occupancy,
+  default_adult_count, default_child_count, bed_type, default_bed_type, size_sqft,
+  extra_adult_rate, extra_child_rate, extra_bed_allowed, default_meal_plan,
+  gst_rate, amenities, images, is_active, created_at
+`
+
+const ROOM_BLOCK_COLUMNS = `
+  id, property_id, room_id, reason, start_date, end_date, blocked_by, notes,
+  status, block_type, maintenance_ticket_number, approved_by,
+  actual_release_date, inspection_status, created_at
+`
+
 /**
  * Fetch all rooms with rich joins (floor, building, room type, QR token)
  */
 export async function getRooms(
   propertyId?: string,
-  options?: RoomFilterOptions
+  options?: RoomFilterOptions,
+  preloadedAllowedIds?: string[]
 ): Promise<{ rooms: RoomItem[]; totalCount: number }> {
-  const allowedPropertyIds = await getTenantPropertyIds()
+  const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
   if (allowedPropertyIds.length === 0) {
     return { rooms: [], totalCount: 0 }
   }
@@ -117,10 +137,10 @@ export async function getRooms(
     .from('rooms')
     .select(
       `
-      *,
+      ${ROOM_COLUMNS},
       floor:floors(id, name, floor_number),
       building:buildings(id, name),
-      room_type:room_types(id, name, base_rate, max_occupancy),
+      room_type:room_types(id, name, base_rate, max_occupancy, bed_type),
       qr_code:room_qr_codes(token_hash, is_active)
     `,
       { count: 'exact' }
@@ -155,19 +175,22 @@ export async function getRooms(
 
   query = query.range(from, to)
 
-  let { data, count, error } = await query
+  const initialRes = await query
+  let data = initialRes.data
+  let count = initialRes.count
+  let error = initialRes.error
 
-  if (error || !data || data.length === 0) {
+  if (error) {
     try {
       const admin = createAdminClient()
       let adminQuery = admin
         .from('rooms')
         .select(
           `
-          *,
+          ${ROOM_COLUMNS},
           floor:floors(id, name, floor_number),
           building:buildings(id, name),
-          room_type:room_types(id, name, base_rate, max_occupancy),
+          room_type:room_types(id, name, base_rate, max_occupancy, bed_type),
           qr_code:room_qr_codes(token_hash, is_active)
         `,
           { count: 'exact' }
@@ -193,7 +216,7 @@ export async function getRooms(
       adminQuery = adminQuery.range(from, to)
 
       const adminRes = await adminQuery
-      if (adminRes.data && adminRes.data.length > 0) {
+      if (!adminRes.error && adminRes.data) {
         data = adminRes.data
         count = adminRes.count
         error = null
@@ -241,8 +264,11 @@ export async function getRooms(
 /**
  * Fetch a single room by ID
  */
-export async function getRoomById(roomId: string): Promise<RoomItem | null> {
-  const allowedPropertyIds = await getTenantPropertyIds()
+export async function getRoomById(
+  roomId: string,
+  preloadedAllowedIds?: string[]
+): Promise<RoomItem | null> {
+  const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
   if (allowedPropertyIds.length === 0) return null
 
   const supabase = await createClient()
@@ -250,10 +276,10 @@ export async function getRoomById(roomId: string): Promise<RoomItem | null> {
   const { data, error } = await supabase
     .from('rooms')
     .select(`
-      *,
+      ${ROOM_COLUMNS},
       floor:floors(id, name, floor_number),
       building:buildings(id, name),
-      room_type:room_types(id, name, base_rate, max_occupancy),
+      room_type:room_types(id, name, base_rate, max_occupancy, bed_type),
       qr_code:room_qr_codes(token_hash, is_active)
     `)
     .eq('id', roomId)
@@ -262,24 +288,25 @@ export async function getRoomById(roomId: string): Promise<RoomItem | null> {
 
   if (error || !data) return null
 
+  const row = data as any
   return {
-    id: data.id,
-    property_id: data.property_id,
-    room_number: data.room_number,
-    floor_id: data.floor_id,
-    floor_name: data.floor?.name || (data.floor?.floor_number ? `Floor ${data.floor.floor_number}` : 'N/A'),
-    building_id: data.building_id,
-    building_name: data.building?.name || 'Main Building',
-    room_type_id: data.room_type_id,
-    room_type_name: data.room_type?.name || 'Standard Room',
-    status: data.status,
-    is_smoking: data.is_smoking ?? false,
-    is_active: data.is_active ?? true,
-    notes: data.notes || '',
-    base_rate: data.room_type?.base_rate || 0,
-    max_occupancy: data.room_type?.max_occupancy || 2,
-    qr_token: data.qr_code?.token_hash,
-    created_at: data.created_at,
+    id: row.id,
+    property_id: row.property_id,
+    room_number: row.room_number,
+    floor_id: row.floor_id,
+    floor_name: row.floor?.name || (row.floor?.floor_number ? `Floor ${row.floor.floor_number}` : 'N/A'),
+    building_id: row.building_id,
+    building_name: row.building?.name || 'Main Building',
+    room_type_id: row.room_type_id,
+    room_type_name: row.room_type?.name || 'Standard Room',
+    status: row.status,
+    is_smoking: row.is_smoking ?? false,
+    is_active: row.is_active ?? true,
+    notes: row.notes || '',
+    base_rate: row.room_type?.base_rate || 0,
+    max_occupancy: row.room_type?.max_occupancy || 2,
+    qr_token: row.qr_code?.token_hash,
+    created_at: row.created_at,
   }
 }
 
@@ -351,6 +378,9 @@ export async function updateRoom(
   payload: Partial<RoomItem>
 ): Promise<{ success: boolean; error?: string }> {
   try {
+    const allowedPropertyIds = await getTenantPropertyIds()
+    if (allowedPropertyIds.length === 0) return { success: false, error: 'Unauthorized property access' }
+
     const supabase = await createClient()
 
     const { error } = await supabase
@@ -367,6 +397,7 @@ export async function updateRoom(
         updated_at: new Date().toISOString(),
       })
       .eq('id', roomId)
+      .in('property_id', allowedPropertyIds)
 
     if (error) throw error
 
@@ -384,6 +415,9 @@ export async function updateRoom(
  */
 export async function deleteRoom(roomId: string): Promise<{ success: boolean; error?: string }> {
   try {
+    const allowedPropertyIds = await getTenantPropertyIds()
+    if (allowedPropertyIds.length === 0) return { success: false, error: 'Unauthorized property access' }
+
     const supabase = await createClient()
 
     // Check if room has active reservations
@@ -397,7 +431,11 @@ export async function deleteRoom(roomId: string): Promise<{ success: boolean; er
       return { success: false, error: 'Cannot delete room with reservation history. Deactivate room instead.' }
     }
 
-    const { error } = await supabase.from('rooms').delete().eq('id', roomId)
+    const { error } = await supabase
+      .from('rooms')
+      .delete()
+      .eq('id', roomId)
+      .in('property_id', allowedPropertyIds)
     if (error) throw error
 
     revalidatePath('/rooms')
@@ -416,12 +454,16 @@ export async function updateRoomStatus(
   status: RoomItem['status']
 ): Promise<{ success: boolean; error?: string }> {
   try {
+    const allowedPropertyIds = await getTenantPropertyIds()
+    if (allowedPropertyIds.length === 0) return { success: false, error: 'Unauthorized property access' }
+
     const supabase = await createClient()
 
     const { error } = await supabase
       .from('rooms')
       .update({ status, updated_at: new Date().toISOString() })
       .eq('id', roomId)
+      .in('property_id', allowedPropertyIds)
 
     if (error) throw error
 
@@ -439,8 +481,11 @@ export async function updateRoomStatus(
 // ROOM TYPES MANAGEMENT
 // ============================================================================
 
-export async function getRoomTypes(propertyId?: string): Promise<RoomTypeItem[]> {
-  const allowedPropertyIds = await getTenantPropertyIds()
+export async function getRoomTypes(
+  propertyId?: string,
+  preloadedAllowedIds?: string[]
+): Promise<RoomTypeItem[]> {
+  const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
   if (allowedPropertyIds.length === 0) return []
 
   if (propertyId && !allowedPropertyIds.includes(propertyId)) return []
@@ -448,16 +493,15 @@ export async function getRoomTypes(propertyId?: string): Promise<RoomTypeItem[]>
   const targetPropertyIds = propertyId ? [propertyId] : allowedPropertyIds
   const supabase = await createClient()
 
-  let query = supabase
+  const { data, error } = await supabase
     .from('room_types')
     .select(`
-      *,
+      ${ROOM_TYPE_COLUMNS},
       rooms:rooms(id)
     `)
     .in('property_id', targetPropertyIds)
     .order('created_at', { ascending: true })
 
-  const { data, error } = await query
   if (error || !data) return []
 
   return data.map((rt: any) => ({
@@ -533,6 +577,9 @@ export async function createRoomType(payload: Partial<RoomTypeItem>): Promise<{ 
 
 export async function updateRoomType(id: string, payload: Partial<RoomTypeItem>): Promise<{ success: boolean; error?: string }> {
   try {
+    const allowedPropertyIds = await getTenantPropertyIds()
+    if (allowedPropertyIds.length === 0) return { success: false, error: 'Unauthorized property' }
+
     const supabase = await createClient()
     const { error } = await supabase
       .from('room_types')
@@ -541,6 +588,7 @@ export async function updateRoomType(id: string, payload: Partial<RoomTypeItem>)
         updated_at: new Date().toISOString(),
       })
       .eq('id', id)
+      .in('property_id', allowedPropertyIds)
 
     if (error) throw error
 
@@ -553,15 +601,26 @@ export async function updateRoomType(id: string, payload: Partial<RoomTypeItem>)
 
 export async function deleteRoomType(id: string): Promise<{ success: boolean; error?: string }> {
   try {
+    const allowedPropertyIds = await getTenantPropertyIds()
+    if (allowedPropertyIds.length === 0) return { success: false, error: 'Unauthorized property' }
+
     const supabase = await createClient()
 
     // Prevent deletion if rooms exist under this type
-    const { count } = await supabase.from('rooms').select('*', { count: 'exact', head: true }).eq('room_type_id', id)
+    const { count } = await supabase
+      .from('rooms')
+      .select('id', { count: 'exact', head: true })
+      .eq('room_type_id', id)
+      .in('property_id', allowedPropertyIds)
     if (count && count > 0) {
       return { success: false, error: `Cannot delete room type with ${count} active assigned rooms.` }
     }
 
-    const { error } = await supabase.from('room_types').delete().eq('id', id)
+    const { error } = await supabase
+      .from('room_types')
+      .delete()
+      .eq('id', id)
+      .in('property_id', allowedPropertyIds)
     if (error) throw error
 
     revalidatePath('/rooms/types')
@@ -575,8 +634,11 @@ export async function deleteRoomType(id: string): Promise<{ success: boolean; er
 // ROOM BLOCKS (MAINTENANCE, VIP HOLD, RENOVATION)
 // ============================================================================
 
-export async function getRoomBlocks(propertyId?: string): Promise<RoomBlockItem[]> {
-  const allowedPropertyIds = await getTenantPropertyIds()
+export async function getRoomBlocks(
+  propertyId?: string,
+  preloadedAllowedIds?: string[]
+): Promise<RoomBlockItem[]> {
+  const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
   if (allowedPropertyIds.length === 0) return []
 
   if (propertyId && !allowedPropertyIds.includes(propertyId)) return []
@@ -584,16 +646,15 @@ export async function getRoomBlocks(propertyId?: string): Promise<RoomBlockItem[
   const targetPropertyIds = propertyId ? [propertyId] : allowedPropertyIds
   const supabase = await createClient()
 
-  let query = supabase
+  const { data, error } = await supabase
     .from('room_blocks')
     .select(`
-      *,
+      ${ROOM_BLOCK_COLUMNS},
       room:rooms(room_number)
     `)
     .in('property_id', targetPropertyIds)
     .order('created_at', { ascending: false })
 
-  const { data, error } = await query
   if (error || !data) return []
 
   return data.map((b: any) => ({
@@ -671,18 +732,25 @@ export async function createRoomBlock(payload: {
 
 export async function releaseRoomBlock(blockId: string, roomId: string): Promise<{ success: boolean; error?: string }> {
   try {
+    const allowedPropertyIds = await getTenantPropertyIds()
+    if (allowedPropertyIds.length === 0) return { success: false, error: 'Unauthorized property' }
+
     const supabase = await createClient()
 
-    // 1. Update block status
-    const { error } = await supabase
-      .from('room_blocks')
-      .update({ status: 'released', updated_at: new Date().toISOString() })
-      .eq('id', blockId)
+    const [{ error }] = await Promise.all([
+      supabase
+        .from('room_blocks')
+        .update({ status: 'released', updated_at: new Date().toISOString() })
+        .eq('id', blockId)
+        .in('property_id', allowedPropertyIds),
+      supabase
+        .from('rooms')
+        .update({ status: 'available' })
+        .eq('id', roomId)
+        .in('property_id', allowedPropertyIds),
+    ])
 
     if (error) throw error
-
-    // 2. Reset room status back to available
-    await supabase.from('rooms').update({ status: 'available' }).eq('id', roomId)
 
     revalidatePath('/rooms/blocking')
     revalidatePath('/rooms')
@@ -772,75 +840,71 @@ export async function bulkUploadRooms(
     const skippedDuplicates: string[] = []
     const errors: { room_number: string; message: string }[] = []
 
-    // 1. Fetch existing rooms to prevent duplicate room numbers in this property
-    const { data: existingRooms } = await supabase
-      .from('rooms')
-      .select('room_number')
-      .eq('property_id', propertyId)
+    // 1–4. Fetch existing rooms, buildings, floors, and room types concurrently
+    const [
+      { data: existingRooms },
+      { data: existingBuildings },
+      { data: existingFloors },
+      { data: existingRoomTypes },
+    ] = await Promise.all([
+      supabase.from('rooms').select('room_number').eq('property_id', propertyId),
+      supabase.from('buildings').select('id, name').eq('property_id', propertyId),
+      supabase.from('floors').select('id, floor_number, building_id').eq('property_id', propertyId),
+      supabase.from('room_types').select('id, name').eq('property_id', propertyId),
+    ])
 
     const existingRoomNumbers = new Set(
       (existingRooms || []).map((r: any) => String(r.room_number).trim().toLowerCase())
     )
-
-    // 2. Fetch existing buildings
-    const { data: existingBuildings } = await supabase
-      .from('buildings')
-      .select('id, name')
-      .eq('property_id', propertyId)
 
     const buildingMap = new Map<string, string>() // lowerName -> id
     for (const b of existingBuildings || []) {
       buildingMap.set(b.name.trim().toLowerCase(), b.id)
     }
 
-    // 3. Fetch existing floors
-    const { data: existingFloors } = await supabase
-      .from('floors')
-      .select('id, floor_number, building_id')
-      .eq('property_id', propertyId)
-
     const floorMap = new Map<string, string>() // `${building_id || 'nobldg'}_${floor_number}` -> id
     for (const f of existingFloors || []) {
       floorMap.set(`${f.building_id || 'nobldg'}_${f.floor_number}`, f.id)
     }
-
-    // 4. Fetch existing room types
-    const { data: existingRoomTypes } = await supabase
-      .from('room_types')
-      .select('id, name')
-      .eq('property_id', propertyId)
 
     const roomTypeMap = new Map<string, string>() // lowerName -> id
     for (const rt of existingRoomTypes || []) {
       roomTypeMap.set(rt.name.trim().toLowerCase(), rt.id)
     }
 
-    // 5. AUTO-CREATE MISSING BUILDINGS
+    // 5. BATCH-INSERT MISSING BUILDINGS
+    const missingBuildings = new Map<string, { property_id: string; name: string; code: string; is_active: boolean }>()
     for (const row of rows) {
       const bName = (row.building || '').trim()
-      if (bName && !buildingMap.has(bName.toLowerCase())) {
-        const { data: newB, error: bErr } = await supabase
-          .from('buildings')
-          .insert({
-            property_id: propertyId,
-            name: bName,
-            code: bName.replace(/[^a-zA-Z0-9]/g, '').slice(0, 4).toUpperCase() || 'BLD',
-            is_active: true,
-          })
-          .select('id, name')
-          .single()
-
-        if (!bErr && newB) {
-          buildingMap.set(newB.name.trim().toLowerCase(), newB.id)
-          createdBuildings.push(newB.name)
-        }
+      const key = bName.toLowerCase()
+      if (bName && !buildingMap.has(key) && !missingBuildings.has(key)) {
+        missingBuildings.set(key, {
+          property_id: propertyId,
+          name: bName,
+          code: bName.replace(/[^a-zA-Z0-9]/g, '').slice(0, 4).toUpperCase() || 'BLD',
+          is_active: true,
+        })
+      }
+    }
+    if (missingBuildings.size > 0) {
+      const { data: newBuildings } = await supabase
+        .from('buildings')
+        .insert(Array.from(missingBuildings.values()))
+        .select('id, name')
+      for (const newB of newBuildings || []) {
+        buildingMap.set(newB.name.trim().toLowerCase(), newB.id)
+        createdBuildings.push(newB.name)
       }
     }
 
-    // 6. AUTO-CREATE MISSING FLOORS
+    // 6. BATCH-INSERT MISSING FLOORS
+    const missingFloors = new Map<
+      string,
+      { payload: { property_id: string; building_id: string | null; floor_number: number; name: string; is_active: boolean }; label: string }
+    >()
     for (const row of rows) {
       const bName = (row.building || '').trim()
-      const bId = bName ? buildingMap.get(bName.toLowerCase()) : null
+      const bId = bName ? buildingMap.get(bName.toLowerCase()) || null : null
 
       let floorNum = 1
       if (row.floor !== undefined && row.floor !== null && row.floor !== '') {
@@ -849,58 +913,81 @@ export async function bulkUploadRooms(
       }
 
       const floorKey = `${bId || 'nobldg'}_${floorNum}`
-      if (!floorMap.has(floorKey)) {
+      if (!floorMap.has(floorKey) && !missingFloors.has(floorKey)) {
         const floorName = floorNum === 0 ? 'Ground Floor' : `Floor ${floorNum}`
-        const { data: newF, error: fErr } = await supabase
-          .from('floors')
-          .insert({
+        missingFloors.set(floorKey, {
+          payload: {
             property_id: propertyId,
-            building_id: bId || null,
+            building_id: bId,
             floor_number: floorNum,
             name: floorName,
             is_active: true,
-          })
-          .select('id, floor_number, building_id')
-          .single()
-
-        if (!fErr && newF) {
-          floorMap.set(`${newF.building_id || 'nobldg'}_${newF.floor_number}`, newF.id)
-          createdFloors.push(`${floorName}${bName ? ` (${bName})` : ''}`)
-        }
+          },
+          label: `${floorName}${bName ? ` (${bName})` : ''}`,
+        })
+      }
+    }
+    if (missingFloors.size > 0) {
+      const { data: newFloors } = await supabase
+        .from('floors')
+        .insert(Array.from(missingFloors.values()).map((m) => m.payload))
+        .select('id, floor_number, building_id, name')
+      for (const newF of newFloors || []) {
+        const floorKey = `${newF.building_id || 'nobldg'}_${newF.floor_number}`
+        floorMap.set(floorKey, newF.id)
+        createdFloors.push(missingFloors.get(floorKey)?.label || newF.name)
       }
     }
 
-    // 7. AUTO-CREATE MISSING ROOM TYPES
+    // 7. BATCH-INSERT MISSING ROOM TYPES
+    const missingRoomTypes = new Map<
+      string,
+      {
+        property_id: string
+        name: string
+        code: string
+        description: string
+        base_rate: number
+        max_occupancy: number
+        bed_type: string
+        size_sqft: number
+        amenities: string[]
+        images: never[]
+        is_active: boolean
+      }
+    >()
     for (const row of rows) {
       const rtName = (row.room_type || '').trim()
-      if (rtName && !roomTypeMap.has(rtName.toLowerCase())) {
+      const key = rtName.toLowerCase()
+      if (rtName && !roomTypeMap.has(key) && !missingRoomTypes.has(key)) {
         const code = rtName.replace(/[^a-zA-Z0-9]/g, '').slice(0, 4).toUpperCase() || 'STD'
         const baseRate = typeof row.base_rate === 'number' && row.base_rate > 0 ? row.base_rate : 2500
         const maxOcc = typeof row.max_occupancy === 'number' && row.max_occupancy > 0 ? row.max_occupancy : 2
         const bedType = row.bed_type?.trim() || 'King Bed'
 
-        const { data: newRT, error: rtErr } = await supabase
-          .from('room_types')
-          .insert({
-            property_id: propertyId,
-            name: rtName,
-            code,
-            description: `${rtName} accommodation`,
-            base_rate: baseRate,
-            max_occupancy: maxOcc,
-            bed_type: bedType,
-            size_sqft: 320,
-            amenities: ['High-speed WiFi', 'Air Conditioning', 'Flat-screen TV', 'Room Service', 'Ensuite Bathroom'],
-            images: [],
-            is_active: true,
-          })
-          .select('id, name')
-          .single()
-
-        if (!rtErr && newRT) {
-          roomTypeMap.set(newRT.name.trim().toLowerCase(), newRT.id)
-          createdRoomTypes.push(newRT.name)
-        }
+        missingRoomTypes.set(key, {
+          property_id: propertyId,
+          name: rtName,
+          code,
+          description: `${rtName} accommodation`,
+          base_rate: baseRate,
+          max_occupancy: maxOcc,
+          bed_type: bedType,
+          size_sqft: 320,
+          amenities: ['High-speed WiFi', 'Air Conditioning', 'Flat-screen TV', 'Room Service', 'Ensuite Bathroom'],
+          images: [],
+          is_active: true,
+        })
+      }
+    }
+    if (missingRoomTypes.size > 0) {
+      const { data: newRTs } = await supabase
+        .from('room_types')
+        .insert(Array.from(missingRoomTypes.values()))
+        .select('id, name')
+      for (const newRT of newRTs || []) {
+        roomTypeMap.set(newRT.name.trim().toLowerCase(), newRT.id)
+        createdRoomTypes.push(newRT.name)
       }
     }
 

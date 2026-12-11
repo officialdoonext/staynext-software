@@ -1,6 +1,8 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
+const TENANT_ACCESS_COLUMNS = 'id, status, is_active, subscription_expires_at'
+
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request })
 
@@ -13,14 +15,13 @@ export async function updateSession(request: NextRequest) {
   const isPublicGuestPath = pathname.startsWith('/guest')
   const isOnboardingPath = pathname.startsWith('/onboarding')
 
-  // If public guest self-service portal, allow access without staff auth
+  // Public guest self-service portal does not require staff auth
   if (isPublicGuestPath) {
     return supabaseResponse
   }
 
   // If Supabase credentials are not configured yet
   if (!supabaseUrl || !supabaseAnonKey || supabaseUrl.includes('placeholder')) {
-    // If accessing root, send to login
     if (pathname === '/') {
       const url = request.nextUrl.clone()
       url.pathname = '/login'
@@ -61,7 +62,7 @@ export async function updateSession(request: NextRequest) {
       return supabaseResponse
     }
 
-    // 2. Authenticated user: Check tenant status & expiry
+    // 2. Authenticated user: Check tenant status & expiry in minimal round trips
     const meta = user.user_metadata || {}
     let tenantRecord: any = null
 
@@ -69,31 +70,42 @@ export async function updateSession(request: NextRequest) {
       if (meta.tenant_id) {
         const { data: t } = await supabase
           .from('tenants')
-          .select('id, status, is_active, subscription_expires_at, expiry_date')
+          .select(TENANT_ACCESS_COLUMNS)
           .eq('id', meta.tenant_id)
           .maybeSingle()
         if (t) tenantRecord = t
-      }
-
-      if (!tenantRecord && user.email) {
-        const { data: t } = await supabase
-          .from('tenants')
-          .select('id, status, is_active, subscription_expires_at, expiry_date')
-          .ilike('email', user.email.trim())
+      } else {
+        // Single lookup via tenant_users join first, falling back to email/username in one filter
+        const { data: mapping } = await supabase
+          .from('tenant_users')
+          .select(`tenants(${TENANT_ACCESS_COLUMNS})`)
+          .eq('user_id', user.id)
+          .limit(1)
           .maybeSingle()
-        if (t) tenantRecord = t
-      }
 
-      if (!tenantRecord && meta.username) {
-        const { data: t } = await supabase
-          .from('tenants')
-          .select('id, status, is_active, subscription_expires_at, expiry_date')
-          .ilike('username', meta.username.trim())
-          .maybeSingle()
-        if (t) tenantRecord = t
+        const joinedTenant = Array.isArray((mapping as any)?.tenants)
+          ? (mapping as any).tenants[0]
+          : (mapping as any)?.tenants
+
+        if (joinedTenant) {
+          tenantRecord = joinedTenant
+        } else {
+          const filters: string[] = []
+          if (user.email) filters.push(`email.ilike.${user.email.trim()}`)
+          if (meta.username) filters.push(`username.ilike.${String(meta.username).trim()}`)
+          if (filters.length > 0) {
+            const { data: t } = await supabase
+              .from('tenants')
+              .select(TENANT_ACCESS_COLUMNS)
+              .or(filters.join(','))
+              .limit(1)
+              .maybeSingle()
+            if (t) tenantRecord = t
+          }
+        }
       }
     } catch {
-      // Use metadata if query fails
+      // Fall back to user metadata if query fails
     }
 
     const statusStr = String(tenantRecord?.status || meta.status || '').toLowerCase().trim()
@@ -127,19 +139,15 @@ export async function updateSession(request: NextRequest) {
 
     const rawExpiry =
       tenantRecord?.subscription_expires_at ||
-      tenantRecord?.expiry_date ||
       meta.subscription_expires_at ||
       meta.expiry_date
 
     let isExpired = true
     if (rawExpiry) {
       const strExpiry = String(rawExpiry).trim()
-      let exp: Date
-      if (/^\d{4}-\d{2}-\d{2}$/.test(strExpiry)) {
-        exp = new Date(`${strExpiry}T23:59:59.999Z`)
-      } else {
-        exp = new Date(strExpiry)
-      }
+      const exp = /^\d{4}-\d{2}-\d{2}$/.test(strExpiry)
+        ? new Date(`${strExpiry}T23:59:59.999Z`)
+        : new Date(strExpiry)
       if (!isNaN(exp.getTime())) {
         isExpired = exp.getTime() < Date.now()
       }
@@ -158,13 +166,7 @@ export async function updateSession(request: NextRequest) {
     }
 
     // 4. User is active and valid
-    if (isAuthPath || isOnboardingPath) {
-      const url = request.nextUrl.clone()
-      url.pathname = '/dashboard'
-      return NextResponse.redirect(url)
-    }
-
-    if (pathname === '/') {
+    if (isAuthPath || isOnboardingPath || pathname === '/') {
       const url = request.nextUrl.clone()
       url.pathname = '/dashboard'
       return NextResponse.redirect(url)

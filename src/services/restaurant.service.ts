@@ -71,16 +71,19 @@ export interface RestaurantOrderRecord {
 /**
  * Fetch all tables for a property
  */
-export async function getRestaurantTables(propertyId: string): Promise<TableRecord[]> {
+export async function getRestaurantTables(
+  propertyId: string,
+  preloadedAllowedIds?: string[]
+): Promise<TableRecord[]> {
   try {
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
     if (!propertyId || !allowedPropertyIds.includes(propertyId)) return []
 
     const supabase = createAdminClient()
 
     const { data, error } = await supabase
       .from('restaurant_tables')
-      .select('*')
+      .select('id, property_id, table_number, capacity, section, status, current_order_id, created_at')
       .eq('property_id', propertyId)
       .order('table_number', { ascending: true })
 
@@ -181,16 +184,19 @@ export async function deleteRestaurantTable(tableId: string): Promise<{ success:
 /**
  * Fetch menu categories
  */
-export async function getMenuCategories(propertyId: string): Promise<MenuCategoryRecord[]> {
+export async function getMenuCategories(
+  propertyId: string,
+  preloadedAllowedIds?: string[]
+): Promise<MenuCategoryRecord[]> {
   try {
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
     if (!propertyId || !allowedPropertyIds.includes(propertyId)) return []
 
     const admin = createAdminClient()
 
     const { data, error } = await admin
       .from('guest_service_categories')
-      .select('*')
+      .select('id, property_id, name')
       .eq('property_id', propertyId)
       .order('name', { ascending: true })
 
@@ -264,9 +270,13 @@ export async function createMenuCategory(data: {
 /**
  * Fetch menu items
  */
-export async function getMenuItems(propertyId: string, categoryId?: string): Promise<MenuItemRecord[]> {
+export async function getMenuItems(
+  propertyId: string,
+  categoryId?: string,
+  preloadedAllowedIds?: string[]
+): Promise<MenuItemRecord[]> {
   try {
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
     if (!propertyId || !allowedPropertyIds.includes(propertyId)) return []
 
     const admin = createAdminClient()
@@ -289,6 +299,7 @@ export async function getMenuItems(propertyId: string, categoryId?: string): Pro
           name
         )
       `)
+      .eq('property_id', propertyId)
       .order('name', { ascending: true })
 
     if (categoryId && categoryId !== 'all') {
@@ -302,14 +313,7 @@ export async function getMenuItems(propertyId: string, categoryId?: string): Pro
       return []
     }
 
-    // Filter items strictly belonging to this property (via property_id or category)
-    const filtered = data.filter(
-      (item: any) =>
-        item.property_id === propertyId ||
-        item.guest_service_categories?.property_id === propertyId
-    )
-
-    return filtered.map((item: any) => ({
+    return data.map((item: any) => ({
       id: item.id,
       categoryId: item.category_id,
       categoryName: item.guest_service_categories?.name || 'General',
@@ -469,10 +473,12 @@ export async function deleteMenuItem(itemId: string): Promise<{ success: boolean
  */
 export async function getRestaurantOrders(
   propertyId: string,
-  status?: string
+  status?: string,
+  preloadedAllowedIds?: string[],
+  limit = 200
 ): Promise<RestaurantOrderRecord[]> {
   try {
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
     if (allowedPropertyIds.length === 0) return []
 
     const targetPropertyIds = propertyId && allowedPropertyIds.includes(propertyId)
@@ -516,6 +522,7 @@ export async function getRestaurantOrders(
       `)
       .in('property_id', targetPropertyIds)
       .order('created_at', { ascending: false })
+      .limit(limit)
 
     if (status && status !== 'all') {
       query = query.eq('status', status)
@@ -623,7 +630,7 @@ export async function createRestaurantOrder(data: {
 
     if (orderErr) return { success: false, error: orderErr.message }
 
-    // 2. Insert items into restaurant_order_items
+    // 2. Insert items into restaurant_order_items & update table concurrently
     const orderItems = data.items.map((i) => ({
       order_id: order.id,
       item_name: i.name,
@@ -632,15 +639,15 @@ export async function createRestaurantOrder(data: {
       notes: i.notes || null,
     }))
 
-    await admin.from('restaurant_order_items').insert(orderItems)
-
-    // 3. If table attached, update table status to occupied
-    if (data.tableId) {
-      await admin
-        .from('restaurant_tables')
-        .update({ status: 'occupied', current_order_id: order.id })
-        .eq('id', data.tableId)
-    }
+    await Promise.all([
+      admin.from('restaurant_order_items').insert(orderItems),
+      data.tableId
+        ? admin
+            .from('restaurant_tables')
+            .update({ status: 'occupied', current_order_id: order.id })
+            .eq('id', data.tableId)
+        : Promise.resolve({ error: null }),
+    ])
 
     revalidatePath('/restaurant')
     revalidatePath('/restaurant/food-requests')
@@ -997,10 +1004,12 @@ export interface FoodRequestRecord {
  */
 export async function getFoodRequests(
   propertyId: string,
-  statusFilter?: string
+  statusFilter?: string,
+  preloadedAllowedIds?: string[],
+  limit = 200
 ): Promise<FoodRequestRecord[]> {
   try {
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
     if (allowedPropertyIds.length === 0) return []
 
     const targetPropertyIds = propertyId && allowedPropertyIds.includes(propertyId)
@@ -1044,6 +1053,7 @@ export async function getFoodRequests(
       `)
       .in('property_id', targetPropertyIds)
       .order('created_at', { ascending: false })
+      .limit(limit)
 
     if (statusFilter && statusFilter !== 'all') {
       query = query.eq('status', statusFilter)
@@ -1165,16 +1175,29 @@ export async function acceptFoodRequest(foodOrderId: string): Promise<{ success:
   try {
     const admin = createAdminClient()
 
-    // 1. Fetch the food request with items and room
+    // 1. Fetch the food request with explicit columns, items and room
     const { data: foodReq, error: reqErr } = await admin
       .from('guest_orders')
       .select(`
-        *,
+        id,
+        property_id,
+        room_id,
+        order_number,
+        guest_name,
+        subtotal,
+        tax_amount,
+        total_amount,
+        payment_status,
+        payment_method,
         rooms (
           room_number
         ),
         guest_order_items (
-          *
+          id,
+          item_name,
+          quantity,
+          unit_price,
+          special_requests
         )
       `)
       .eq('id', foodOrderId)
@@ -1184,22 +1207,23 @@ export async function acceptFoodRequest(foodOrderId: string): Promise<{ success:
       return { success: false, error: reqErr?.message || 'Food request not found' }
     }
 
-    // 2. Update food request status to 'preparing' (accepted / kitchen cooking)
-    await admin
-      .from('guest_orders')
-      .update({
-        status: 'preparing',
-        payment_status: foodReq.payment_status || 'pending',
-      })
-      .eq('id', foodOrderId)
-
-    // 3. Ensure order exists in restaurant_orders
     const orderNum = foodReq.order_number || `ORD-${Math.floor(100000 + Math.random() * 900000)}`
-    const { data: existingRestOrder } = await admin
-      .from('restaurant_orders')
-      .select('id')
-      .eq('order_number', orderNum)
-      .maybeSingle()
+
+    // 2. Update food request & lookup existing restaurant_order concurrently
+    const [, { data: existingRestOrder }] = await Promise.all([
+      admin
+        .from('guest_orders')
+        .update({
+          status: 'preparing',
+          payment_status: foodReq.payment_status || 'pending',
+        })
+        .eq('id', foodOrderId),
+      admin
+        .from('restaurant_orders')
+        .select('id')
+        .eq('order_number', orderNum)
+        .maybeSingle(),
+    ])
 
     let restOrderId = existingRestOrder?.id
 
@@ -1216,7 +1240,8 @@ export async function acceptFoodRequest(foodOrderId: string): Promise<{ success:
         .eq('id', restOrderId)
     } else {
       // Create new order in restaurant_orders
-      const roomNum = foodReq.rooms?.room_number || ''
+      const foodRow = foodReq as any
+      const roomNum = foodRow.rooms?.room_number || ''
       const guestDisplay = foodReq.guest_name
         ? `${foodReq.guest_name}${roomNum ? ` (Room ${roomNum})` : ''}`
         : `Room ${roomNum || 'Guest'}`

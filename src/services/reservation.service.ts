@@ -3,7 +3,27 @@
 import { createClient } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'
 import { generateReservationNumber } from '@/lib/utils'
-import { getTenantPropertyIds, verifyPropertyOwnership, getAuthenticatedTenantId } from '@/services/tenant.service'
+import {
+  resolveAuthContext,
+  getTenantPropertyIds,
+} from '@/services/tenant.service'
+
+const RESERVATION_LIST_COLUMNS = `
+  id, reservation_number, property_id, guest_id, room_type_id,
+  check_in_date, check_in_time, check_out_date, check_out_time,
+  num_adults, num_children, total_amount, paid_amount, payment_status,
+  status, booking_source, special_requests, internal_notes,
+  invoice_status, form_iii_status, checked_in_at, checked_out_at, created_at
+`
+
+const FRONTDESK_RESERVATION_COLUMNS = `
+  id, reservation_number, property_id, guest_id, guest_reg_number,
+  arrived_from, next_destination, purpose_of_visit, num_adults, num_children,
+  key_card_number, checkin_handled_by, checked_in_at,
+  check_in_date, check_in_time, check_out_date, check_out_time,
+  total_amount, paid_amount, status, payment_mode, transaction_reference,
+  accompanying_guests
+`
 
 export interface ReservationDetail {
   id: string
@@ -65,9 +85,10 @@ export interface ReservationFilterOptions {
  */
 export async function getReservations(
   propertyId?: string,
-  options?: ReservationFilterOptions
+  options?: ReservationFilterOptions,
+  preloadedAllowedIds?: string[]
 ): Promise<{ reservations: ReservationDetail[]; totalCount: number }> {
-  const allowedPropertyIds = await getTenantPropertyIds()
+  const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
   if (allowedPropertyIds.length === 0) {
     return { reservations: [], totalCount: 0 }
   }
@@ -83,7 +104,7 @@ export async function getReservations(
     .from('reservations')
     .select(
       `
-      *,
+      ${RESERVATION_LIST_COLUMNS},
       guest:guests(first_name, last_name, email, phone, id_type, id_number),
       room_type:room_types(id, name, base_rate),
       rooms:reservation_rooms(
@@ -197,8 +218,11 @@ export async function getReservations(
 /**
  * Fetch single reservation details
  */
-export async function getReservationById(reservationId: string): Promise<ReservationDetail | null> {
-  const allowedPropertyIds = await getTenantPropertyIds()
+export async function getReservationById(
+  reservationId: string,
+  preloadedAllowedIds?: string[]
+): Promise<ReservationDetail | null> {
+  const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
   if (allowedPropertyIds.length === 0 || !reservationId) return null
 
   const supabase = await createClient()
@@ -206,8 +230,8 @@ export async function getReservationById(reservationId: string): Promise<Reserva
   const { data, error } = await supabase
     .from('reservations')
     .select(`
-      *,
-      guest:guests(first_name, last_name, email, phone, id_type, id_number),
+      ${RESERVATION_LIST_COLUMNS},
+      guest:guests(first_name, last_name, email, phone, id_type, id_number, nationality, guest_category, is_foreign_guest),
       room_type:room_types(id, name, base_rate),
       rooms:reservation_rooms(
         room:rooms(id, room_number)
@@ -219,36 +243,37 @@ export async function getReservationById(reservationId: string): Promise<Reserva
 
   if (error || !data) return null
 
-  const allocatedRoom = data.rooms?.[0]?.room
-  const total = parseFloat(data.total_amount) || 0
-  const paid = parseFloat(data.paid_amount) || 0
+  const row = data as any
+  const allocatedRoom = row.rooms?.[0]?.room
+  const total = parseFloat(row.total_amount) || 0
+  const paid = parseFloat(row.paid_amount) || 0
 
-  const checkIn = new Date(data.check_in_date)
-  const checkOut = new Date(data.check_out_date)
+  const checkIn = new Date(row.check_in_date)
+  const checkOut = new Date(row.check_out_date)
   const nights = Math.max(1, Math.ceil(Math.abs(checkOut.getTime() - checkIn.getTime()) / (1000 * 60 * 60 * 24)))
 
   return {
-    id: data.id,
-    reservation_number: data.reservation_number,
-    property_id: data.property_id,
-    guest_id: data.guest_id,
-    guest_name: `${data.guest?.first_name || ''} ${data.guest?.last_name || ''}`.trim() || 'Guest',
-    guest_email: data.guest?.email || '',
-    guest_phone: data.guest?.phone || '',
-    guest_id_type: data.guest?.id_type,
-    guest_id_number: data.guest?.id_number,
-    room_type_id: data.room_type_id,
-    room_type_name: data.room_type?.name || 'Standard Room',
+    id: row.id,
+    reservation_number: row.reservation_number,
+    property_id: row.property_id,
+    guest_id: row.guest_id,
+    guest_name: `${row.guest?.first_name || ''} ${row.guest?.last_name || ''}`.trim() || 'Guest',
+    guest_email: row.guest?.email || '',
+    guest_phone: row.guest?.phone || '',
+    guest_id_type: row.guest?.id_type,
+    guest_id_number: row.guest?.id_number,
+    room_type_id: row.room_type_id,
+    room_type_name: row.room_type?.name || 'Standard Room',
     room_id: allocatedRoom?.id,
     room_number: allocatedRoom?.room_number,
-    check_in_date: data.check_in_date,
-    check_in_time: data.check_in_time || '14:00',
-    check_out_date: data.check_out_date,
-    check_out_time: data.check_out_time || '11:00',
+    check_in_date: row.check_in_date,
+    check_in_time: row.check_in_time || '14:00',
+    check_out_date: row.check_out_date,
+    check_out_time: row.check_out_time || '11:00',
     nights,
-    num_adults: data.num_adults || 1,
-    num_children: data.num_children || 0,
-    base_rate_per_night: parseFloat(data.room_type?.base_rate) || 0,
+    num_adults: row.num_adults || 1,
+    num_children: row.num_children || 0,
+    base_rate_per_night: parseFloat(row.room_type?.base_rate) || 0,
     room_charges: total,
     extra_bed_charges: 0,
     tax_amount: Math.round(total * 0.12 * 100) / 100,
@@ -256,19 +281,19 @@ export async function getReservationById(reservationId: string): Promise<Reserva
     total_amount: total,
     paid_amount: paid,
     balance_amount: Math.max(0, total - paid),
-    payment_status: data.payment_status || (paid >= total ? 'paid' : paid > 0 ? 'partial' : 'pending'),
-    status: data.status,
-    booking_source: data.booking_source || 'direct',
-    special_requests: data.special_requests || '',
-    internal_notes: data.internal_notes || '',
-    checked_in_at: data.checked_in_at,
-    checked_out_at: data.checked_out_at,
-    created_at: data.created_at,
-    guest_nationality: data.guest?.nationality || 'India',
-    guest_category: data.guest?.guest_category || (data.guest?.is_foreign_guest ? 'Foreign' : 'Indian'),
-    is_foreign_guest: !!data.guest?.is_foreign_guest,
-    gst_invoice_status: data.invoice_status || 'Pending',
-    form_iii_status: data.form_iii_status || (data.guest?.is_foreign_guest ? 'Pending' : 'Not Applicable'),
+    payment_status: row.payment_status || (paid >= total ? 'paid' : paid > 0 ? 'partial' : 'pending'),
+    status: row.status,
+    booking_source: row.booking_source || 'direct',
+    special_requests: row.special_requests || '',
+    internal_notes: row.internal_notes || '',
+    checked_in_at: row.checked_in_at,
+    checked_out_at: row.checked_out_at,
+    created_at: row.created_at,
+    guest_nationality: row.guest?.nationality || 'India',
+    guest_category: row.guest?.guest_category || (row.guest?.is_foreign_guest ? 'Foreign' : 'Indian'),
+    is_foreign_guest: !!row.guest?.is_foreign_guest,
+    gst_invoice_status: row.invoice_status || 'Pending',
+    form_iii_status: row.form_iii_status || (row.guest?.is_foreign_guest ? 'Pending' : 'Not Applicable'),
   }
 }
 
@@ -385,16 +410,12 @@ export async function createReservation(
   payload: CreateReservationPayload
 ): Promise<{ success: boolean; data?: any; error?: string }> {
   try {
-    const isOwner = await verifyPropertyOwnership(payload.property_id)
-    if (!isOwner) {
+    const authContext = await resolveAuthContext(payload.property_id)
+    if (!authContext || !authContext.allowedPropertyIds.includes(payload.property_id)) {
       return { success: false, error: 'Unauthorized property for reservation' }
     }
 
-    const tenantId = await getAuthenticatedTenantId()
-    if (!tenantId) {
-      return { success: false, error: 'Unauthorized tenant session' }
-    }
-
+    const { tenantId } = authContext
     const supabase = await createClient()
 
     // 2. Find or create/update guest
@@ -613,54 +634,66 @@ export async function createReservation(
       }
     }
 
-    // 5. Allocate room (either user-selected or auto-allocated available room of that category)
+    // 5. Allocate room via SQL RPC (or 2-query set-difference fallback)
     let allocatedRoomId = payload.room_id
 
     if (!allocatedRoomId && payload.room_type_id && payload.property_id) {
-      // Find candidate rooms matching the room type in this property
-      const { data: candidateRooms } = await supabase
-        .from('rooms')
-        .select('id')
-        .eq('property_id', payload.property_id)
-        .eq('room_type_id', payload.room_type_id)
-        .eq('is_active', true)
-        .order('room_number', { ascending: true })
+      const { data: rpcRoomId, error: rpcErr } = await supabase.rpc(
+        'allocate_first_available_room',
+        {
+          p_property_id: payload.property_id,
+          p_room_type_id: payload.room_type_id,
+          p_check_in: payload.check_in_date,
+          p_check_out: payload.check_out_date,
+        }
+      )
 
-      if (candidateRooms && candidateRooms.length > 0) {
-        for (const candidate of candidateRooms) {
-          // Check for date collision in reservation_rooms
-          const { data: existingBookings } = await supabase
+      if (!rpcErr && rpcRoomId) {
+        allocatedRoomId = rpcRoomId as string
+      } else if (rpcErr) {
+        const { data: candidateRooms } = await supabase
+          .from('rooms')
+          .select('id')
+          .eq('property_id', payload.property_id)
+          .eq('room_type_id', payload.room_type_id)
+          .eq('is_active', true)
+          .order('room_number', { ascending: true })
+
+        if (candidateRooms && candidateRooms.length > 0) {
+          const candidateIds = candidateRooms.map((c: { id: string }) => c.id)
+          const { data: conflicts } = await supabase
             .from('reservation_rooms')
-            .select('id')
-            .eq('room_id', candidate.id)
+            .select('room_id')
+            .in('room_id', candidateIds)
             .eq('is_active', true)
             .lt('check_in_date', payload.check_out_date)
             .gt('check_out_date', payload.check_in_date)
 
-          if (!existingBookings || existingBookings.length === 0) {
-            allocatedRoomId = candidate.id
-            break
-          }
+          const conflictSet = new Set((conflicts || []).map((c: { room_id: string }) => c.room_id))
+          allocatedRoomId = candidateRooms.find((c: { id: string }) => !conflictSet.has(c.id))?.id
         }
       }
     }
 
     if (allocatedRoomId) {
-      await supabase.from('reservation_rooms').insert({
-        reservation_id: reservation.id,
-        room_id: allocatedRoomId,
-        check_in_date: payload.check_in_date,
-        check_in_time: payload.check_in_time || '14:00',
-        check_out_date: payload.check_out_date,
-        check_out_time: payload.check_out_time || '11:00',
-        rate_per_night: payload.room_tariff || payload.total_amount,
-      })
-
       const todayStr = new Date().toISOString().split('T')[0]
-      if (payload.check_in_date <= todayStr) {
-        const targetRoomStatus = isImmediateCheckIn ? 'occupied' : 'reserved'
-        await supabase.from('rooms').update({ status: targetRoomStatus }).eq('id', allocatedRoomId)
-      }
+      const shouldUpdateRoom = payload.check_in_date <= todayStr
+      const targetRoomStatus = isImmediateCheckIn ? 'occupied' : 'reserved'
+
+      await Promise.all([
+        supabase.from('reservation_rooms').insert({
+          reservation_id: reservation.id,
+          room_id: allocatedRoomId,
+          check_in_date: payload.check_in_date,
+          check_in_time: payload.check_in_time || '14:00',
+          check_out_date: payload.check_out_date,
+          check_out_time: payload.check_out_time || '11:00',
+          rate_per_night: payload.room_tariff || payload.total_amount,
+        }),
+        shouldUpdateRoom
+          ? supabase.from('rooms').update({ status: targetRoomStatus }).eq('id', allocatedRoomId)
+          : Promise.resolve({ error: null }),
+      ])
     }
 
     revalidatePath('/reservations')
@@ -685,36 +718,37 @@ export async function checkInReservation(
   try {
     const supabase = await createClient()
 
-    // 1. Update reservation status
-    const { error } = await supabase
-      .from('reservations')
-      .update({
-        status: 'checked_in',
-        checked_in_at: new Date().toISOString(),
-      })
-      .eq('id', reservationId)
+    const [{ error }, existingMapRes] = await Promise.all([
+      supabase
+        .from('reservations')
+        .update({
+          status: 'checked_in',
+          checked_in_at: new Date().toISOString(),
+        })
+        .eq('id', reservationId),
+      roomId
+        ? supabase
+            .from('reservation_rooms')
+            .select('id')
+            .eq('reservation_id', reservationId)
+            .maybeSingle()
+        : Promise.resolve({ data: null }),
+    ])
 
     if (error) throw error
 
-    // 2. If room specified, allocate or update room status to occupied
     if (roomId) {
-      // Check if already mapped in reservation_rooms
-      const { data: existingMap } = await supabase
-        .from('reservation_rooms')
-        .select('id')
-        .eq('reservation_id', reservationId)
-        .maybeSingle()
-
-      if (!existingMap) {
-        await supabase.from('reservation_rooms').insert({
-          reservation_id: reservationId,
-          room_id: roomId,
-          check_in_date: new Date().toISOString().split('T')[0],
-          check_out_date: new Date().toISOString().split('T')[0],
-        })
-      }
-
-      await supabase.from('rooms').update({ status: 'occupied' }).eq('id', roomId)
+      await Promise.all([
+        !existingMapRes.data
+          ? supabase.from('reservation_rooms').insert({
+              reservation_id: reservationId,
+              room_id: roomId,
+              check_in_date: new Date().toISOString().split('T')[0],
+              check_out_date: new Date().toISOString().split('T')[0],
+            })
+          : Promise.resolve({ error: null }),
+        supabase.from('rooms').update({ status: 'occupied' }).eq('id', roomId),
+      ])
     }
 
     revalidatePath('/reservations')
@@ -886,25 +920,23 @@ export async function cancelReservation(
   try {
     const supabase = await createClient()
 
-    // 1. Find room to release
-    const { data: resRoom } = await supabase
-      .from('reservation_rooms')
-      .select('room_id')
-      .eq('reservation_id', reservationId)
-      .maybeSingle()
-
-    // 2. Update reservation
-    const { error } = await supabase
-      .from('reservations')
-      .update({
-        status: 'cancelled',
-        special_requests: reason ? `[Cancelled: ${reason}]` : undefined,
-      })
-      .eq('id', reservationId)
+    const [{ data: resRoom }, { error }] = await Promise.all([
+      supabase
+        .from('reservation_rooms')
+        .select('room_id')
+        .eq('reservation_id', reservationId)
+        .maybeSingle(),
+      supabase
+        .from('reservations')
+        .update({
+          status: 'cancelled',
+          special_requests: reason ? `[Cancelled: ${reason}]` : undefined,
+        })
+        .eq('id', reservationId),
+    ])
 
     if (error) throw error
 
-    // 3. Release room
     if (resRoom?.room_id) {
       await supabase.from('rooms').update({ status: 'available' }).eq('id', resRoom.room_id)
     }
@@ -923,8 +955,11 @@ export async function cancelReservation(
 /**
  * Front desk today's operational views
  */
-export async function getFrontDeskOperations(propertyId?: string) {
-  const allowedPropertyIds = await getTenantPropertyIds()
+export async function getFrontDeskOperations(
+  propertyId?: string,
+  preloadedAllowedIds?: string[]
+) {
+  const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
   if (allowedPropertyIds.length === 0) {
     return { todayArrivals: [], todayDepartures: [], inHouseGuests: [] }
   }
@@ -935,51 +970,33 @@ export async function getFrontDeskOperations(propertyId?: string) {
   const supabase = await createClient()
   const today = new Date().toISOString().split('T')[0]
 
-  // 1. Arrivals today
-  let arrQuery = supabase
-    .from('reservations')
-    .select(`
-      *,
-      guest:guests(first_name, last_name, phone, email, guest_category, is_foreign_guest, id_type, id_number, id_verification_status, arrived_from, purpose_of_visit),
-      room_type:room_types(name),
-      rooms:reservation_rooms(
-        room:rooms(id, room_number)
-      )
-    `)
-    .in('property_id', targetPropertyIds)
-    .eq('check_in_date', today)
-    .in('status', ['confirmed', 'checked_in'])
+  const guestSelect = `
+    guest:guests(first_name, last_name, phone, email, guest_category, is_foreign_guest, id_type, id_number, id_verification_status, arrived_from, purpose_of_visit),
+    room_type:room_types(name),
+    rooms:reservation_rooms(
+      room:rooms(id, room_number)
+    )
+  `
 
-  // 2. Departures today
-  let depQuery = supabase
-    .from('reservations')
-    .select(`
-      *,
-      guest:guests(first_name, last_name, phone, email, guest_category, is_foreign_guest, id_type, id_number, id_verification_status, arrived_from, purpose_of_visit),
-      room_type:room_types(name),
-      rooms:reservation_rooms(
-        room:rooms(id, room_number)
-      )
-    `)
-    .in('property_id', targetPropertyIds)
-    .eq('check_out_date', today)
-    .in('status', ['checked_in', 'checked_out'])
-
-  // 3. In-house guests
-  let inHouseQuery = supabase
-    .from('reservations')
-    .select(`
-      *,
-      guest:guests(first_name, last_name, phone, email, guest_category, is_foreign_guest, id_type, id_number, id_verification_status, arrived_from, purpose_of_visit),
-      room_type:room_types(name),
-      rooms:reservation_rooms(
-        room:rooms(id, room_number)
-      )
-    `)
-    .in('property_id', targetPropertyIds)
-    .eq('status', 'checked_in')
-
-  const [arrRes, depRes, inHouseRes] = await Promise.all([arrQuery, depQuery, inHouseQuery])
+  const [arrRes, depRes, inHouseRes] = await Promise.all([
+    supabase
+      .from('reservations')
+      .select(`${FRONTDESK_RESERVATION_COLUMNS}, ${guestSelect}`)
+      .in('property_id', targetPropertyIds)
+      .eq('check_in_date', today)
+      .in('status', ['confirmed', 'checked_in']),
+    supabase
+      .from('reservations')
+      .select(`${FRONTDESK_RESERVATION_COLUMNS}, ${guestSelect}`)
+      .in('property_id', targetPropertyIds)
+      .eq('check_out_date', today)
+      .in('status', ['checked_in', 'checked_out']),
+    supabase
+      .from('reservations')
+      .select(`${FRONTDESK_RESERVATION_COLUMNS}, ${guestSelect}`)
+      .in('property_id', targetPropertyIds)
+      .eq('status', 'checked_in'),
+  ])
 
   const mapRes = (data: any[]) =>
     (data || []).map((r) => {
@@ -1136,21 +1153,25 @@ export async function recordFrontDeskPayment(
     const newPaid = currentPaid + amount
     const paymentStatus = newPaid >= total ? 'paid' : 'partial'
 
-    await supabase.from('reservations').update({
-      paid_amount: newPaid,
-      payment_status: paymentStatus,
-      payment_mode: paymentMode,
-      transaction_reference: reference || null,
-    }).eq('id', reservationId)
-
-    await supabase.from('payments').insert({
-      property_id: res?.property_id,
-      reservation_id: reservationId,
-      amount,
-      payment_method: paymentMode.toLowerCase(),
-      status: 'completed',
-      transaction_id: reference || `RCPT-${Date.now().toString().slice(-6)}`,
-    })
+    await Promise.all([
+      supabase
+        .from('reservations')
+        .update({
+          paid_amount: newPaid,
+          payment_status: paymentStatus,
+          payment_mode: paymentMode,
+          transaction_reference: reference || null,
+        })
+        .eq('id', reservationId),
+      supabase.from('payments').insert({
+        property_id: res?.property_id,
+        reservation_id: reservationId,
+        amount,
+        payment_method: paymentMode.toLowerCase(),
+        status: 'completed',
+        transaction_id: reference || `RCPT-${Date.now().toString().slice(-6)}`,
+      }),
+    ])
 
     return { success: true }
   } catch (err: any) {

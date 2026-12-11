@@ -1,4 +1,5 @@
 import React from 'react'
+import { resolveAuthContext } from '@/services/tenant.service'
 import { getProperties, getBuildings } from '@/services/property.service'
 import RoomBuildingsClient from '@/components/rooms/RoomBuildingsClient'
 import Link from 'next/link'
@@ -9,7 +10,8 @@ export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Building Blocks & Wings | StayNext' }
 
 export default async function RoomsBuildingsPage() {
-  const properties = await getProperties()
+  const ctx = await resolveAuthContext()
+  const properties = await getProperties(undefined, undefined, undefined, ctx?.tenantId)
   const primaryProp = properties[0]
 
   if (!primaryProp) {
@@ -29,7 +31,7 @@ export default async function RoomsBuildingsPage() {
     )
   }
 
-  const buildings = await getBuildings(primaryProp.id)
+  const buildings = await getBuildings(primaryProp.id, ctx?.allowedPropertyIds)
 
   return (
     <RoomBuildingsClient

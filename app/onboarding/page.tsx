@@ -16,7 +16,7 @@ export default async function OnboardingPage() {
     redirect('/login')
   }
 
-  const profile = await getServerTenantProfile()
+  const profile = await getServerTenantProfile(user)
 
   // If already active and valid, redirect to the software dashboard!
   if (profile && profile.isActive && !profile.isExpired) {

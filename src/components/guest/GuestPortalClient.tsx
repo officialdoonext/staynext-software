@@ -292,6 +292,17 @@ export default function GuestPortalClient({
     }
   }
 
+  // Extract unique menu categories for food & beverage (must run unconditionally before early return)
+  const foodCategories = React.useMemo(() => {
+    const fnb = catalog.find((c) => c.slug === 'food-beverage')
+    if (!fnb || !fnb.items) return []
+    const cats = new Set<string>()
+    fnb.items.forEach((it) => {
+      if (it.category_name) cats.add(it.category_name)
+    })
+    return Array.from(cats)
+  }, [catalog])
+
   if (!isValid) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
@@ -312,17 +323,6 @@ export default function GuestPortalClient({
   }
 
   const activeCategory = catalog.find((c) => c.slug === activeCategorySlug) || catalog[0]
-
-  // Extract unique menu categories for food & beverage
-  const foodCategories = React.useMemo(() => {
-    const fnb = catalog.find((c) => c.slug === 'food-beverage')
-    if (!fnb || !fnb.items) return []
-    const cats = new Set<string>()
-    fnb.items.forEach((it) => {
-      if (it.category_name) cats.add(it.category_name)
-    })
-    return Array.from(cats)
-  }, [catalog])
 
   // Filter category items
   const filteredItems = (activeCategory?.items || []).filter((it) => {

@@ -27,50 +27,81 @@ export interface HousekeepingTaskItem {
 /**
  * Fetch housekeeping turnover tasks and guest QR requests
  */
-export async function getHousekeepingTasks(propertyId?: string): Promise<HousekeepingTaskItem[]> {
-  const allowedPropertyIds = await getTenantPropertyIds()
+const HOUSEKEEPING_COLUMNS = `
+  id, room_id, task_type, priority, status, assigned_to, notes,
+  scheduled_date, completed_at, created_at
+`
+
+const GUEST_SERVICE_HK_COLUMNS = `
+  id, property_id, room_id, guest_name, guest_phone, request_type,
+  description, guest_notes, priority, status, created_at
+`
+
+export async function getHousekeepingTasks(
+  propertyId?: string,
+  preloadedAllowedIds?: string[]
+): Promise<HousekeepingTaskItem[]> {
+  const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
   if (allowedPropertyIds.length === 0) return []
   if (propertyId && !allowedPropertyIds.includes(propertyId)) return []
   const targetPropertyIds = propertyId ? [propertyId] : allowedPropertyIds
 
   const supabase = createAdminClient()
 
-  // 1. Fetch from housekeeping_tasks (DO NOT join employees because foreign key doesn't exist)
-  const query = supabase
-    .from('housekeeping_tasks')
-    .select(`
-      *,
-      room:rooms(id, room_number, property_id, floor:floors(name, floor_number))
-    `)
-    .in('property_id', targetPropertyIds)
-    .order('created_at', { ascending: false })
+  // Fetch housekeeping tasks & QR housekeeping requests concurrently (strictly property-scoped)
+  const [{ data, error }, { data: gData, error: gError }] = await Promise.all([
+    supabase
+      .from('housekeeping_tasks')
+      .select(`
+        ${HOUSEKEEPING_COLUMNS},
+        room:rooms(id, room_number, property_id, floor:floors(name, floor_number))
+      `)
+      .in('property_id', targetPropertyIds)
+      .order('created_at', { ascending: false })
+      .limit(250),
+    supabase
+      .from('guest_service_requests')
+      .select(GUEST_SERVICE_HK_COLUMNS)
+      .eq('category_slug', 'housekeeping')
+      .in('property_id', targetPropertyIds)
+      .order('created_at', { ascending: false })
+      .limit(200),
+  ])
 
-  const { data, error } = await query
   if (error) {
     console.error('getHousekeepingTasks error:', error)
   }
-
-  let hkData = data
-  if (!hkData && error) {
-    // Graceful fallback without complex join
-    let fb = supabase
-      .from('housekeeping_tasks')
-      .select('*')
-      .in('property_id', targetPropertyIds)
-      .order('created_at', { ascending: false })
-    const { data: fbData } = await fb
-    if (fbData) hkData = fbData
+  if (gError) {
+    console.error('Error fetching guest_service_requests for housekeeping:', gError)
   }
 
-  // Pre-fetch room mapping
-  const roomIds = (hkData || []).map((t: any) => t.room_id).filter(Boolean)
+  let hkData: any[] | null = (data as any[] | null)
+  if (!hkData && error) {
+    const { data: fbData } = await supabase
+      .from('housekeeping_tasks')
+      .select(HOUSEKEEPING_COLUMNS)
+      .in('property_id', targetPropertyIds)
+      .order('created_at', { ascending: false })
+      .limit(250)
+    if (fbData) hkData = fbData as any[]
+  }
+
+  // Batch fetch any missing room metadata across both lists
+  const missingRoomIds = new Set<string>()
+  for (const t of (hkData || []) as any[]) {
+    if (t.room_id && !t.room?.room_number) missingRoomIds.add(t.room_id)
+  }
+  for (const gr of (gData || []) as any[]) {
+    if (gr.room_id) missingRoomIds.add(gr.room_id)
+  }
+
   const roomsMap: Record<string, { room_number: string; floor_name: string; property_id: string }> = {}
-  if (roomIds.length > 0) {
+  if (missingRoomIds.size > 0) {
     try {
       const { data: rData } = await supabase
         .from('rooms')
         .select('id, room_number, property_id, floor:floors(name, floor_number)')
-        .in('id', roomIds)
+        .in('id', Array.from(missingRoomIds))
       if (rData) {
         for (const r of rData) {
           const fName = (r.floor as any)?.name || ((r.floor as any)?.floor_number ? `Floor ${(r.floor as any).floor_number}` : 'Floor 1')
@@ -123,83 +154,46 @@ export async function getHousekeepingTasks(propertyId?: string): Promise<Houseke
     }
   }
 
-  // 2. Also query guest_service_requests where category_slug = 'housekeeping'
-  try {
-    let gQuery = supabase
-      .from('guest_service_requests')
-      .select('*')
-      .eq('category_slug', 'housekeeping')
-      .order('created_at', { ascending: false })
+  if (gData && gData.length > 0) {
+    for (const gr of gData) {
+      const grTime = new Date(gr.created_at).getTime()
+      const match = tasks.find(
+        (t) => t.room_id === gr.room_id && Math.abs(new Date(t.created_at).getTime() - grTime) < 30000
+      )
 
-    if (propertyId) {
-      gQuery = gQuery.eq('property_id', propertyId)
-    }
-
-    const { data: gData, error: gError } = await gQuery
-    if (gError) {
-      console.error('Error fetching guest_service_requests for housekeeping:', gError)
-    }
-
-    if (gData && gData.length > 0) {
-      const gRoomIds = gData.map((gr: any) => gr.room_id).filter(Boolean)
-      const gRoomsMap: Record<string, { room_number: string; floor_name: string }> = {}
-      if (gRoomIds.length > 0) {
-        try {
-          const { data: grRooms } = await supabase
-            .from('rooms')
-            .select('id, room_number, floor:floors(name, floor_number)')
-            .in('id', gRoomIds)
-          if (grRooms) {
-            for (const r of grRooms) {
-              const fName = (r.floor as any)?.name || ((r.floor as any)?.floor_number ? `Floor ${(r.floor as any).floor_number}` : 'Floor 1')
-              gRoomsMap[r.id] = { room_number: r.room_number, floor_name: fName }
-            }
-          }
-        } catch {}
-      }
-
-      for (const gr of gData) {
-        const grTime = new Date(gr.created_at).getTime()
-        const match = tasks.find(
-          (t) => t.room_id === gr.room_id && Math.abs(new Date(t.created_at).getTime() - grTime) < 30000
-        )
-
-        if (match) {
-          if (gr.guest_name && (!match.guest_name || match.guest_name === 'Guest')) {
-            match.guest_name = gr.guest_name
-          }
-          if (gr.guest_phone && !match.guest_phone) {
-            match.guest_phone = gr.guest_phone
-          }
-          match.source = 'room_qr'
-        } else {
-          const fullNotes = [
-            `[Room QR Request - Guest: ${gr.guest_name || 'Guest'}${gr.guest_phone ? ` (${gr.guest_phone})` : ''}]`,
-            gr.request_type ? `Service: ${gr.request_type}` : '',
-            gr.description && gr.description !== gr.request_type ? `Details: ${gr.description}` : '',
-            gr.guest_notes ? `Guest Instructions: ${gr.guest_notes}` : '',
-          ].filter(Boolean).join('\n')
-
-          tasks.push({
-            id: gr.id,
-            room_id: gr.room_id,
-            room_number: gRoomsMap[gr.room_id]?.room_number || 'Room',
-            floor_name: gRoomsMap[gr.room_id]?.floor_name || 'Floor 1',
-            task_type: gr.request_type || 'Room Cleaning',
-            priority: gr.priority || 'medium',
-            status: gr.status === 'completed' || gr.status === 'resolved' ? 'completed' : gr.status === 'in_progress' ? 'in_progress' : 'pending',
-            assigned_employee_name: 'Unassigned',
-            notes: fullNotes,
-            guest_name: gr.guest_name,
-            guest_phone: gr.guest_phone,
-            source: 'room_qr',
-            created_at: gr.created_at,
-          })
+      if (match) {
+        if (gr.guest_name && (!match.guest_name || match.guest_name === 'Guest')) {
+          match.guest_name = gr.guest_name
         }
+        if (gr.guest_phone && !match.guest_phone) {
+          match.guest_phone = gr.guest_phone
+        }
+        match.source = 'room_qr'
+      } else {
+        const fullNotes = [
+          `[Room QR Request - Guest: ${gr.guest_name || 'Guest'}${gr.guest_phone ? ` (${gr.guest_phone})` : ''}]`,
+          gr.request_type ? `Service: ${gr.request_type}` : '',
+          gr.description && gr.description !== gr.request_type ? `Details: ${gr.description}` : '',
+          gr.guest_notes ? `Guest Instructions: ${gr.guest_notes}` : '',
+        ].filter(Boolean).join('\n')
+
+        tasks.push({
+          id: gr.id,
+          room_id: gr.room_id,
+          room_number: roomsMap[gr.room_id]?.room_number || 'Room',
+          floor_name: roomsMap[gr.room_id]?.floor_name || 'Floor 1',
+          task_type: gr.request_type || 'Room Cleaning',
+          priority: gr.priority || 'medium',
+          status: gr.status === 'completed' || gr.status === 'resolved' ? 'completed' : gr.status === 'in_progress' ? 'in_progress' : 'pending',
+          assigned_employee_name: 'Unassigned',
+          notes: fullNotes,
+          guest_name: gr.guest_name,
+          guest_phone: gr.guest_phone,
+          source: 'room_qr',
+          created_at: gr.created_at,
+        })
       }
     }
-  } catch (gErr) {
-    console.error('Error fetching guest service requests for housekeeping:', gErr)
   }
 
   // Sort by created_at descending
@@ -404,42 +398,49 @@ export async function getHousekeepingTypes(params: {
   const to = from + pageSize - 1
 
   try {
+    const allowedPropertyIds = await getTenantPropertyIds()
+    if (allowedPropertyIds.length === 0) {
+      return { data: [], totalCount: 0, page, pageSize, totalPages: 0 }
+    }
+    if (params.propertyId && !allowedPropertyIds.includes(params.propertyId)) {
+      return { data: [], totalCount: 0, page, pageSize, totalPages: 0 }
+    }
+    const targetPropertyIds = params.propertyId ? [params.propertyId] : allowedPropertyIds
+
     const supabase = await createClient()
 
     let query = supabase
       .from('housekeeping_types')
-      .select('*', { count: 'exact' })
+      .select('id, property_id, name, description, estimated_minutes, priority, is_active, created_at', { count: 'exact' })
+      .in('property_id', targetPropertyIds)
       .order('created_at', { ascending: false })
       .range(from, to)
-
-    if (params.propertyId) {
-      query = query.eq('property_id', params.propertyId)
-    }
 
     if (params.search && params.search.trim()) {
       query = query.ilike('name', `%${params.search.trim()}%`)
     }
 
-    let { data, count, error } = await query
+    const initialRes = await query
+    let data = initialRes.data
+    let count = initialRes.count
+    let error = initialRes.error
 
-    if (error || !data || data.length === 0) {
+    if (error) {
       try {
         const admin = createAdminClient()
         let adminQuery = admin
           .from('housekeeping_types')
-          .select('*', { count: 'exact' })
+          .select('id, property_id, name, description, estimated_minutes, priority, is_active, created_at', { count: 'exact' })
+          .in('property_id', targetPropertyIds)
           .order('created_at', { ascending: false })
           .range(from, to)
 
-        if (params.propertyId) {
-          adminQuery = adminQuery.eq('property_id', params.propertyId)
-        }
         if (params.search && params.search.trim()) {
           adminQuery = adminQuery.ilike('name', `%${params.search.trim()}%`)
         }
 
         const adminRes = await adminQuery
-        if (adminRes.data && adminRes.data.length > 0) {
+        if (!adminRes.error && adminRes.data) {
           data = adminRes.data
           count = adminRes.count
           error = null

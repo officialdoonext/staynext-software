@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect, useTransition } from 'react'
+import React, { useState, useTransition } from 'react'
 import Link from 'next/link'
 import {
   UtensilsCrossed,
@@ -52,14 +52,6 @@ export function FoodRequestsClient({ initialRequests, propertyId, properties = [
   const router = useRouter()
   const [requests, setRequests] = useState<FoodRequestRecord[]>(initialRequests)
   const [currentPropertyId, setCurrentPropertyId] = useState(propertyId)
-
-  useEffect(() => {
-    setRequests(initialRequests)
-  }, [initialRequests])
-
-  useEffect(() => {
-    setCurrentPropertyId(propertyId)
-  }, [propertyId])
 
   const [statusFilter, setStatusFilter] = useState<string>('all')
   const [searchTerm, setSearchTerm] = useState('')
@@ -121,7 +113,6 @@ export function FoodRequestsClient({ initialRequests, propertyId, properties = [
           },
         }
       )
-      router.refresh()
     } else {
       toast.error(res.error || 'Failed to accept order')
     }
@@ -155,7 +146,6 @@ export function FoodRequestsClient({ initialRequests, propertyId, properties = [
         cancelled: 'Order cancelled',
       }
       toast.success(labelMap[newStatus] || 'Status updated')
-      router.refresh()
     } else {
       toast.error(res.error || 'Failed to update status')
     }

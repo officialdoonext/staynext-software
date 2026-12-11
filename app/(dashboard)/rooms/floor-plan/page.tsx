@@ -1,4 +1,5 @@
-﻿import React from 'react'
+import React from 'react'
+import { resolveAuthContext } from '@/services/tenant.service'
 import { getRooms } from '@/services/room.service'
 import { getFloors, getProperties } from '@/services/property.service'
 import FloorPlanClient from './FloorPlanClient'
@@ -9,7 +10,8 @@ import { Button } from '@/components/ui/button'
 export const metadata = { title: 'Floor Plan & Room Matrix | StayNext' }
 
 export default async function FloorPlanPage() {
-  const properties = await getProperties()
+  const ctx = await resolveAuthContext()
+  const properties = await getProperties(undefined, undefined, undefined, ctx?.tenantId)
   const primaryProp = properties[0]
 
   if (!primaryProp) {
@@ -30,8 +32,8 @@ export default async function FloorPlanPage() {
   }
 
   const [{ rooms }, floors] = await Promise.all([
-    getRooms(primaryProp.id),
-    getFloors(primaryProp.id),
+    getRooms(primaryProp.id, undefined, ctx?.allowedPropertyIds),
+    getFloors(primaryProp.id, undefined, ctx?.allowedPropertyIds),
   ])
 
   return (

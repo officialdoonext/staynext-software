@@ -1,31 +1,36 @@
 import React from 'react'
 import { createClient } from '@/lib/supabase/server'
 import { getFolios } from '@/services/billing.service'
-import { getActiveTenantPropertyId } from '@/services/tenant.service'
+import { resolveAuthContext } from '@/services/tenant.service'
 import { BillingClient } from './BillingClient'
 
 export const metadata = { title: 'Billing & Folios | StayNext' }
 
 export default async function BillingPage() {
-  const propertyId = (await getActiveTenantPropertyId()) || ''
-  const folios = propertyId ? await getFolios(propertyId) : []
+  const ctx = await resolveAuthContext()
+  const propertyId = ctx?.activePropertyId || ''
 
-  // Compute today's collected payments
-  let todayCollected = 0
-  if (propertyId) {
-    try {
-      const supabase = await createClient()
-      const today = new Date().toISOString().split('T')[0]
-      const { data: payments } = await supabase
-        .from('payments')
-        .select('amount')
-        .eq('property_id', propertyId)
-        .gte('created_at', `${today}T00:00:00`)
-        .eq('status', 'completed')
-
-      todayCollected = (payments || []).reduce((acc: number, p: any) => acc + Number(p.amount || 0), 0)
-    } catch {}
+  if (!propertyId) {
+    return <BillingClient initialFolios={[]} propertyId="" todayCollected={0} />
   }
+
+  const supabase = await createClient()
+  const today = new Date().toISOString().split('T')[0]
+
+  const [folios, paymentsRes] = await Promise.all([
+    getFolios(propertyId, undefined, ctx?.allowedPropertyIds),
+    supabase
+      .from('payments')
+      .select('amount')
+      .eq('property_id', propertyId)
+      .gte('created_at', `${today}T00:00:00`)
+      .eq('status', 'completed'),
+  ])
+
+  const todayCollected = (paymentsRes.data || []).reduce(
+    (acc: number, p: { amount?: number }) => acc + Number(p.amount || 0),
+    0
+  )
 
   return (
     <BillingClient

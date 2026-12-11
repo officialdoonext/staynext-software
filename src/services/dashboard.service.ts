@@ -1,5 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
-import { getTenantPropertyIds } from '@/services/tenant.service'
+import { getTenantPropertyIds, resolveAuthContext } from '@/services/tenant.service'
 
 export function isSupabaseConfigured(): boolean {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -54,7 +54,7 @@ export interface DashboardStats {
   nightAuditCompleted: boolean
 }
 
-const emptyStats: DashboardStats = {
+export const emptyDashboardStats: DashboardStats = {
   totalReservations: 0,
   todayCheckIns: 0,
   todayCheckOuts: 0,
@@ -94,329 +94,6 @@ const emptyStats: DashboardStats = {
   nightAuditCompleted: false,
 }
 
-export async function getDashboardStats(propertyId?: string): Promise<DashboardStats> {
-  if (!isSupabaseConfigured()) {
-    return emptyStats
-  }
-
-  const allowedPropertyIds = await getTenantPropertyIds()
-  if (allowedPropertyIds.length === 0) {
-    return emptyStats
-  }
-
-  if (propertyId && !allowedPropertyIds.includes(propertyId)) {
-    return emptyStats
-  }
-
-  const targetPropertyIds = propertyId ? [propertyId] : allowedPropertyIds
-
-  try {
-    const supabase = await createClient()
-    const today = new Date().toISOString().split('T')[0]
-    const monthStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1)
-      .toISOString()
-      .split('T')[0]
-
-    // Count reservations
-    const totalQuery = supabase.from('reservations').select('*', { count: 'exact', head: true }).in('property_id', targetPropertyIds)
-    const { count: totalReservations } = await totalQuery
-
-    const checkInsQuery = supabase
-      .from('reservations')
-      .select('*', { count: 'exact', head: true })
-      .eq('check_in_date', today)
-      .in('status', ['confirmed', 'checked_in'])
-      .in('property_id', targetPropertyIds)
-    const { count: todayCheckIns } = await checkInsQuery
-
-    const checkOutsQuery = supabase
-      .from('reservations')
-      .select('*', { count: 'exact', head: true })
-      .eq('check_out_date', today)
-      .eq('status', 'checked_in')
-      .in('property_id', targetPropertyIds)
-    const { count: todayCheckOuts } = await checkOutsQuery
-
-    const upcomingQuery = supabase
-      .from('reservations')
-      .select('*', { count: 'exact', head: true })
-      .gt('check_in_date', today)
-      .eq('status', 'confirmed')
-      .in('property_id', targetPropertyIds)
-    const { count: upcomingReservations } = await upcomingQuery
-
-    const pendingQuery = supabase
-      .from('reservations')
-      .select('*', { count: 'exact', head: true })
-      .eq('status', 'pending')
-      .in('property_id', targetPropertyIds)
-    const { count: pendingReservations } = await pendingQuery
-
-    const cancelledQuery = supabase
-      .from('reservations')
-      .select('*', { count: 'exact', head: true })
-      .eq('status', 'cancelled')
-      .in('property_id', targetPropertyIds)
-    const { count: cancelledReservations } = await cancelledQuery
-
-    // Room counts
-    const totalRoomsQuery = supabase.from('rooms').select('*', { count: 'exact', head: true }).in('property_id', targetPropertyIds)
-    const { count: totalRooms } = await totalRoomsQuery
-
-    const availableQuery = supabase
-      .from('rooms')
-      .select('*', { count: 'exact', head: true })
-      .eq('status', 'available')
-      .in('property_id', targetPropertyIds)
-    const { count: availableRooms } = await availableQuery
-
-    const occupiedQuery = supabase
-      .from('rooms')
-      .select('*', { count: 'exact', head: true })
-      .eq('status', 'occupied')
-      .in('property_id', targetPropertyIds)
-    const { count: occupiedRooms } = await occupiedQuery
-
-    const reservedQuery = supabase
-      .from('rooms')
-      .select('*', { count: 'exact', head: true })
-      .eq('status', 'reserved')
-      .in('property_id', targetPropertyIds)
-    const { count: reservedRooms } = await reservedQuery
-
-    const dirtyQuery = supabase
-      .from('rooms')
-      .select('*', { count: 'exact', head: true })
-      .eq('status', 'dirty')
-      .in('property_id', targetPropertyIds)
-    const { count: dirtyRooms } = await dirtyQuery
-
-    const cleaningQuery = supabase
-      .from('rooms')
-      .select('*', { count: 'exact', head: true })
-      .eq('status', 'cleaning')
-      .in('property_id', targetPropertyIds)
-    const { count: cleaningRooms } = await cleaningQuery
-
-    const maintenanceQuery = supabase
-      .from('rooms')
-      .select('*', { count: 'exact', head: true })
-      .eq('status', 'maintenance')
-      .in('property_id', targetPropertyIds)
-    const { count: maintenanceRooms } = await maintenanceQuery
-
-    const outOfOrderQuery = supabase
-      .from('rooms')
-      .select('*', { count: 'exact', head: true })
-      .eq('status', 'out_of_order')
-      .in('property_id', targetPropertyIds)
-    const { count: outOfOrderRooms } = await outOfOrderQuery
-
-    // Financial aggregation
-    const todayPaymentsQuery = supabase
-      .from('payments')
-      .select('amount')
-      .gte('created_at', `${today}T00:00:00`)
-      .eq('status', 'completed')
-      .in('property_id', targetPropertyIds)
-    const { data: todayPayments } = await todayPaymentsQuery
-
-    const monthlyPaymentsQuery = supabase
-      .from('payments')
-      .select('amount')
-      .gte('created_at', `${monthStart}T00:00:00`)
-      .eq('status', 'completed')
-      .in('property_id', targetPropertyIds)
-    const { data: monthlyPayments } = await monthlyPaymentsQuery
-
-    const pendingPaymentsQuery = supabase
-      .from('guest_folios')
-      .select('balance')
-      .gt('balance', 0)
-      .in('property_id', targetPropertyIds)
-    const { data: pendingPaymentsData } = await pendingPaymentsQuery
-
-    const todayExpensesQuery = supabase
-      .from('expenses')
-      .select('amount')
-      .gte('created_at', `${today}T00:00:00`)
-      .in('property_id', targetPropertyIds)
-    const { data: todayExpensesData } = await todayExpensesQuery
-
-    const todayRevenue = (todayPayments || []).reduce(
-      (sum: number, p: { amount: number }) => sum + (p.amount || 0),
-      0
-    )
-    const monthlyRevenue = (monthlyPayments || []).reduce(
-      (sum: number, p: { amount: number }) => sum + (p.amount || 0),
-      0
-    )
-    const pendingPayments = (pendingPaymentsData || []).reduce(
-      (sum: number, p: { balance?: number; amount?: number }) =>
-        sum + (p.balance || p.amount || 0),
-      0
-    )
-    const todayExpenses = (todayExpensesData || []).reduce(
-      (sum: number, e: { amount: number }) => sum + (e.amount || 0),
-      0
-    )
-
-    // India Specific Operational Metrics Queries
-    let walkInGuests = 0
-    let foreignGuestArrivals = 0
-    let formIIIPending = 0
-    let formIIISubmitted = 0
-    let idVerificationPending = 0
-    let cashCollection = 0
-    let upiCollection = 0
-    let cardCollection = 0
-    let cgstCollected = 0
-    let sgstCollected = 0
-    let igstCollected = 0
-    let gstRevenue = 0
-    let nightAuditCompleted = false
-
-    try {
-      const walkInsQuery = supabase
-        .from('reservations')
-        .select('*', { count: 'exact', head: true })
-        .eq('check_in_date', today)
-        .eq('booking_type', 'Walk-in')
-        .in('property_id', targetPropertyIds)
-      const { count } = await walkInsQuery
-      walkInGuests = count || 0
-    } catch {}
-
-    try {
-      const foreignQuery = supabase
-        .from('foreign_guest_details')
-        .select('id, reservations!inner(property_id)', { count: 'exact', head: true })
-        .eq('arrival_date_in_india', today)
-        .in('reservations.property_id', targetPropertyIds)
-      const { count } = await foreignQuery
-      foreignGuestArrivals = count || 0
-    } catch {}
-
-    try {
-      const formIIIPendingQuery = supabase
-        .from('form_iii_reports')
-        .select('*', { count: 'exact', head: true })
-        .eq('report_status', 'Pending')
-        .in('property_id', targetPropertyIds)
-      const { count } = await formIIIPendingQuery
-      formIIIPending = count || 0
-    } catch {}
-
-    try {
-      const formIIISubmittedQuery = supabase
-        .from('form_iii_reports')
-        .select('*', { count: 'exact', head: true })
-        .eq('report_status', 'Submitted')
-        .in('property_id', targetPropertyIds)
-      const { count } = await formIIISubmittedQuery
-      formIIISubmitted = count || 0
-    } catch {}
-
-    try {
-      const idVerifyQuery = supabase
-        .from('reservations')
-        .select('*', { count: 'exact', head: true })
-        .eq('id_verification_status', 'Pending')
-        .in('property_id', targetPropertyIds)
-      const { count } = await idVerifyQuery
-      idVerificationPending = count || 0
-    } catch {}
-
-    try {
-      const paymentsMethodQuery = supabase
-        .from('payments')
-        .select('amount, payment_method')
-        .gte('created_at', `${today}T00:00:00`)
-        .eq('status', 'completed')
-        .in('property_id', targetPropertyIds)
-      const { data: todayPaymentMethods } = await paymentsMethodQuery
-
-      ;(todayPaymentMethods || []).forEach((p: any) => {
-        const amt = Number(p.amount) || 0
-        const method = (p.payment_method || '').toLowerCase()
-        if (method.includes('cash')) cashCollection += amt
-        else if (method.includes('upi')) upiCollection += amt
-        else cardCollection += amt
-      })
-    } catch {}
-
-    try {
-      const taxQuery = supabase
-        .from('reservations')
-        .select('cgst_amount, sgst_amount, igst_amount')
-        .eq('check_in_date', today)
-        .in('property_id', targetPropertyIds)
-      const { data: taxData } = await taxQuery
-
-      ;(taxData || []).forEach((t: any) => {
-        cgstCollected += Number(t.cgst_amount) || 0
-        sgstCollected += Number(t.sgst_amount) || 0
-        igstCollected += Number(t.igst_amount) || 0
-      })
-      gstRevenue = cgstCollected + sgstCollected + igstCollected
-    } catch {}
-
-    try {
-      const nightAuditQuery = supabase
-        .from('night_audit_records')
-        .select('id')
-        .eq('audit_date', today)
-        .eq('status', 'Completed')
-        .in('property_id', targetPropertyIds)
-        .limit(1)
-      const { data: auditRows } = await nightAuditQuery
-      nightAuditCompleted = !!(auditRows && auditRows.length > 0)
-    } catch {}
-
-    return {
-      totalReservations: totalReservations || 0,
-      todayCheckIns: todayCheckIns || 0,
-      todayCheckOuts: todayCheckOuts || 0,
-      upcomingReservations: upcomingReservations || 0,
-      pendingReservations: pendingReservations || 0,
-      cancelledReservations: cancelledReservations || 0,
-      totalRooms: totalRooms || 0,
-      availableRooms: availableRooms || 0,
-      occupiedRooms: occupiedRooms || 0,
-      reservedRooms: reservedRooms || 0,
-      dirtyRooms: dirtyRooms || 0,
-      cleaningRooms: cleaningRooms || 0,
-      maintenanceRooms: maintenanceRooms || 0,
-      outOfOrderRooms: outOfOrderRooms || 0,
-      todayRevenue,
-      monthlyRevenue,
-      totalPaymentsReceived: monthlyRevenue,
-      pendingPayments,
-      outstandingBalance: pendingPayments,
-      todayExpenses,
-
-      walkInGuests,
-      foreignGuestArrivals,
-      formIIIPending,
-      formIIISubmitted,
-      idVerificationPending,
-      gstRevenue,
-      cgstCollected,
-      sgstCollected,
-      igstCollected,
-      cashCollection,
-      upiCollection,
-      cardCollection,
-      payLaterBalance: pendingPayments,
-      pendingRoomCleaning: (dirtyRooms || 0) + (cleaningRooms || 0),
-      roomMaintenance: (maintenanceRooms || 0) + (outOfOrderRooms || 0),
-      nightAuditCompleted,
-    }
-  } catch {
-    return emptyStats
-  }
-}
-
 export interface ReservationRow {
   id: string
   reservation_number: string
@@ -438,21 +115,428 @@ export interface ReservationRow {
   booking_source?: string
 }
 
-export async function getTodayArrivals(propertyId?: string): Promise<ReservationRow[]> {
-  if (!isSupabaseConfigured()) {
-    return []
+export interface RevenueDataPoint {
+  date: string
+  revenue: number
+  expenses: number
+}
+
+export interface RoomTypePerformance {
+  id: string
+  roomType: string
+  totalRooms: number
+  occupiedRooms: number
+  occupancyRate: number
+  revenue: number
+}
+
+export interface HousekeepingOverview {
+  requiresCleaning: number
+  inProgress: number
+  completed: number
+  awaitingInspection: number
+  assignedStaffCount: number
+}
+
+export interface BookingSourceData {
+  name: string
+  value: number
+}
+
+export interface BookingTrendData {
+  date: string
+  count: number
+}
+
+export interface DashboardBundle {
+  stats: DashboardStats
+  arrivals: ReservationRow[]
+  departures: ReservationRow[]
+  recentReservations: ReservationRow[]
+  revenueData: RevenueDataPoint[]
+  roomTypePerf: RoomTypePerformance[]
+  housekeeping: HousekeepingOverview
+  bookingSources: BookingSourceData[]
+  bookingTrends: BookingTrendData[]
+}
+
+const emptyHousekeeping: HousekeepingOverview = {
+  requiresCleaning: 0,
+  inProgress: 0,
+  completed: 0,
+  awaitingInspection: 0,
+  assignedStaffCount: 0,
+}
+
+function buildEmptyDateBuckets(days: number): { date: string; count: number }[] {
+  const result: { date: string; count: number }[] = []
+  for (let i = 0; i < days; i++) {
+    const d = new Date()
+    d.setDate(d.getDate() - (days - 1 - i))
+    result.push({ date: d.toISOString().split('T')[0], count: 0 })
+  }
+  return result
+}
+
+function buildEmptyRevenueBuckets(days: number): RevenueDataPoint[] {
+  return buildEmptyDateBuckets(days).map((b) => ({
+    date: b.date,
+    revenue: 0,
+    expenses: 0,
+  }))
+}
+
+async function resolveTargetPropertyIds(
+  propertyId?: string,
+  preloadedAllowedIds?: string[]
+): Promise<string[] | null> {
+  if (!isSupabaseConfigured()) return null
+  const allowed = preloadedAllowedIds ?? (await getTenantPropertyIds())
+  if (allowed.length === 0) return []
+  if (propertyId && !allowed.includes(propertyId)) return []
+  return propertyId ? [propertyId] : allowed
+}
+
+function normalizeStatsPayload(raw: unknown): DashboardStats {
+  if (!raw || typeof raw !== 'object') return emptyDashboardStats
+  const r = raw as Record<string, unknown>
+  return {
+    totalReservations: Number(r.totalReservations) || 0,
+    todayCheckIns: Number(r.todayCheckIns) || 0,
+    todayCheckOuts: Number(r.todayCheckOuts) || 0,
+    upcomingReservations: Number(r.upcomingReservations) || 0,
+    pendingReservations: Number(r.pendingReservations) || 0,
+    cancelledReservations: Number(r.cancelledReservations) || 0,
+    totalRooms: Number(r.totalRooms) || 0,
+    availableRooms: Number(r.availableRooms) || 0,
+    occupiedRooms: Number(r.occupiedRooms) || 0,
+    reservedRooms: Number(r.reservedRooms) || 0,
+    dirtyRooms: Number(r.dirtyRooms) || 0,
+    cleaningRooms: Number(r.cleaningRooms) || 0,
+    maintenanceRooms: Number(r.maintenanceRooms) || 0,
+    outOfOrderRooms: Number(r.outOfOrderRooms) || 0,
+    todayRevenue: Number(r.todayRevenue) || 0,
+    monthlyRevenue: Number(r.monthlyRevenue) || 0,
+    totalPaymentsReceived: Number(r.totalPaymentsReceived) || 0,
+    pendingPayments: Number(r.pendingPayments) || 0,
+    outstandingBalance: Number(r.outstandingBalance) || 0,
+    todayExpenses: Number(r.todayExpenses) || 0,
+    walkInGuests: Number(r.walkInGuests) || 0,
+    foreignGuestArrivals: Number(r.foreignGuestArrivals) || 0,
+    formIIIPending: Number(r.formIIIPending) || 0,
+    formIIISubmitted: Number(r.formIIISubmitted) || 0,
+    idVerificationPending: Number(r.idVerificationPending) || 0,
+    gstRevenue: Number(r.gstRevenue) || 0,
+    cgstCollected: Number(r.cgstCollected) || 0,
+    sgstCollected: Number(r.sgstCollected) || 0,
+    igstCollected: Number(r.igstCollected) || 0,
+    cashCollection: Number(r.cashCollection) || 0,
+    upiCollection: Number(r.upiCollection) || 0,
+    cardCollection: Number(r.cardCollection) || 0,
+    payLaterBalance: Number(r.payLaterBalance) || 0,
+    pendingRoomCleaning: Number(r.pendingRoomCleaning) || 0,
+    roomMaintenance: Number(r.roomMaintenance) || 0,
+    nightAuditCompleted: Boolean(r.nightAuditCompleted),
+  }
+}
+
+async function fetchDashboardStatsFallback(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  targetPropertyIds: string[]
+): Promise<DashboardStats> {
+  const today = new Date().toISOString().split('T')[0]
+  const startOfMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1)
+    .toISOString()
+    .split('T')[0]
+
+  const [
+    totalResQ,
+    checkInsQ,
+    checkOutsQ,
+    upcomingQ,
+    pendingResQ,
+    cancelledQ,
+    totalRoomsQ,
+    availRoomsQ,
+    occRoomsQ,
+    reservedRoomsQ,
+    dirtyRoomsQ,
+    cleaningRoomsQ,
+    maintRoomsQ,
+    oooRoomsQ,
+    todayPayQ,
+    monthPayQ,
+    pendingPayQ,
+    todayExpQ,
+    walkInsQ,
+    foreignQ,
+    formIIIPendingQ,
+    formIIISubQ,
+    idVerifyQ,
+    taxQ,
+    nightAuditQ,
+  ] = await Promise.all([
+    supabase
+      .from('reservations')
+      .select('id', { count: 'exact', head: true })
+      .in('property_id', targetPropertyIds),
+    supabase
+      .from('reservations')
+      .select('id', { count: 'exact', head: true })
+      .eq('check_in_date', today)
+      .in('status', ['confirmed', 'checked_in'])
+      .in('property_id', targetPropertyIds),
+    supabase
+      .from('reservations')
+      .select('id', { count: 'exact', head: true })
+      .eq('check_out_date', today)
+      .in('status', ['checked_in', 'checked_out'])
+      .in('property_id', targetPropertyIds),
+    supabase
+      .from('reservations')
+      .select('id', { count: 'exact', head: true })
+      .gt('check_in_date', today)
+      .eq('status', 'confirmed')
+      .in('property_id', targetPropertyIds),
+    supabase
+      .from('reservations')
+      .select('id', { count: 'exact', head: true })
+      .eq('status', 'pending')
+      .in('property_id', targetPropertyIds),
+    supabase
+      .from('reservations')
+      .select('id', { count: 'exact', head: true })
+      .eq('status', 'cancelled')
+      .in('property_id', targetPropertyIds),
+    supabase
+      .from('rooms')
+      .select('id', { count: 'exact', head: true })
+      .in('property_id', targetPropertyIds),
+    supabase
+      .from('rooms')
+      .select('id', { count: 'exact', head: true })
+      .eq('status', 'available')
+      .in('property_id', targetPropertyIds),
+    supabase
+      .from('rooms')
+      .select('id', { count: 'exact', head: true })
+      .eq('status', 'occupied')
+      .in('property_id', targetPropertyIds),
+    supabase
+      .from('rooms')
+      .select('id', { count: 'exact', head: true })
+      .eq('status', 'reserved')
+      .in('property_id', targetPropertyIds),
+    supabase
+      .from('rooms')
+      .select('id', { count: 'exact', head: true })
+      .eq('status', 'dirty')
+      .in('property_id', targetPropertyIds),
+    supabase
+      .from('rooms')
+      .select('id', { count: 'exact', head: true })
+      .eq('status', 'cleaning')
+      .in('property_id', targetPropertyIds),
+    supabase
+      .from('rooms')
+      .select('id', { count: 'exact', head: true })
+      .eq('status', 'maintenance')
+      .in('property_id', targetPropertyIds),
+    supabase
+      .from('rooms')
+      .select('id', { count: 'exact', head: true })
+      .eq('status', 'out_of_order')
+      .in('property_id', targetPropertyIds),
+    supabase
+      .from('payments')
+      .select('amount, payment_method')
+      .gte('created_at', `${today}T00:00:00`)
+      .eq('status', 'completed')
+      .in('property_id', targetPropertyIds),
+    supabase
+      .from('payments')
+      .select('amount')
+      .gte('created_at', `${startOfMonth}T00:00:00`)
+      .eq('status', 'completed')
+      .in('property_id', targetPropertyIds),
+    supabase
+      .from('guest_folios')
+      .select('balance')
+      .gt('balance', 0)
+      .in('property_id', targetPropertyIds),
+    supabase
+      .from('expenses')
+      .select('amount')
+      .gte('created_at', `${today}T00:00:00`)
+      .in('property_id', targetPropertyIds),
+    supabase
+      .from('reservations')
+      .select('id', { count: 'exact', head: true })
+      .eq('check_in_date', today)
+      .eq('booking_type', 'Walk-in')
+      .in('property_id', targetPropertyIds),
+    supabase
+      .from('foreign_guest_details')
+      .select('id, reservations!inner(property_id)', { count: 'exact', head: true })
+      .eq('arrival_date_in_india', today)
+      .in('reservations.property_id', targetPropertyIds),
+    supabase
+      .from('form_iii_reports')
+      .select('id', { count: 'exact', head: true })
+      .eq('report_status', 'Pending')
+      .in('property_id', targetPropertyIds),
+    supabase
+      .from('form_iii_reports')
+      .select('id', { count: 'exact', head: true })
+      .eq('report_status', 'Submitted')
+      .in('property_id', targetPropertyIds),
+    supabase
+      .from('reservations')
+      .select('id', { count: 'exact', head: true })
+      .eq('id_verification_status', 'Pending')
+      .in('property_id', targetPropertyIds),
+    supabase
+      .from('reservations')
+      .select('cgst_amount, sgst_amount, igst_amount')
+      .eq('check_in_date', today)
+      .in('property_id', targetPropertyIds),
+    supabase
+      .from('night_audit_records')
+      .select('id')
+      .eq('audit_date', today)
+      .eq('status', 'Completed')
+      .in('property_id', targetPropertyIds)
+      .limit(1),
+  ])
+
+  let todayRevenue = 0
+  let cashCollection = 0
+  let upiCollection = 0
+  let cardCollection = 0
+  for (const p of (todayPayQ.data || []) as { amount: number; payment_method?: string }[]) {
+    const amt = Number(p.amount) || 0
+    todayRevenue += amt
+    const method = (p.payment_method || '').toLowerCase()
+    if (method.includes('cash')) cashCollection += amt
+    else if (method.includes('upi')) upiCollection += amt
+    else cardCollection += amt
   }
 
-  const allowedPropertyIds = await getTenantPropertyIds()
-  if (allowedPropertyIds.length === 0) return []
-  if (propertyId && !allowedPropertyIds.includes(propertyId)) return []
-  const targetPropertyIds = propertyId ? [propertyId] : allowedPropertyIds
+  const monthlyRevenue = (monthPayQ.data || []).reduce(
+    (sum: number, p: { amount: number }) => sum + (Number(p.amount) || 0),
+    0
+  )
+  const pendingPayments = (pendingPayQ.data || []).reduce(
+    (sum: number, f: { balance?: number }) => sum + (Number(f.balance) || 0),
+    0
+  )
+  const todayExpenses = (todayExpQ.data || []).reduce(
+    (sum: number, e: { amount: number }) => sum + (Number(e.amount) || 0),
+    0
+  )
+
+  let cgstCollected = 0
+  let sgstCollected = 0
+  let igstCollected = 0
+  for (const t of (taxQ.data || []) as {
+    cgst_amount?: number
+    sgst_amount?: number
+    igst_amount?: number
+  }[]) {
+    cgstCollected += Number(t.cgst_amount) || 0
+    sgstCollected += Number(t.sgst_amount) || 0
+    igstCollected += Number(t.igst_amount) || 0
+  }
+
+  const dirtyRooms = dirtyRoomsQ.count || 0
+  const cleaningRooms = cleaningRoomsQ.count || 0
+  const maintenanceRooms = maintRoomsQ.count || 0
+  const outOfOrderRooms = oooRoomsQ.count || 0
+
+  return {
+    totalReservations: totalResQ.count || 0,
+    todayCheckIns: checkInsQ.count || 0,
+    todayCheckOuts: checkOutsQ.count || 0,
+    upcomingReservations: upcomingQ.count || 0,
+    pendingReservations: pendingResQ.count || 0,
+    cancelledReservations: cancelledQ.count || 0,
+    totalRooms: totalRoomsQ.count || 0,
+    availableRooms: availRoomsQ.count || 0,
+    occupiedRooms: occRoomsQ.count || 0,
+    reservedRooms: reservedRoomsQ.count || 0,
+    dirtyRooms,
+    cleaningRooms,
+    maintenanceRooms,
+    outOfOrderRooms,
+    todayRevenue,
+    monthlyRevenue,
+    totalPaymentsReceived: monthlyRevenue,
+    pendingPayments,
+    outstandingBalance: pendingPayments,
+    todayExpenses,
+    walkInGuests: walkInsQ.count || 0,
+    foreignGuestArrivals: foreignQ.count || 0,
+    formIIIPending: formIIIPendingQ.count || 0,
+    formIIISubmitted: formIIISubQ.count || 0,
+    idVerificationPending: idVerifyQ.count || 0,
+    gstRevenue: cgstCollected + sgstCollected + igstCollected,
+    cgstCollected,
+    sgstCollected,
+    igstCollected,
+    cashCollection,
+    upiCollection,
+    cardCollection,
+    payLaterBalance: pendingPayments,
+    pendingRoomCleaning: dirtyRooms + cleaningRooms,
+    roomMaintenance: maintenanceRooms + outOfOrderRooms,
+    nightAuditCompleted: !!(nightAuditQ.data && nightAuditQ.data.length > 0),
+  }
+}
+
+export async function getDashboardStats(
+  propertyId?: string,
+  preloadedAllowedIds?: string[]
+): Promise<DashboardStats> {
+  const targetPropertyIds = await resolveTargetPropertyIds(propertyId, preloadedAllowedIds)
+  if (!targetPropertyIds || targetPropertyIds.length === 0) {
+    return emptyDashboardStats
+  }
+
+  try {
+    const supabase = await createClient()
+    const today = new Date().toISOString().split('T')[0]
+    const monthStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1)
+      .toISOString()
+      .split('T')[0]
+
+    const { data, error } = await supabase.rpc('get_dashboard_summary', {
+      p_property_ids: targetPropertyIds,
+      p_today: today,
+      p_month_start: monthStart,
+    })
+
+    if (!error && data) {
+      return normalizeStatsPayload(data)
+    }
+
+    return await fetchDashboardStatsFallback(supabase, targetPropertyIds)
+  } catch {
+    return emptyDashboardStats
+  }
+}
+
+export async function getTodayArrivals(
+  propertyId?: string,
+  preloadedAllowedIds?: string[]
+): Promise<ReservationRow[]> {
+  const targetPropertyIds = await resolveTargetPropertyIds(propertyId, preloadedAllowedIds)
+  if (!targetPropertyIds || targetPropertyIds.length === 0) return []
 
   try {
     const supabase = await createClient()
     const today = new Date().toISOString().split('T')[0]
 
-    let query = supabase
+    const { data, error } = await supabase
       .from('reservations')
       .select(`
         id,
@@ -475,45 +559,45 @@ export async function getTodayArrivals(propertyId?: string): Promise<Reservation
       .in('status', ['confirmed', 'pending'])
       .in('property_id', targetPropertyIds)
 
-    const { data, error } = await query
     if (error || !data) return []
 
-    return data.map((r: any) => ({
-      id: r.id,
-      reservation_number: r.reservation_number,
-      guest_first_name: r.guests?.first_name || 'Guest',
-      guest_last_name: r.guests?.last_name || '',
-      guest_phone: r.guests?.phone,
-      room_type: r.room_types?.name || 'Standard Room',
-      check_in_date: r.check_in_date,
-      check_out_date: r.check_out_date,
-      check_in_time: '14:00',
-      adults: 1,
-      children: 0,
-      status: r.status,
-      payment_status: r.payment_status,
-      total_amount: r.total_amount || 0,
-    }))
+    return data.map((r: Record<string, unknown>) => {
+      const guest = r.guests as { first_name?: string; last_name?: string; phone?: string } | null
+      const roomType = r.room_types as { name?: string } | null
+      return {
+        id: String(r.id),
+        reservation_number: String(r.reservation_number || ''),
+        guest_first_name: guest?.first_name || 'Guest',
+        guest_last_name: guest?.last_name || '',
+        guest_phone: guest?.phone,
+        room_type: roomType?.name || 'Standard Room',
+        check_in_date: String(r.check_in_date),
+        check_out_date: String(r.check_out_date),
+        check_in_time: '14:00',
+        adults: 1,
+        children: 0,
+        status: String(r.status),
+        payment_status: String(r.payment_status),
+        total_amount: Number(r.total_amount) || 0,
+      }
+    })
   } catch {
     return []
   }
 }
 
-export async function getTodayDepartures(propertyId?: string): Promise<ReservationRow[]> {
-  if (!isSupabaseConfigured()) {
-    return []
-  }
-
-  const allowedPropertyIds = await getTenantPropertyIds()
-  if (allowedPropertyIds.length === 0) return []
-  if (propertyId && !allowedPropertyIds.includes(propertyId)) return []
-  const targetPropertyIds = propertyId ? [propertyId] : allowedPropertyIds
+export async function getTodayDepartures(
+  propertyId?: string,
+  preloadedAllowedIds?: string[]
+): Promise<ReservationRow[]> {
+  const targetPropertyIds = await resolveTargetPropertyIds(propertyId, preloadedAllowedIds)
+  if (!targetPropertyIds || targetPropertyIds.length === 0) return []
 
   try {
     const supabase = await createClient()
     const today = new Date().toISOString().split('T')[0]
 
-    let query = supabase
+    const { data, error } = await supabase
       .from('reservations')
       .select(`
         id,
@@ -535,25 +619,28 @@ export async function getTodayDepartures(propertyId?: string): Promise<Reservati
       .eq('status', 'checked_in')
       .in('property_id', targetPropertyIds)
 
-    const { data, error } = await query
     if (error || !data) return []
 
-    return data.map((r: any) => ({
-      id: r.id,
-      reservation_number: r.reservation_number,
-      guest_first_name: r.guests?.first_name || 'Guest',
-      guest_last_name: r.guests?.last_name || '',
-      room_type: r.room_types?.name || 'Standard',
-      check_in_date: r.check_in_date,
-      check_out_date: r.check_out_date,
-      check_out_time: '11:00 AM',
-      adults: 1,
-      children: 0,
-      status: r.status,
-      payment_status: r.payment_status,
-      total_amount: r.total_amount || 0,
-      outstanding_balance: 0,
-    }))
+    return data.map((r: Record<string, unknown>) => {
+      const guest = r.guests as { first_name?: string; last_name?: string } | null
+      const roomType = r.room_types as { name?: string } | null
+      return {
+        id: String(r.id),
+        reservation_number: String(r.reservation_number || ''),
+        guest_first_name: guest?.first_name || 'Guest',
+        guest_last_name: guest?.last_name || '',
+        room_type: roomType?.name || 'Standard',
+        check_in_date: String(r.check_in_date),
+        check_out_date: String(r.check_out_date),
+        check_out_time: '11:00 AM',
+        adults: 1,
+        children: 0,
+        status: String(r.status),
+        payment_status: String(r.payment_status),
+        total_amount: Number(r.total_amount) || 0,
+        outstanding_balance: 0,
+      }
+    })
   } catch {
     return []
   }
@@ -561,21 +648,16 @@ export async function getTodayDepartures(propertyId?: string): Promise<Reservati
 
 export async function getRecentReservations(
   propertyId?: string,
-  limit = 10
+  limit = 10,
+  preloadedAllowedIds?: string[]
 ): Promise<ReservationRow[]> {
-  if (!isSupabaseConfigured()) {
-    return []
-  }
-
-  const allowedPropertyIds = await getTenantPropertyIds()
-  if (allowedPropertyIds.length === 0) return []
-  if (propertyId && !allowedPropertyIds.includes(propertyId)) return []
-  const targetPropertyIds = propertyId ? [propertyId] : allowedPropertyIds
+  const targetPropertyIds = await resolveTargetPropertyIds(propertyId, preloadedAllowedIds)
+  if (!targetPropertyIds || targetPropertyIds.length === 0) return []
 
   try {
     const supabase = await createClient()
 
-    let query = supabase
+    const { data, error } = await supabase
       .from('reservations')
       .select(`
         id,
@@ -598,55 +680,46 @@ export async function getRecentReservations(
       .order('created_at', { ascending: false })
       .limit(limit)
 
-    const { data, error } = await query
     if (error || !data) return []
 
-    return data.map((r: any) => ({
-      id: r.id,
-      reservation_number: r.reservation_number,
-      guest_first_name: r.guests?.first_name || 'Guest',
-      guest_last_name: r.guests?.last_name || '',
-      room_type: r.room_types?.name || 'Standard Room',
-      check_in_date: r.check_in_date,
-      check_out_date: r.check_out_date,
-      adults: 1,
-      children: 0,
-      status: r.status,
-      payment_status: r.payment_status,
-      total_amount: r.total_amount || 0,
-      booking_source: r.booking_source || 'direct',
-    }))
+    return data.map((r: Record<string, unknown>) => {
+      const guest = r.guests as { first_name?: string; last_name?: string } | null
+      const roomType = r.room_types as { name?: string } | null
+      return {
+        id: String(r.id),
+        reservation_number: String(r.reservation_number || ''),
+        guest_first_name: guest?.first_name || 'Guest',
+        guest_last_name: guest?.last_name || '',
+        room_type: roomType?.name || 'Standard Room',
+        check_in_date: String(r.check_in_date),
+        check_out_date: String(r.check_out_date),
+        adults: 1,
+        children: 0,
+        status: String(r.status),
+        payment_status: String(r.payment_status),
+        total_amount: Number(r.total_amount) || 0,
+        booking_source: String(r.booking_source || 'direct'),
+      }
+    })
   } catch {
     return []
   }
 }
 
-export interface RevenueDataPoint {
-  date: string
-  revenue: number
-  expenses: number
-}
-
 export async function getRevenueChartData(
   propertyId?: string,
-  days = 14
+  days = 14,
+  preloadedAllowedIds?: string[]
 ): Promise<RevenueDataPoint[]> {
   const buckets: Record<string, RevenueDataPoint> = {}
-  for (let i = 0; i < days; i++) {
-    const d = new Date()
-    d.setDate(d.getDate() - (days - 1 - i))
-    const key = d.toISOString().split('T')[0]
-    buckets[key] = { date: key, revenue: 0, expenses: 0 }
+  for (const b of buildEmptyRevenueBuckets(days)) {
+    buckets[b.date] = b
   }
 
-  if (!isSupabaseConfigured()) {
+  const targetPropertyIds = await resolveTargetPropertyIds(propertyId, preloadedAllowedIds)
+  if (!targetPropertyIds || targetPropertyIds.length === 0) {
     return Object.values(buckets)
   }
-
-  const allowedPropertyIds = await getTenantPropertyIds()
-  if (allowedPropertyIds.length === 0) return Object.values(buckets)
-  if (propertyId && !allowedPropertyIds.includes(propertyId)) return Object.values(buckets)
-  const targetPropertyIds = propertyId ? [propertyId] : allowedPropertyIds
 
   try {
     const supabase = await createClient()
@@ -654,28 +727,27 @@ export async function getRevenueChartData(
     startDate.setDate(startDate.getDate() - days)
     const startStr = startDate.toISOString().split('T')[0]
 
-    let paymentsQuery = supabase
-      .from('payments')
-      .select('amount, created_at')
-      .gte('created_at', `${startStr}T00:00:00`)
-      .eq('status', 'completed')
-      .in('property_id', targetPropertyIds)
-    const { data: payments } = await paymentsQuery
+    const [{ data: payments }, { data: expenses }] = await Promise.all([
+      supabase
+        .from('payments')
+        .select('amount, created_at')
+        .gte('created_at', `${startStr}T00:00:00`)
+        .eq('status', 'completed')
+        .in('property_id', targetPropertyIds),
+      supabase
+        .from('expenses')
+        .select('amount, created_at')
+        .gte('created_at', `${startStr}T00:00:00`)
+        .in('property_id', targetPropertyIds),
+    ])
 
-    let expensesQuery = supabase
-      .from('expenses')
-      .select('amount, created_at')
-      .gte('created_at', `${startStr}T00:00:00`)
-      .in('property_id', targetPropertyIds)
-    const { data: expenses } = await expensesQuery
-
-    for (const p of payments || []) {
+    for (const p of (payments || []) as { created_at: string; amount: number }[]) {
       const key = p.created_at.split('T')[0]
-      if (buckets[key]) buckets[key].revenue += p.amount || 0
+      if (buckets[key]) buckets[key].revenue += Number(p.amount) || 0
     }
-    for (const e of expenses || []) {
+    for (const e of (expenses || []) as { created_at: string; amount: number }[]) {
       const key = e.created_at.split('T')[0]
-      if (buckets[key]) buckets[key].expenses += e.amount || 0
+      if (buckets[key]) buckets[key].expenses += Number(e.amount) || 0
     }
 
     return Object.values(buckets)
@@ -684,188 +756,155 @@ export async function getRevenueChartData(
   }
 }
 
-export interface RoomTypePerformance {
-  id: string
-  roomType: string
-  totalRooms: number
-  occupiedRooms: number
-  occupancyRate: number
-  revenue: number
-}
-
-export async function getRoomTypePerformance(propertyId?: string): Promise<RoomTypePerformance[]> {
-  if (!isSupabaseConfigured()) {
-    return []
-  }
-
-  const allowedPropertyIds = await getTenantPropertyIds()
-  if (allowedPropertyIds.length === 0) return []
-  if (propertyId && !allowedPropertyIds.includes(propertyId)) return []
-  const targetPropertyIds = propertyId ? [propertyId] : allowedPropertyIds
+export async function getRoomTypePerformance(
+  propertyId?: string,
+  preloadedAllowedIds?: string[]
+): Promise<RoomTypePerformance[]> {
+  const targetPropertyIds = await resolveTargetPropertyIds(propertyId, preloadedAllowedIds)
+  if (!targetPropertyIds || targetPropertyIds.length === 0) return []
 
   try {
     const supabase = await createClient()
 
-    let rtQuery = supabase
-      .from('room_types')
-      .select('id, name, base_rate, property_id')
-      .in('property_id', targetPropertyIds)
-
-    let roomsQuery = supabase
-      .from('rooms')
-      .select('id, room_type_id, status, property_id')
-      .in('property_id', targetPropertyIds)
-
-    let resQuery = supabase
-      .from('reservations')
-      .select('id, room_type_id, total_amount, status')
-      .neq('status', 'cancelled')
-      .in('property_id', targetPropertyIds)
-
-    const [rtRes, roomsRes, resRes] = await Promise.all([
-      rtQuery,
-      roomsQuery,
-      resQuery,
+    const [{ data: roomTypes }, { data: rooms }, { data: reservations }] = await Promise.all([
+      supabase
+        .from('room_types')
+        .select('id, name, base_rate, property_id')
+        .in('property_id', targetPropertyIds),
+      supabase
+        .from('rooms')
+        .select('id, room_type_id, status, property_id')
+        .in('property_id', targetPropertyIds),
+      supabase
+        .from('reservations')
+        .select('id, room_type_id, total_amount, status')
+        .in('property_id', targetPropertyIds)
+        .neq('status', 'cancelled'),
     ])
 
-    const roomTypes = rtRes.data || []
-    if (roomTypes.length === 0) return []
+    if (!roomTypes || roomTypes.length === 0) return []
 
-    const rooms = roomsRes.data || []
-    const reservations = resRes.data || []
+    const map = new Map<
+      string,
+      {
+        id: string
+        roomType: string
+        totalRooms: number
+        occupiedRooms: number
+        revenue: number
+      }
+    >()
 
-    const map = new Map<string, RoomTypePerformance>()
+    const idToGroupKey = new Map<string, string>()
 
-    for (const rt of roomTypes) {
-      const typeName = (rt.name || 'Standard').trim()
-      const rtRooms = rooms.filter((r: any) => r.room_type_id === rt.id)
-      const total = rtRooms.length
-      const occupied = rtRooms.filter((r: any) => r.status === 'occupied').length
-      const rtReservations = reservations.filter((res: any) => res.room_type_id === rt.id)
-      const rev = rtReservations.reduce((sum: number, res: any) => sum + (Number(res.total_amount) || 0), 0)
+    for (const rt of roomTypes as { id: string; name?: string }[]) {
+      const cleanName = (rt.name || 'Standard').trim() || 'Standard'
+      const groupKey = cleanName.toLowerCase()
+      idToGroupKey.set(rt.id, groupKey)
 
-      if (map.has(typeName)) {
-        const existing = map.get(typeName)!
-        existing.totalRooms += total
-        existing.occupiedRooms += occupied
-        existing.revenue += rev
-      } else {
-        map.set(typeName, {
+      if (!map.has(groupKey)) {
+        map.set(groupKey, {
           id: rt.id,
-          roomType: typeName,
-          totalRooms: total,
-          occupiedRooms: occupied,
-          occupancyRate: 0,
-          revenue: rev,
+          roomType: cleanName,
+          totalRooms: 0,
+          occupiedRooms: 0,
+          revenue: 0,
         })
       }
     }
 
+    for (const r of (rooms || []) as { room_type_id: string; status: string }[]) {
+      const groupKey = idToGroupKey.get(r.room_type_id)
+      if (!groupKey) continue
+      const entry = map.get(groupKey)
+      if (!entry) continue
+      entry.totalRooms += 1
+      if (r.status === 'occupied') {
+        entry.occupiedRooms += 1
+      }
+    }
+
+    for (const res of (reservations || []) as { room_type_id: string; total_amount: number }[]) {
+      const groupKey = idToGroupKey.get(res.room_type_id)
+      if (!groupKey) continue
+      const entry = map.get(groupKey)
+      if (!entry) continue
+      entry.revenue += Number(res.total_amount) || 0
+    }
+
     return Array.from(map.values()).map((item) => ({
       ...item,
-      occupancyRate: item.totalRooms > 0 ? Math.round((item.occupiedRooms / item.totalRooms) * 100) : 0,
+      occupancyRate:
+        item.totalRooms > 0 ? Math.round((item.occupiedRooms / item.totalRooms) * 100) : 0,
     }))
   } catch {
     return []
   }
 }
 
-export interface HousekeepingOverview {
-  requiresCleaning: number
-  inProgress: number
-  completed: number
-  awaitingInspection: number
-  assignedStaffCount: number
-}
-
-export async function getHousekeepingOverview(propertyId?: string): Promise<HousekeepingOverview> {
-  const emptyOverview: HousekeepingOverview = {
-    requiresCleaning: 0,
-    inProgress: 0,
-    completed: 0,
-    awaitingInspection: 0,
-    assignedStaffCount: 0,
-  }
-
-  if (!isSupabaseConfigured()) {
-    return emptyOverview
-  }
-
-  const allowedPropertyIds = await getTenantPropertyIds()
-  if (allowedPropertyIds.length === 0) return emptyOverview
-  if (propertyId && !allowedPropertyIds.includes(propertyId)) return emptyOverview
-  const targetPropertyIds = propertyId ? [propertyId] : allowedPropertyIds
+export async function getHousekeepingOverview(
+  propertyId?: string,
+  preloadedAllowedIds?: string[]
+): Promise<HousekeepingOverview> {
+  const targetPropertyIds = await resolveTargetPropertyIds(propertyId, preloadedAllowedIds)
+  if (!targetPropertyIds || targetPropertyIds.length === 0) return emptyHousekeeping
 
   try {
     const supabase = await createClient()
 
-    let pendingQ = supabase
-      .from('housekeeping_tasks')
-      .select('*', { count: 'exact', head: true })
-      .eq('status', 'pending')
-      .in('property_id', targetPropertyIds)
-    const { count: requiresCleaning } = await pendingQ
-
-    let inProgQ = supabase
-      .from('housekeeping_tasks')
-      .select('*', { count: 'exact', head: true })
-      .eq('status', 'in_progress')
-      .in('property_id', targetPropertyIds)
-    const { count: inProgress } = await inProgQ
-
-    let completedQ = supabase
-      .from('housekeeping_tasks')
-      .select('*', { count: 'exact', head: true })
-      .eq('status', 'completed')
-      .in('property_id', targetPropertyIds)
-    const { count: completed } = await completedQ
-
-    let awaitingQ = supabase
-      .from('housekeeping_tasks')
-      .select('*', { count: 'exact', head: true })
-      .eq('status', 'awaiting_inspection')
-      .in('property_id', targetPropertyIds)
-    const { count: awaitingInspection } = await awaitingQ
+    const [pendingQ, inProgQ, completedQ, awaitingQ] = await Promise.all([
+      supabase
+        .from('housekeeping_tasks')
+        .select('id', { count: 'exact', head: true })
+        .eq('status', 'pending')
+        .in('property_id', targetPropertyIds),
+      supabase
+        .from('housekeeping_tasks')
+        .select('id', { count: 'exact', head: true })
+        .eq('status', 'in_progress')
+        .in('property_id', targetPropertyIds),
+      supabase
+        .from('housekeeping_tasks')
+        .select('id', { count: 'exact', head: true })
+        .eq('status', 'completed')
+        .in('property_id', targetPropertyIds),
+      supabase
+        .from('housekeeping_tasks')
+        .select('id', { count: 'exact', head: true })
+        .eq('status', 'awaiting_inspection')
+        .in('property_id', targetPropertyIds),
+    ])
 
     return {
-      requiresCleaning: requiresCleaning || 0,
-      inProgress: inProgress || 0,
-      completed: completed || 0,
-      awaitingInspection: awaitingInspection || 0,
+      requiresCleaning: pendingQ.count || 0,
+      inProgress: inProgQ.count || 0,
+      completed: completedQ.count || 0,
+      awaitingInspection: awaitingQ.count || 0,
       assignedStaffCount: 0,
     }
   } catch {
-    return emptyOverview
+    return emptyHousekeeping
   }
 }
 
-export interface BookingSourceData {
-  name: string
-  value: number
-}
-
-export async function getBookingSourcesData(propertyId?: string): Promise<BookingSourceData[]> {
-  if (!isSupabaseConfigured()) {
-    return []
-  }
-
-  const allowedPropertyIds = await getTenantPropertyIds()
-  if (allowedPropertyIds.length === 0) return []
-  if (propertyId && !allowedPropertyIds.includes(propertyId)) return []
-  const targetPropertyIds = propertyId ? [propertyId] : allowedPropertyIds
+export async function getBookingSourcesData(
+  propertyId?: string,
+  preloadedAllowedIds?: string[]
+): Promise<BookingSourceData[]> {
+  const targetPropertyIds = await resolveTargetPropertyIds(propertyId, preloadedAllowedIds)
+  if (!targetPropertyIds || targetPropertyIds.length === 0) return []
 
   try {
     const supabase = await createClient()
-    let query = supabase
+    const { data } = await supabase
       .from('reservations')
       .select('booking_source')
       .in('property_id', targetPropertyIds)
 
-    const { data } = await query
     if (!data || data.length === 0) return []
 
     const counts: Record<string, number> = {}
-    for (const r of data) {
+    for (const r of data as { booking_source?: string }[]) {
       const src = r.booking_source || 'direct'
       counts[src] = (counts[src] || 0) + 1
     }
@@ -879,31 +918,20 @@ export async function getBookingSourcesData(propertyId?: string): Promise<Bookin
   }
 }
 
-export interface BookingTrendData {
-  date: string
-  count: number
-}
-
 export async function getBookingTrendsData(
   propertyId?: string,
-  days = 14
+  days = 14,
+  preloadedAllowedIds?: string[]
 ): Promise<BookingTrendData[]> {
   const buckets: Record<string, number> = {}
-  for (let i = 0; i < days; i++) {
-    const d = new Date()
-    d.setDate(d.getDate() - (days - 1 - i))
-    const key = d.toISOString().split('T')[0]
-    buckets[key] = 0
+  for (const b of buildEmptyDateBuckets(days)) {
+    buckets[b.date] = 0
   }
 
-  if (!isSupabaseConfigured()) {
+  const targetPropertyIds = await resolveTargetPropertyIds(propertyId, preloadedAllowedIds)
+  if (!targetPropertyIds || targetPropertyIds.length === 0) {
     return Object.entries(buckets).map(([date, count]) => ({ date, count }))
   }
-
-  const allowedPropertyIds = await getTenantPropertyIds()
-  if (allowedPropertyIds.length === 0) return Object.entries(buckets).map(([date, count]) => ({ date, count }))
-  if (propertyId && !allowedPropertyIds.includes(propertyId)) return Object.entries(buckets).map(([date, count]) => ({ date, count }))
-  const targetPropertyIds = propertyId ? [propertyId] : allowedPropertyIds
 
   try {
     const supabase = await createClient()
@@ -911,14 +939,13 @@ export async function getBookingTrendsData(
     startDate.setDate(startDate.getDate() - days)
     const startStr = startDate.toISOString().split('T')[0]
 
-    let query = supabase
+    const { data } = await supabase
       .from('reservations')
       .select('created_at')
       .gte('created_at', `${startStr}T00:00:00`)
       .in('property_id', targetPropertyIds)
 
-    const { data } = await query
-    for (const r of data || []) {
+    for (const r of (data || []) as { created_at: string }[]) {
       const key = r.created_at.split('T')[0]
       if (buckets[key] !== undefined) buckets[key]++
     }
@@ -926,5 +953,185 @@ export async function getBookingTrendsData(
     return Object.entries(buckets).map(([date, count]) => ({ date, count }))
   } catch {
     return Object.entries(buckets).map(([date, count]) => ({ date, count }))
+  }
+}
+
+/**
+ * Fetches the entire dashboard in 1 auth resolution + 1 parallel RPC/table batch.
+ * Never caches results; every call reads live database state.
+ */
+export async function getDashboardBundle(
+  requestedPropertyId?: string,
+  preloadedAllowedIds?: string[],
+  days = 14
+): Promise<DashboardBundle> {
+  if (!isSupabaseConfigured()) {
+    return {
+      stats: emptyDashboardStats,
+      arrivals: [],
+      departures: [],
+      recentReservations: [],
+      revenueData: buildEmptyRevenueBuckets(days),
+      roomTypePerf: [],
+      housekeeping: emptyHousekeeping,
+      bookingSources: [],
+      bookingTrends: buildEmptyDateBuckets(days),
+    }
+  }
+
+  let allowedIds = preloadedAllowedIds
+  let effectivePropertyId = requestedPropertyId
+
+  if (!allowedIds) {
+    const ctx = await resolveAuthContext(requestedPropertyId)
+    if (!ctx) {
+      return {
+        stats: emptyDashboardStats,
+        arrivals: [],
+        departures: [],
+        recentReservations: [],
+        revenueData: buildEmptyRevenueBuckets(days),
+        roomTypePerf: [],
+        housekeeping: emptyHousekeeping,
+        bookingSources: [],
+        bookingTrends: buildEmptyDateBuckets(days),
+      }
+    }
+    allowedIds = ctx.allowedPropertyIds
+    effectivePropertyId = ctx.activePropertyId || requestedPropertyId
+  }
+
+  if (allowedIds.length === 0) {
+    return {
+      stats: emptyDashboardStats,
+      arrivals: [],
+      departures: [],
+      recentReservations: [],
+      revenueData: buildEmptyRevenueBuckets(days),
+      roomTypePerf: [],
+      housekeeping: emptyHousekeeping,
+      bookingSources: [],
+      bookingTrends: buildEmptyDateBuckets(days),
+    }
+  }
+
+  if (effectivePropertyId && !allowedIds.includes(effectivePropertyId)) {
+    effectivePropertyId = undefined
+  }
+
+  const targetPropertyIds = effectivePropertyId ? [effectivePropertyId] : allowedIds
+
+  const supabase = await createClient()
+  const today = new Date().toISOString().split('T')[0]
+  const monthStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1)
+    .toISOString()
+    .split('T')[0]
+
+  const [summaryRpc, chartsRpc, arrivals, departures, recentReservations] = await Promise.all([
+    supabase.rpc('get_dashboard_summary', {
+      p_property_ids: targetPropertyIds,
+      p_today: today,
+      p_month_start: monthStart,
+    }),
+    supabase.rpc('get_dashboard_charts', {
+      p_property_ids: targetPropertyIds,
+      p_days: days,
+    }),
+    getTodayArrivals(effectivePropertyId, allowedIds),
+    getTodayDepartures(effectivePropertyId, allowedIds),
+    getRecentReservations(effectivePropertyId, 8, allowedIds),
+  ])
+
+  const statsPromise =
+    !summaryRpc.error && summaryRpc.data
+      ? Promise.resolve(normalizeStatsPayload(summaryRpc.data))
+      : fetchDashboardStatsFallback(supabase, targetPropertyIds)
+
+  let revenueData: RevenueDataPoint[]
+  let bookingSources: BookingSourceData[]
+  let bookingTrends: BookingTrendData[]
+  let roomTypePerf: RoomTypePerformance[]
+  let housekeeping: HousekeepingOverview
+
+  if (!chartsRpc.error && chartsRpc.data && typeof chartsRpc.data === 'object') {
+    const c = chartsRpc.data as {
+      revenueData?: RevenueDataPoint[]
+      bookingSources?: BookingSourceData[]
+      bookingTrends?: BookingTrendData[]
+      roomTypePerformance?: RoomTypePerformance[]
+      housekeeping?: HousekeepingOverview
+    }
+    const stats = await statsPromise
+    revenueData = Array.isArray(c.revenueData)
+      ? c.revenueData.map((d) => ({
+          date: String(d.date),
+          revenue: Number(d.revenue) || 0,
+          expenses: Number(d.expenses) || 0,
+        }))
+      : buildEmptyRevenueBuckets(days)
+    bookingSources = Array.isArray(c.bookingSources)
+      ? c.bookingSources.map((s) => ({
+          name: String(s.name),
+          value: Number(s.value) || 0,
+        }))
+      : []
+    bookingTrends = Array.isArray(c.bookingTrends)
+      ? c.bookingTrends.map((t) => ({
+          date: String(t.date),
+          count: Number(t.count) || 0,
+        }))
+      : buildEmptyDateBuckets(days)
+    roomTypePerf = Array.isArray(c.roomTypePerformance)
+      ? c.roomTypePerformance.map((rt) => ({
+          id: String(rt.id),
+          roomType: String(rt.roomType),
+          totalRooms: Number(rt.totalRooms) || 0,
+          occupiedRooms: Number(rt.occupiedRooms) || 0,
+          occupancyRate: Number(rt.occupancyRate) || 0,
+          revenue: Number(rt.revenue) || 0,
+        }))
+      : []
+    housekeeping = c.housekeeping
+      ? {
+          requiresCleaning: Number(c.housekeeping.requiresCleaning) || 0,
+          inProgress: Number(c.housekeeping.inProgress) || 0,
+          completed: Number(c.housekeeping.completed) || 0,
+          awaitingInspection: Number(c.housekeeping.awaitingInspection) || 0,
+          assignedStaffCount: Number(c.housekeeping.assignedStaffCount) || 0,
+        }
+      : emptyHousekeeping
+
+    return {
+      stats,
+      arrivals,
+      departures,
+      recentReservations,
+      revenueData,
+      roomTypePerf,
+      housekeeping,
+      bookingSources,
+      bookingTrends,
+    }
+  }
+
+  const [stats, rev, perf, hk, sources, trends] = await Promise.all([
+    statsPromise,
+    getRevenueChartData(effectivePropertyId, days, allowedIds),
+    getRoomTypePerformance(effectivePropertyId, allowedIds),
+    getHousekeepingOverview(effectivePropertyId, allowedIds),
+    getBookingSourcesData(effectivePropertyId, allowedIds),
+    getBookingTrendsData(effectivePropertyId, days, allowedIds),
+  ])
+
+  return {
+    stats,
+    arrivals,
+    departures,
+    recentReservations,
+    revenueData: rev,
+    roomTypePerf: perf,
+    housekeeping: hk,
+    bookingSources: sources,
+    bookingTrends: trends,
   }
 }

@@ -160,7 +160,6 @@ export function BillingClient({
         setSelectedFolio(updated)
         setFolios((prev) => prev.map((f) => (f.id === updated.id ? updated : f)))
       }
-      router.refresh()
     } else {
       toast.error(res.error || 'Failed to post charge')
     }
@@ -210,7 +209,6 @@ export function BillingClient({
         setSelectedFolio(updated)
         setFolios((prev) => prev.map((f) => (f.id === updated.id ? updated : f)))
       }
-      router.refresh()
     } else {
       toast.error(res.error || 'Failed to record payment')
     }
@@ -246,7 +244,6 @@ export function BillingClient({
         setSelectedFolio(updated)
         setFolios((prev) => prev.map((f) => (f.id === updated.id ? updated : f)))
       }
-      router.refresh()
     } else {
       toast.error(res.error || 'Failed to void item')
     }

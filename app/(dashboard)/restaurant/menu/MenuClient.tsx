@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import Link from 'next/link'
 import {
   ArrowLeft,
@@ -43,7 +43,6 @@ import {
   getMenuCategories,
 } from '@/services/restaurant.service'
 import { toast } from 'sonner'
-import { useRouter } from 'next/navigation'
 
 interface MenuClientProps {
   initialItems: MenuItemRecord[]
@@ -53,30 +52,19 @@ interface MenuClientProps {
 }
 
 export function MenuClient({ initialItems, categories, propertyId, properties = [] }: MenuClientProps) {
-  const router = useRouter()
   const [items, setItems] = useState<MenuItemRecord[]>(initialItems)
   const [allCategories, setAllCategories] = useState<MenuCategoryRecord[]>(categories)
   const [currentPropertyId, setCurrentPropertyId] = useState(propertyId)
   const [selectedCat, setSelectedCat] = useState('all')
   const [searchTerm, setSearchTerm] = useState('')
 
-  useEffect(() => {
-    setItems(initialItems)
-  }, [initialItems])
-
-  useEffect(() => {
-    setAllCategories(categories)
-  }, [categories])
-
-  useEffect(() => {
-    setCurrentPropertyId(propertyId)
-  }, [propertyId])
-
   const handlePropertyChange = async (newPropId: string) => {
     setCurrentPropertyId(newPropId)
     try {
-      const freshItems = await getMenuItems(newPropId)
-      const freshCats = await getMenuCategories(newPropId)
+      const [freshItems, freshCats] = await Promise.all([
+        getMenuItems(newPropId),
+        getMenuCategories(newPropId),
+      ])
       setItems(freshItems)
       setAllCategories(freshCats)
       setSelectedCat('all')
@@ -306,11 +294,12 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
       setBulkItems([])
       setBulkRawText('')
       setBulkFileName('')
-      const freshItems = await getMenuItems(activeProp)
-      const freshCats = await getMenuCategories(activeProp)
+      const [freshItems, freshCats] = await Promise.all([
+        getMenuItems(activeProp),
+        getMenuCategories(activeProp),
+      ])
       setItems(freshItems)
       setAllCategories(freshCats)
-      router.refresh()
     } else {
       toast.error(res.error || 'Failed to upload items')
     }
@@ -365,7 +354,6 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
       })
       const freshItems = await getMenuItems(activeProp)
       setItems(freshItems)
-      router.refresh()
     } else {
       toast.error(res.error || 'Failed to add item')
     }
@@ -394,7 +382,6 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
       setAllCategories(freshCats)
       setItemForm((prev) => ({ ...prev, categoryId: res.categoryId! }))
       setCatName('')
-      router.refresh()
     } else {
       toast.error(res.error || 'Failed to create category')
     }
@@ -408,7 +395,6 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
       setItems((prev) =>
         prev.map((i) => (i.id === itemId ? { ...i, isAvailable: !current } : i))
       )
-      router.refresh()
     } else {
       toast.error(res.error || 'Failed to toggle')
     }
@@ -425,7 +411,6 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
       toast.success('Item deleted')
       setItems((prev) => prev.filter((i) => i.id !== deleteId))
       setDeleteId(null)
-      router.refresh()
     } else {
       toast.error(res.error || 'Failed to delete')
     }
@@ -565,11 +550,12 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
                 setIsSubmitting(false)
                 if (res.success) {
                   toast.success('Loaded 8 sample dishes across 5 categories!')
-                  const freshItems = await getMenuItems(activeProp)
-                  const freshCats = await getMenuCategories(activeProp)
+                  const [freshItems, freshCats] = await Promise.all([
+                    getMenuItems(activeProp),
+                    getMenuCategories(activeProp),
+                  ])
                   setItems(freshItems)
                   setAllCategories(freshCats)
-                  router.refresh()
                 } else {
                   toast.error(res.error || 'Failed to load samples')
                 }

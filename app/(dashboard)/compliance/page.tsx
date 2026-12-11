@@ -1,4 +1,5 @@
 import React from 'react'
+import { resolveAuthContext } from '@/services/tenant.service'
 import { getComplianceOverview, getForeignGuests, getPropertyLicenses } from '@/services/compliance.service'
 import ComplianceOverviewClient from './ComplianceOverviewClient'
 
@@ -10,10 +11,11 @@ export const metadata = {
 }
 
 export default async function CompliancePage() {
+  const ctx = await resolveAuthContext()
   const [overview, foreignGuests, licenses] = await Promise.all([
-    getComplianceOverview(),
-    getForeignGuests(),
-    getPropertyLicenses(),
+    getComplianceOverview(undefined, ctx ? { tenantId: ctx.tenantId, allowedPropertyIds: ctx.allowedPropertyIds } : undefined),
+    getForeignGuests(undefined, ctx?.tenantId),
+    getPropertyLicenses(undefined, ctx?.allowedPropertyIds),
   ])
 
   return (
