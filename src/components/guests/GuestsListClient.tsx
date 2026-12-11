@@ -131,7 +131,7 @@ export default function GuestsListClient({ initialGuests }: GuestsListClientProp
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button
             variant="outline"
             size="sm"
@@ -139,13 +139,15 @@ export default function GuestsListClient({ initialGuests }: GuestsListClientProp
             className="text-xs h-9 rounded-md cursor-pointer border-gray-200"
           >
             <Download className="h-3.5 w-3.5 mr-1.5 text-gray-500" />
-            Export Guests
+            <span className="sm:hidden">Export</span>
+            <span className="hidden sm:inline">Export Guests</span>
           </Button>
 
           <Link href="/guests/new">
             <Button size="sm" className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 font-medium rounded-md cursor-pointer">
               <Plus className="h-4 w-4 mr-1.5" />
-              Add Guest Profile
+              <span className="sm:hidden">Add Guest</span>
+              <span className="hidden sm:inline">Add Guest Profile</span>
             </Button>
           </Link>
         </div>

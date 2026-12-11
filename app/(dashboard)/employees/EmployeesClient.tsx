@@ -117,17 +117,19 @@ export function EmployeesClient({ initialEmployees, propertyId }: EmployeesClien
             Departmental rosters, role permissions, shift schedules, and staff attendance.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Link href="/employees/departments">
             <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium">
               <FolderTree className="h-4 w-4 mr-1.5 text-[#1868DB]" />
-              Departments
+              <span className="sm:hidden">Depts</span>
+              <span className="hidden sm:inline">Departments</span>
             </Button>
           </Link>
           <Link href="/employees/schedules">
             <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium">
               <CalendarCheck className="h-4 w-4 mr-1.5 text-[#1868DB]" />
-              Shift Schedules
+              <span className="sm:hidden">Shifts</span>
+              <span className="hidden sm:inline">Shift Schedules</span>
             </Button>
           </Link>
           <Link href="/employees/new">
@@ -136,7 +138,8 @@ export function EmployeesClient({ initialEmployees, propertyId }: EmployeesClien
               className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
             >
               <Plus className="h-4 w-4 mr-1.5" />
-              Add Staff Member
+              <span className="sm:hidden">Add Staff</span>
+              <span className="hidden sm:inline">Add Staff Member</span>
             </Button>
           </Link>
           <Button
@@ -146,7 +149,8 @@ export function EmployeesClient({ initialEmployees, propertyId }: EmployeesClien
             className="text-xs h-9 cursor-pointer rounded-md font-medium"
           >
             <Download className="h-4 w-4 mr-1.5" />
-            Export CSV
+            <span className="sm:hidden">Export</span>
+            <span className="hidden sm:inline">Export CSV</span>
           </Button>
         </div>
       </div>

@@ -252,17 +252,19 @@ export function InventoryClient({
             Real-time stock levels, purchase orders, reorder point thresholds, and supply chain vendors.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Link href="/inventory/suppliers">
             <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium">
               <Building2 className="h-4 w-4 mr-1.5 text-[#1868DB]" />
-              Suppliers Directory
+              <span className="sm:hidden">Suppliers</span>
+              <span className="hidden sm:inline">Suppliers Directory</span>
             </Button>
           </Link>
           <Link href="/inventory/purchase-orders">
             <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium">
               <FileText className="h-4 w-4 mr-1.5 text-[#1868DB]" />
-              Purchase Orders
+              <span className="sm:hidden">Orders</span>
+              <span className="hidden sm:inline">Purchase Orders</span>
             </Button>
           </Link>
           <Button
@@ -271,7 +273,8 @@ export function InventoryClient({
             className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
           >
             <Plus className="h-4 w-4 mr-1.5" />
-            Add SKU Item
+            <span className="sm:hidden">Add SKU</span>
+            <span className="hidden sm:inline">Add SKU Item</span>
           </Button>
           <Button
             variant="outline"
@@ -280,7 +283,8 @@ export function InventoryClient({
             className="text-xs h-9 cursor-pointer rounded-md font-medium"
           >
             <Download className="h-4 w-4 mr-1.5" />
-            Export CSV
+            <span className="sm:hidden">Export</span>
+            <span className="hidden sm:inline">Export CSV</span>
           </Button>
         </div>
       </div>

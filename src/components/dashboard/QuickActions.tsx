@@ -29,7 +29,8 @@ export default function QuickActions() {
       <Link href="/reservations/new">
         <Button className="bg-[#1868DB] hover:bg-[#1355B5] text-white shadow-sm h-9 text-xs font-medium cursor-pointer rounded-md">
           <CalendarPlus className="h-4 w-4 mr-1.5" />
-          <span>New Reservation</span>
+          <span className="sm:hidden">Reserve</span>
+          <span className="hidden sm:inline">New Reservation</span>
         </Button>
       </Link>
 
@@ -37,7 +38,8 @@ export default function QuickActions() {
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" className="h-9 text-xs font-medium border-gray-300 rounded-md cursor-pointer">
-            <span>Quick Actions</span>
+            <span className="sm:hidden">Actions</span>
+            <span className="hidden sm:inline">Quick Actions</span>
             <ChevronDown className="h-3.5 w-3.5 ml-1 text-gray-500" />
           </Button>
         </DropdownMenuTrigger>

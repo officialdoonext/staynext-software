@@ -259,7 +259,8 @@ export default function HousekeepingClient({
               className="border-[#BFDBFE] text-[#1868DB] hover:bg-[#EFF6FF] text-xs h-9 font-medium rounded-md cursor-pointer"
             >
               <Sparkles className="h-4 w-4 mr-1.5 text-[#1868DB]" />
-              Housekeeping Types
+              <span className="sm:hidden">Types</span>
+              <span className="hidden sm:inline">Housekeeping Types</span>
             </Button>
           </Link>
 
@@ -269,7 +270,8 @@ export default function HousekeepingClient({
             className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 font-medium rounded-md cursor-pointer"
           >
             <Plus className="h-4 w-4 mr-1.5" />
-            Dispatch Cleaning Task
+            <span className="sm:hidden">New Task</span>
+            <span className="hidden sm:inline">Dispatch Cleaning Task</span>
           </Button>
         </div>
       </div>

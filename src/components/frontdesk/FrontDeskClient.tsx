@@ -808,7 +808,8 @@ export default function FrontDeskClient({
               }`}
             >
               <LayoutGrid className="h-3.5 w-3.5 text-[#1868DB]" />
-              Room Matrix
+              <span className="sm:hidden">Matrix</span>
+              <span className="hidden sm:inline">Room Matrix</span>
             </button>
             <button
               type="button"
@@ -820,7 +821,8 @@ export default function FrontDeskClient({
               }`}
             >
               <ListFilter className="h-3.5 w-3.5" />
-              Operations Queue ({arrivals.length + departures.length + inHouse.length})
+              <span className="sm:hidden">Queue ({arrivals.length + departures.length + inHouse.length})</span>
+              <span className="hidden sm:inline">Operations Queue ({arrivals.length + departures.length + inHouse.length})</span>
             </button>
           </div>
 
@@ -831,7 +833,8 @@ export default function FrontDeskClient({
               className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-8.5 font-medium rounded-md cursor-pointer shadow-2xs"
             >
               <Plus className="h-3.5 w-3.5 mr-1" />
-              Walk-in Check-in
+              <span className="sm:hidden">Walk-in</span>
+              <span className="hidden sm:inline">Walk-in Check-in</span>
             </Button>
           </Link>
         </div>

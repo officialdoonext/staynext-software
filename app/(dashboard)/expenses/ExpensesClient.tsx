@@ -147,11 +147,12 @@ export function ExpensesClient({ initialExpenses, categories = [], propertyId }:
             Track daily operating costs, supplier purchase orders, vendor invoices, and category budgets.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Link href="/expenses/categories">
             <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium">
               <FolderTree className="h-4 w-4 mr-1.5 text-[#1868DB]" />
-              Categories &amp; Budgets
+              <span className="sm:hidden">Categories</span>
+              <span className="hidden sm:inline">Categories &amp; Budgets</span>
             </Button>
           </Link>
           <Link href="/expenses/new">
@@ -160,7 +161,8 @@ export function ExpensesClient({ initialExpenses, categories = [], propertyId }:
               className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
             >
               <Plus className="h-4 w-4 mr-1.5" />
-              Record Expense
+              <span className="sm:hidden">Add</span>
+              <span className="hidden sm:inline">Record Expense</span>
             </Button>
           </Link>
           <Button
@@ -170,7 +172,8 @@ export function ExpensesClient({ initialExpenses, categories = [], propertyId }:
             className="text-xs h-9 cursor-pointer rounded-md font-medium"
           >
             <Download className="h-4 w-4 mr-1.5" />
-            Export CSV
+            <span className="sm:hidden">Export</span>
+            <span className="hidden sm:inline">Export CSV</span>
           </Button>
         </div>
       </div>
