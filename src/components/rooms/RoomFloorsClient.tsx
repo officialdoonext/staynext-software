@@ -196,7 +196,7 @@ export default function RoomFloorsClient({
   const totalRoomsCount = floors.reduce((acc, f) => acc + (f.total_rooms || 0), 0)
 
   return (
-    <div className="space-y-6 w-full pb-16 font-sora">
+    <div className="space-y-6 w-full pb-16 font-sans">
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-gray-200">
         <div className="flex items-center gap-3">
@@ -250,7 +250,7 @@ export default function RoomFloorsClient({
           <Button
             size="sm"
             onClick={openCreateModal}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 font-medium px-4 cursor-pointer rounded-md shadow-2xs"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 font-medium px-4 cursor-pointer rounded-md shadow-2xs"
           >
             <Plus className="h-4 w-4 mr-1.5" />
             Add Floor
@@ -267,7 +267,7 @@ export default function RoomFloorsClient({
               {floors.length}
             </p>
           </div>
-          <div className="p-2.5 bg-[#f7f2fd] text-[#5e2b9d] rounded-md">
+          <div className="p-2.5 bg-[#EFF6FF] text-[#1868DB] rounded-md">
             <Layers className="h-5 w-5" />
           </div>
         </div>
@@ -279,7 +279,7 @@ export default function RoomFloorsClient({
               {buildings.length}
             </p>
           </div>
-          <div className="p-2.5 bg-[#f7f2fd] text-[#5e2b9d] rounded-md">
+          <div className="p-2.5 bg-[#EFF6FF] text-[#1868DB] rounded-md">
             <Building2 className="h-5 w-5" />
           </div>
         </div>
@@ -291,7 +291,7 @@ export default function RoomFloorsClient({
               {totalRoomsCount}
             </p>
           </div>
-          <div className="p-2.5 bg-[#f7f2fd] text-[#5e2b9d] rounded-md">
+          <div className="p-2.5 bg-[#EFF6FF] text-[#1868DB] rounded-md">
             <BedDouble className="h-5 w-5" />
           </div>
         </div>
@@ -324,7 +324,7 @@ export default function RoomFloorsClient({
       {/* Floors Table */}
       {filteredFloors.length === 0 ? (
         <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto my-8 shadow-2xs">
-          <div className="w-12 h-12 bg-[#f7f2fd] text-[#5e2b9d] rounded-md flex items-center justify-center mx-auto mb-4">
+          <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <Layers className="h-6 w-6" />
           </div>
           <h3 className="text-base font-medium text-gray-900">No Floors Found</h3>
@@ -334,7 +334,7 @@ export default function RoomFloorsClient({
           <Button
             size="sm"
             onClick={openCreateModal}
-            className="mt-4 bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-8 cursor-pointer rounded-md font-medium"
+            className="mt-4 bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-8 cursor-pointer rounded-md font-medium"
           >
             <Plus className="h-3.5 w-3.5 mr-1" />
             Add Floor
@@ -357,7 +357,7 @@ export default function RoomFloorsClient({
               {filteredFloors.map((f) => (
                 <TableRow key={f.id} className="hover:bg-gray-50/50">
                   <TableCell>
-                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-md bg-[#f7f2fd] text-[#5e2b9d] font-mono text-xs font-medium">
+                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-md bg-[#EFF6FF] text-[#1868DB] font-mono text-xs font-medium">
                       {f.floor_number}
                     </span>
                   </TableCell>
@@ -390,7 +390,7 @@ export default function RoomFloorsClient({
                         variant="ghost"
                         size="sm"
                         onClick={() => openEditModal(f)}
-                        className="h-8 w-8 p-0 text-gray-500 hover:text-[#5e2b9d] cursor-pointer rounded-md"
+                        className="h-8 w-8 p-0 text-gray-500 hover:text-[#1868DB] cursor-pointer rounded-md"
                       >
                         <Edit2 className="h-3.5 w-3.5" />
                       </Button>
@@ -413,7 +413,7 @@ export default function RoomFloorsClient({
 
       {/* Add / Edit Modal */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-        <DialogContent className="sm:max-w-[440px] font-sora rounded-md">
+        <DialogContent className="sm:max-w-[440px] font-sans rounded-md">
           <DialogHeader>
             <DialogTitle className="text-base font-medium text-gray-900">
               {editingFloor ? 'Edit Floor Level' : 'Add Floor Level'}
@@ -485,7 +485,7 @@ export default function RoomFloorsClient({
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs rounded-md font-medium cursor-pointer"
+                className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs rounded-md font-medium cursor-pointer"
               >
                 {isSubmitting ? 'Saving...' : editingFloor ? 'Update Floor' : 'Create Floor'}
               </Button>
@@ -496,7 +496,7 @@ export default function RoomFloorsClient({
 
       {/* Delete Confirmation Modal */}
       <Dialog open={!!deleteTarget} onOpenChange={(open) => !open && setDeleteTarget(null)}>
-        <DialogContent className="sm:max-w-[400px] font-sora rounded-md">
+        <DialogContent className="sm:max-w-[400px] font-sans rounded-md">
           <DialogHeader>
             <DialogTitle className="text-base font-medium text-gray-900">
               Delete Floor Level

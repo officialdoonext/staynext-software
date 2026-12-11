@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect, useTransition } from 'react'
+import React, { useState, useTransition } from 'react'
 import Link from 'next/link'
 import {
   UtensilsCrossed,
@@ -52,14 +52,6 @@ export function FoodRequestsClient({ initialRequests, propertyId, properties = [
   const router = useRouter()
   const [requests, setRequests] = useState<FoodRequestRecord[]>(initialRequests)
   const [currentPropertyId, setCurrentPropertyId] = useState(propertyId)
-
-  useEffect(() => {
-    setRequests(initialRequests)
-  }, [initialRequests])
-
-  useEffect(() => {
-    setCurrentPropertyId(propertyId)
-  }, [propertyId])
 
   const [statusFilter, setStatusFilter] = useState<string>('all')
   const [searchTerm, setSearchTerm] = useState('')
@@ -121,7 +113,6 @@ export function FoodRequestsClient({ initialRequests, propertyId, properties = [
           },
         }
       )
-      router.refresh()
     } else {
       toast.error(res.error || 'Failed to accept order')
     }
@@ -155,7 +146,6 @@ export function FoodRequestsClient({ initialRequests, propertyId, properties = [
         cancelled: 'Order cancelled',
       }
       toast.success(labelMap[newStatus] || 'Status updated')
-      router.refresh()
     } else {
       toast.error(res.error || 'Failed to update status')
     }
@@ -206,8 +196,8 @@ export function FoodRequestsClient({ initialRequests, propertyId, properties = [
         )
       case 'out_for_delivery':
         return (
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-100 text-[#5e2b9d] border border-purple-300">
-            <Bike className="h-3 w-3 text-[#5e2b9d]" />
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-100 text-[#1868DB] border border-purple-300">
+            <Bike className="h-3 w-3 text-[#1868DB]" />
             Out for Delivery
           </span>
         )
@@ -246,7 +236,7 @@ export function FoodRequestsClient({ initialRequests, propertyId, properties = [
           </Link>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+              <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
                 Food Requests &amp; In-Room Dining
               </h1>
               {placedCount > 0 && (
@@ -280,7 +270,7 @@ export function FoodRequestsClient({ initialRequests, propertyId, properties = [
 
           <Link href="/restaurant/menu">
             <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium">
-              <UtensilsCrossed className="h-4 w-4 mr-1.5 text-[#5e2b9d]" />
+              <UtensilsCrossed className="h-4 w-4 mr-1.5 text-[#1868DB]" />
               Manage Menu Catalog
             </Button>
           </Link>
@@ -319,8 +309,8 @@ export function FoodRequestsClient({ initialRequests, propertyId, properties = [
         </div>
 
         <div className="bg-purple-50/60 border border-purple-200 rounded-md p-3 shadow-2xs">
-          <span className="text-[11px] font-medium text-[#5e2b9d] block">Out for Delivery</span>
-          <div className="text-xl font-bold text-[#5e2b9d] mt-0.5">{outDeliveryCount}</div>
+          <span className="text-[11px] font-medium text-[#1868DB] block">Out for Delivery</span>
+          <div className="text-xl font-bold text-[#1868DB] mt-0.5">{outDeliveryCount}</div>
           <span className="text-[10px] text-purple-700">In transit to room</span>
         </div>
 
@@ -353,7 +343,7 @@ export function FoodRequestsClient({ initialRequests, propertyId, properties = [
               onClick={() => setStatusFilter(tab.id)}
               className={`px-3 py-1.5 text-xs rounded-md capitalize cursor-pointer transition-colors whitespace-nowrap ${
                 statusFilter === tab.id
-                  ? 'bg-[#5e2b9d] text-white font-medium'
+                  ? 'bg-[#1868DB] text-white font-medium'
                   : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'
               }`}
             >
@@ -369,7 +359,7 @@ export function FoodRequestsClient({ initialRequests, propertyId, properties = [
             placeholder="Search by Room #, Guest, Order ID, Dish..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
           />
         </div>
       </div>
@@ -378,7 +368,7 @@ export function FoodRequestsClient({ initialRequests, propertyId, properties = [
       {filteredRequests.length === 0 ? (
         <div className="bg-white border border-gray-200 rounded-md p-12 text-center space-y-3">
           <UtensilsCrossed className="h-10 w-10 text-gray-300 mx-auto" />
-          <h3 className="text-sm font-semibold text-gray-900 font-sora">No Food Requests Found</h3>
+          <h3 className="text-sm font-semibold text-gray-900 font-sans">No Food Requests Found</h3>
           <p className="text-xs text-gray-500 max-w-sm mx-auto">
             {searchTerm || statusFilter !== 'all'
               ? 'No requests match the current filters. Try changing or clearing your search filter.'
@@ -406,7 +396,7 @@ export function FoodRequestsClient({ initialRequests, propertyId, properties = [
                   <div className="p-4 border-b border-gray-100 flex items-start justify-between gap-3 bg-gray-50/50">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="bg-[#5e2b9d] text-white font-bold text-xs px-2.5 py-0.5 rounded-md">
+                        <span className="bg-[#1868DB] text-white font-bold text-xs px-2.5 py-0.5 rounded-md">
                           ROOM {order.roomNumber}
                         </span>
                         <span className="text-xs font-semibold text-gray-900 font-mono">
@@ -456,7 +446,7 @@ export function FoodRequestsClient({ initialRequests, propertyId, properties = [
                               ) : (
                                 <span className="w-2 h-2 rounded-full bg-red-600 shrink-0" title="Non-Veg" />
                               )}
-                              <span className="font-semibold text-[#5e2b9d] text-[11px] w-5">
+                              <span className="font-semibold text-[#1868DB] text-[11px] w-5">
                                 {item.quantity}x
                               </span>
                               <span className="font-medium text-gray-900">{item.itemName}</span>
@@ -553,7 +543,7 @@ export function FoodRequestsClient({ initialRequests, propertyId, properties = [
                           <Button
                             variant="outline"
                             size="sm"
-                            className="text-xs h-8 px-2.5 cursor-pointer border-[#dfcef6] text-[#5e2b9d] hover:bg-[#f7f2fd] rounded-md font-medium"
+                            className="text-xs h-8 px-2.5 cursor-pointer border-[#BFDBFE] text-[#1868DB] hover:bg-[#EFF6FF] rounded-md font-medium"
                           >
                             In Orders &rarr;
                           </Button>
@@ -562,7 +552,7 @@ export function FoodRequestsClient({ initialRequests, propertyId, properties = [
                           size="sm"
                           disabled={isUpdating}
                           onClick={() => handleStatusChange(order.id, 'out_for_delivery')}
-                          className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-8 px-3 rounded-md cursor-pointer font-medium"
+                          className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-8 px-3 rounded-md cursor-pointer font-medium"
                         >
                           <Bike className="h-3.5 w-3.5 mr-1.5" />
                           Out for Delivery
@@ -600,7 +590,7 @@ export function FoodRequestsClient({ initialRequests, propertyId, properties = [
       <Dialog open={!!cancelModalOrder} onOpenChange={(open) => !open && setCancelModalOrder(null)}>
         <DialogContent className="max-w-sm rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Cancel Food Request</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Cancel Food Request</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Are you sure you want to cancel order #{cancelModalOrder?.orderNumber} for Room{' '}
               {cancelModalOrder?.roomNumber}?
@@ -635,7 +625,7 @@ export function FoodRequestsClient({ initialRequests, propertyId, properties = [
       <Dialog open={!!printOrder} onOpenChange={(open) => !open && setPrintOrder(null)}>
         <DialogContent className="max-w-sm rounded-md font-mono text-xs">
           <DialogHeader>
-            <DialogTitle className="text-sm font-bold font-sora text-center">
+            <DialogTitle className="text-sm font-bold font-sans text-center">
               KITCHEN ORDER TICKET (KOT)
             </DialogTitle>
           </DialogHeader>
@@ -688,7 +678,7 @@ export function FoodRequestsClient({ initialRequests, propertyId, properties = [
               onClick={() => {
                 window.print()
               }}
-              className="text-xs bg-[#5e2b9d] hover:bg-[#4d2282] text-white cursor-pointer rounded-md font-medium"
+              className="text-xs bg-[#1868DB] hover:bg-[#1355B5] text-white cursor-pointer rounded-md font-medium"
             >
               <Printer className="h-3.5 w-3.5 mr-1" />
               Print KOT

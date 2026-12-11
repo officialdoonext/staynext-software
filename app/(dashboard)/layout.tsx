@@ -14,8 +14,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
     redirect('/login')
   }
 
-  // 2. Fetch tenant profile
-  const profile = await getServerTenantProfile()
+  // 2. Fetch tenant profile (read-only, reusing pre-fetched user)
+  const profile = await getServerTenantProfile(user)
 
   // 3. Multi-tenant access check: Block software if inactive or expired
   if (!profile || !profile.isActive || profile.isExpired) {

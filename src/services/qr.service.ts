@@ -45,8 +45,11 @@ function generateToken(): string {
 /**
  * Fetch all rooms with their QR code status and analytics
  */
-export async function getRoomQRCodes(propertyId?: string): Promise<RoomQRCodeItem[]> {
-  const allowedPropertyIds = await getTenantPropertyIds()
+export async function getRoomQRCodes(
+  propertyId?: string,
+  preloadedAllowedIds?: string[]
+): Promise<RoomQRCodeItem[]> {
+  const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
   if (allowedPropertyIds.length === 0) return []
 
   const targetPropertyIds = propertyId && allowedPropertyIds.includes(propertyId)
@@ -55,7 +58,7 @@ export async function getRoomQRCodes(propertyId?: string): Promise<RoomQRCodeIte
 
   const supabase = await createClient()
 
-  let query = supabase
+  const { data, error } = await supabase
     .from('rooms')
     .select(`
       id,
@@ -63,12 +66,22 @@ export async function getRoomQRCodes(propertyId?: string): Promise<RoomQRCodeIte
       property_id,
       floor:floors(name, floor_number),
       room_type:room_types(name),
-      qr:room_qr_codes(*)
+      qr:room_qr_codes(
+        id,
+        token_hash,
+        qr_code_svg,
+        qr_code_data_url,
+        is_active,
+        generated_at,
+        revoked_at,
+        print_count,
+        last_scanned_at,
+        scan_count
+      )
     `)
     .in('property_id', targetPropertyIds)
     .order('room_number', { ascending: true })
 
-  const { data, error } = await query
   if (error || !data) return []
 
   const baseUrl = getBaseUrl()
@@ -118,26 +131,27 @@ export async function generateRoomQRCode(
     const baseUrl = getBaseUrl()
     const guestUrl = `${baseUrl}/guest/${propertyId}/${roomId}?token=${token}`
 
-    // Generate PNG Data URL and SVG representation
-    const qrDataUrl = await QRCode.toDataURL(guestUrl, {
-      width: 512,
-      margin: 2,
-      color: {
-        dark: '#5e2b9d',
-        light: '#ffffff',
-      },
-      errorCorrectionLevel: 'H',
-    })
-
-    const qrSvg = await QRCode.toString(guestUrl, {
-      type: 'svg',
-      margin: 2,
-      color: {
-        dark: '#5e2b9d',
-        light: '#ffffff',
-      },
-      errorCorrectionLevel: 'H',
-    })
+    // Generate PNG Data URL and SVG representation concurrently
+    const [qrDataUrl, qrSvg] = await Promise.all([
+      QRCode.toDataURL(guestUrl, {
+        width: 512,
+        margin: 2,
+        color: {
+          dark: '#1868DB',
+          light: '#ffffff',
+        },
+        errorCorrectionLevel: 'H',
+      }),
+      QRCode.toString(guestUrl, {
+        type: 'svg',
+        margin: 2,
+        color: {
+          dark: '#1868DB',
+          light: '#ffffff',
+        },
+        errorCorrectionLevel: 'H',
+      }),
+    ])
 
     // Upsert into room_qr_codes
     const { data, error } = await supabase
@@ -157,7 +171,7 @@ export async function generateRoomQRCode(
         },
         { onConflict: 'room_id' }
       )
-      .select()
+      .select('id, generated_at')
       .single()
 
     if (error) throw error
@@ -194,6 +208,9 @@ export async function bulkGenerateRoomQRCodes(
   roomIds?: string[]
 ): Promise<{ success: boolean; count: number; error?: string }> {
   try {
+    const isOwner = await verifyPropertyOwnership(propertyId)
+    if (!isOwner) return { success: false, count: 0, error: 'Unauthorized property' }
+
     const supabase = await createClient()
 
     let roomsQuery = supabase.from('rooms').select('id').eq('property_id', propertyId)
@@ -203,15 +220,53 @@ export async function bulkGenerateRoomQRCodes(
 
     const { data: rooms, error } = await roomsQuery
     if (error || !rooms) throw error || new Error('No rooms found')
+    if (rooms.length === 0) return { success: true, count: 0 }
 
-    let count = 0
-    for (const r of rooms) {
-      const res = await generateRoomQRCode(propertyId, r.id)
-      if (res.success) count++
-    }
+    const baseUrl = getBaseUrl()
+    const generatedAt = new Date().toISOString()
+
+    const payloadRows = await Promise.all(
+      rooms.map(async (r: { id: string }) => {
+        const token = generateToken()
+        const guestUrl = `${baseUrl}/guest/${propertyId}/${r.id}?token=${token}`
+        const [qrDataUrl, qrSvg] = await Promise.all([
+          QRCode.toDataURL(guestUrl, {
+            width: 512,
+            margin: 2,
+            color: { dark: '#1868DB', light: '#ffffff' },
+            errorCorrectionLevel: 'H',
+          }),
+          QRCode.toString(guestUrl, {
+            type: 'svg',
+            margin: 2,
+            color: { dark: '#1868DB', light: '#ffffff' },
+            errorCorrectionLevel: 'H',
+          }),
+        ])
+        return {
+          property_id: propertyId,
+          room_id: r.id,
+          token_hash: token,
+          qr_code_data_url: qrDataUrl,
+          qr_code_svg: qrSvg,
+          is_active: true,
+          generated_at: generatedAt,
+          revoked_at: null,
+          print_count: 0,
+          scan_count: 0,
+        }
+      })
+    )
+
+    const { error: upsertErr } = await supabase
+      .from('room_qr_codes')
+      .upsert(payloadRows, { onConflict: 'room_id' })
+
+    if (upsertErr) throw upsertErr
 
     revalidatePath('/rooms/qr-codes')
-    return { success: true, count }
+    revalidatePath('/rooms')
+    return { success: true, count: payloadRows.length }
   } catch (err: any) {
     return { success: false, count: 0, error: err.message }
   }
@@ -223,6 +278,17 @@ export async function bulkGenerateRoomQRCodes(
 export async function revokeRoomQRCode(roomId: string): Promise<{ success: boolean; error?: string }> {
   try {
     const supabase = await createClient()
+
+    const { data: qrRow } = await supabase
+      .from('room_qr_codes')
+      .select('property_id')
+      .eq('room_id', roomId)
+      .maybeSingle()
+
+    if (qrRow?.property_id) {
+      const isOwner = await verifyPropertyOwnership(qrRow.property_id)
+      if (!isOwner) return { success: false, error: 'Unauthorized property' }
+    }
 
     const { error } = await supabase
       .from('room_qr_codes')
@@ -242,12 +308,21 @@ export async function revokeRoomQRCode(roomId: string): Promise<{ success: boole
 }
 
 /**
- * Record a print action increment
+ * Record a print action increment atomically via RPC with safe fallback
  */
 export async function incrementQRPrintCount(roomId: string): Promise<void> {
   try {
     const supabase = await createClient()
-    const { data } = await supabase.from('room_qr_codes').select('print_count').eq('room_id', roomId).single()
+    const { error: rpcError } = await supabase.rpc('increment_qr_print_count', {
+      p_room_id: roomId,
+    })
+    if (!rpcError) return
+
+    const { data } = await supabase
+      .from('room_qr_codes')
+      .select('print_count')
+      .eq('room_id', roomId)
+      .single()
     if (data) {
       await supabase
         .from('room_qr_codes')

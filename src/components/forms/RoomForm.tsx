@@ -186,7 +186,7 @@ export default function RoomForm({
         <Card className="border-gray-200 rounded-md shadow-2xs">
           <CardHeader className="pb-3 border-b border-gray-100">
             <CardTitle className="text-sm font-medium text-gray-900 flex items-center gap-2">
-              <BedDouble className="h-4 w-4 text-[#5e2b9d]" />
+              <BedDouble className="h-4 w-4 text-[#1868DB]" />
               Room Specifications
             </CardTitle>
           </CardHeader>
@@ -202,7 +202,7 @@ export default function RoomForm({
                   value={formData.room_number}
                   onChange={handleChange}
                   placeholder="e.g. 101, 204, V-12"
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   required
                 />
               </div>
@@ -269,7 +269,7 @@ export default function RoomForm({
                     name="is_smoking"
                     checked={formData.is_smoking}
                     onChange={handleChange}
-                    className="h-4 w-4 rounded border-gray-300 text-[#5e2b9d] focus:ring-[#5e2b9d] cursor-pointer"
+                    className="h-4 w-4 rounded border-gray-300 text-[#1868DB] focus:ring-[#1868DB] cursor-pointer"
                   />
                   <span>Smoking Room Allowed</span>
                 </label>
@@ -285,7 +285,7 @@ export default function RoomForm({
                   onChange={handleChange}
                   rows={3}
                   placeholder="e.g. Garden view, connecting door to 102, extra luggage rack fitted."
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
             </div>
@@ -302,7 +302,7 @@ export default function RoomForm({
           <Button
             type="submit"
             disabled={loading}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white font-medium text-xs h-9 rounded-md cursor-pointer"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white font-medium text-xs h-9 rounded-md cursor-pointer"
           >
             {loading ? (
               <>

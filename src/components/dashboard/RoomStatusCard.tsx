@@ -32,8 +32,8 @@ export default function RoomStatusCard({
 }: RoomStatusCardProps) {
   const statuses: StatusItem[] = [
     { label: 'Available', count: availableRooms, icon: CheckSquare, color: 'text-green-600', bg: 'bg-green-50' },
-    { label: 'Occupied', count: occupiedRooms, icon: Users, color: 'text-[#5e2b9d]', bg: 'bg-[#f7f2fd]' },
-    { label: 'Reserved', count: reservedRooms, icon: Hotel, color: 'text-[#7e3ec2]', bg: 'bg-[#f7f2fd]' },
+    { label: 'Occupied', count: occupiedRooms, icon: Users, color: 'text-[#1868DB]', bg: 'bg-[#EFF6FF]' },
+    { label: 'Reserved', count: reservedRooms, icon: Hotel, color: 'text-[#2E7CF0]', bg: 'bg-[#EFF6FF]' },
     { label: 'Dirty', count: dirtyRooms, icon: AlertTriangle, color: 'text-yellow-600', bg: 'bg-yellow-50' },
     { label: 'Cleaning', count: cleaningRooms, icon: Clock, color: 'text-cyan-600', bg: 'bg-cyan-50' },
     { label: 'Maintenance', count: maintenanceRooms, icon: Wrench, color: 'text-orange-600', bg: 'bg-orange-50' },
@@ -50,7 +50,7 @@ export default function RoomStatusCard({
           <p className="text-xs text-gray-500 mt-0.5">{totalRooms} total rooms</p>
         </div>
         <div className="text-right">
-          <p className="text-2xl font-medium text-[#5e2b9d]">{occupancyPct}%</p>
+          <p className="text-2xl font-medium text-[#1868DB]">{occupancyPct}%</p>
           <p className="text-xs text-gray-500">Occupancy</p>
         </div>
       </div>
@@ -58,7 +58,7 @@ export default function RoomStatusCard({
       {/* Occupancy bar */}
       <div className="w-full h-2 bg-gray-100 rounded-md mb-4 overflow-hidden">
         <div
-          className="h-full bg-[#5e2b9d] rounded-md transition-all"
+          className="h-full bg-[#1868DB] rounded-md transition-all"
           style={{ width: `${occupancyPct}%` }}
         />
       </div>

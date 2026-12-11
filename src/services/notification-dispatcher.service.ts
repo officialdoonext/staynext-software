@@ -64,13 +64,13 @@ export async function dispatchGuestRequestNotifications(
       const emailSubject = `🔔 [${cleanPriority} ALERT] New ${categoryTitle} Request - ${cleanRoom}`
       const emailBodyHtml = `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e5e7eb; border-radius: 8px;">
-          <h2 style="color: #5e2b9d; margin-top: 0;">StayNext ${categoryTitle} Alert</h2>
+          <h2 style="color: #1868DB; margin-top: 0;">StayNext ${categoryTitle} Alert</h2>
           <p style="font-size: 14px; color: #374151;">A guest has submitted a new service request via the digital room QR pass.</p>
           
           <table style="width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px;">
             <tr style="background: #f9fafb;">
               <td style="padding: 8px 12px; font-weight: bold; width: 140px; border: 1px solid #e5e7eb;">Room Number:</td>
-              <td style="padding: 8px 12px; border: 1px solid #e5e7eb; font-weight: bold; color: #5e2b9d;">${cleanRoom}</td>
+              <td style="padding: 8px 12px; border: 1px solid #e5e7eb; font-weight: bold; color: #1868DB;">${cleanRoom}</td>
             </tr>
             <tr>
               <td style="padding: 8px 12px; font-weight: bold; border: 1px solid #e5e7eb;">Request / Issue:</td>
@@ -93,7 +93,7 @@ export async function dispatchGuestRequestNotifications(
             <tr>
               <td style="padding: 8px 12px; font-weight: bold; border: 1px solid #e5e7eb;">Media Attachment:</td>
               <td style="padding: 8px 12px; border: 1px solid #e5e7eb;">
-                <a href="${attachmentUrl}" target="_blank" style="color: #5e2b9d; font-weight: bold;">View Attached Photo / Document &rarr;</a>
+                <a href="${attachmentUrl}" target="_blank" style="color: #1868DB; font-weight: bold;">View Attached Photo / Document &rarr;</a>
               </td>
             </tr>` : ''}
           </table>

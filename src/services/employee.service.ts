@@ -45,26 +45,29 @@ export interface ShiftScheduleRecord {
 /**
  * Fetch departments for a property
  */
-export async function getDepartments(propertyId: string): Promise<DepartmentRecord[]> {
+export async function getDepartments(
+  propertyId: string,
+  preloadedAllowedIds?: string[]
+): Promise<DepartmentRecord[]> {
   try {
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
     if (!propertyId || !allowedPropertyIds.includes(propertyId)) return []
 
     const supabase = await createClient()
 
-    const { data, error } = await supabase
-      .from('departments')
-      .select('*')
-      .eq('property_id', propertyId)
-      .order('name', { ascending: true })
+    const [{ data, error }, { data: emps }] = await Promise.all([
+      supabase
+        .from('departments')
+        .select('id, property_id, name, description, created_at')
+        .eq('property_id', propertyId)
+        .order('name', { ascending: true }),
+      supabase
+        .from('employees')
+        .select('department_id')
+        .eq('property_id', propertyId),
+    ])
 
     if (error || !data) return []
-
-    // Fetch employee counts
-    const { data: emps } = await supabase
-      .from('employees')
-      .select('department_id')
-      .eq('property_id', propertyId)
 
     const countMap: Record<string, number> = {}
     ;(emps || []).forEach((e: any) => {
@@ -139,10 +142,11 @@ export async function deleteDepartment(id: string): Promise<{ success: boolean; 
  */
 export async function getEmployees(
   propertyId: string,
-  options?: { departmentId?: string; role?: string; search?: string }
+  options?: { departmentId?: string; role?: string; search?: string },
+  preloadedAllowedIds?: string[]
 ): Promise<EmployeeRecord[]> {
   try {
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
     if (!propertyId || !allowedPropertyIds.includes(propertyId)) return []
 
     const supabase = await createClient()
@@ -296,10 +300,11 @@ export async function deleteEmployee(id: string): Promise<{ success: boolean; er
 export async function getEmployeeSchedules(
   propertyId: string,
   startDate?: string,
-  endDate?: string
+  endDate?: string,
+  preloadedAllowedIds?: string[]
 ): Promise<ShiftScheduleRecord[]> {
   try {
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
     if (!propertyId || !allowedPropertyIds.includes(propertyId)) return []
 
     const supabase = await createClient()

@@ -60,12 +60,50 @@ export async function validateGuestRoom(
 ): Promise<GuestRoomContext> {
   const supabase = await createClient()
 
-  // 1. Fetch Property
-  const { data: property, error: propError } = await supabase
-    .from('properties')
-    .select('id, name, logo_url, phone, email, address, city, currency')
-    .eq('id', propertyId)
-    .single()
+  // Fetch property, room, optional QR token, and active reservation concurrently
+  const [
+    { data: property, error: propError },
+    { data: room, error: roomError },
+    qrRes,
+    activeResQ,
+  ] = await Promise.all([
+    supabase
+      .from('properties')
+      .select('id, name, logo_url, phone, email, address, city, currency')
+      .eq('id', propertyId)
+      .single(),
+    supabase
+      .from('rooms')
+      .select(`
+        id,
+        room_number,
+        room_type:room_types(name)
+      `)
+      .eq('id', roomId)
+      .eq('property_id', propertyId)
+      .single(),
+    token
+      ? supabase
+          .from('room_qr_codes')
+          .select('id, is_active, scan_count')
+          .eq('room_id', roomId)
+          .eq('token_hash', token)
+          .maybeSingle()
+      : Promise.resolve({ data: null }),
+    supabase
+      .from('reservation_rooms')
+      .select(`
+        reservation:reservations(
+          id,
+          status,
+          check_in_date,
+          check_out_date,
+          guest:guests(first_name, last_name)
+        )
+      `)
+      .eq('room_id', roomId)
+      .limit(1),
+  ])
 
   if (propError || !property) {
     return {
@@ -75,18 +113,6 @@ export async function validateGuestRoom(
       errorMessage: 'Hotel property could not be found or is inactive.',
     }
   }
-
-  // 2. Fetch Room
-  const { data: room, error: roomError } = await supabase
-    .from('rooms')
-    .select(`
-      id,
-      room_number,
-      room_type:room_types(name)
-    `)
-    .eq('id', roomId)
-    .eq('property_id', propertyId)
-    .single()
 
   if (roomError || !room) {
     return {
@@ -101,30 +127,26 @@ export async function validateGuestRoom(
     }
   }
 
-  // 3. Verify QR code token
-  if (token) {
-    const { data: qr } = await supabase
-      .from('room_qr_codes')
-      .select('id, is_active, scan_count')
-      .eq('room_id', roomId)
-      .eq('token_hash', token)
-      .maybeSingle()
-
-    if (qr) {
-      if (!qr.is_active) {
-        return {
-          isValid: false,
-          property,
-          room: {
-            id: room.id,
-            room_number: room.room_number,
-            room_type_name: (room.room_type as any)?.name || 'Room',
-          },
-          errorMessage: 'This room QR code has been revoked. Please ask the front desk for an updated QR code.',
-        }
+  if (qrRes?.data) {
+    const qr = qrRes.data
+    if (!qr.is_active) {
+      return {
+        isValid: false,
+        property,
+        room: {
+          id: room.id,
+          room_number: room.room_number,
+          room_type_name: (room.room_type as any)?.name || 'Room',
+        },
+        errorMessage: 'This room QR code has been revoked. Please ask the front desk for an updated QR code.',
       }
+    }
 
-      // Record scan asynchronously
+    // Increment scan count atomically via RPC (with safe fallback)
+    const { error: scanRpcErr } = await supabase.rpc('increment_qr_scan_count', {
+      p_qr_id: qr.id,
+    })
+    if (scanRpcErr) {
       await supabase
         .from('room_qr_codes')
         .update({
@@ -135,38 +157,22 @@ export async function validateGuestRoom(
     }
   }
 
-  // 4. Check for active checked-in guest
   let guestName: string | undefined
   let checkInDate: string | undefined
   let checkOutDate: string | undefined
 
-  try {
-    const { data: activeRes } = await supabase
-      .from('reservation_rooms')
-      .select(`
-        reservation:reservations(
-          id,
-          status,
-          check_in_date,
-          check_out_date,
-          guest:guests(first_name, last_name)
-        )
-      `)
-      .eq('room_id', roomId)
-      .limit(1)
-
-    if (activeRes && activeRes.length > 0) {
-      const res = activeRes[0]?.reservation as any
-      if (res && res.status === 'checked_in') {
-        const g = res.guest
-        if (g) {
-          guestName = `${g.first_name || ''} ${g.last_name || ''}`.trim()
-        }
-        checkInDate = res.check_in_date
-        checkOutDate = res.check_out_date
+  const activeRes = activeResQ.data
+  if (activeRes && activeRes.length > 0) {
+    const res = activeRes[0]?.reservation as any
+    if (res && res.status === 'checked_in') {
+      const g = res.guest
+      if (g) {
+        guestName = `${g.first_name || ''} ${g.last_name || ''}`.trim()
       }
+      checkInDate = res.check_in_date
+      checkOutDate = res.check_out_date
     }
-  } catch {}
+  }
 
   return {
     isValid: true,
@@ -198,10 +204,9 @@ export async function validateGuestRoom(
 export async function getGuestServiceCatalog(propertyId: string): Promise<GuestServiceCategoryWithItems[]> {
   const supabase = createAdminClient()
 
-  // 1. Fetch live food menu items from the Restaurant section
-  let dbFoodItems: any[] = []
-  try {
-    const { data: items } = await supabase
+  // Fetch food menu, housekeeping types, and maintenance types concurrently strictly scoped to propertyId
+  const [foodRes, hkRes, mtRes] = await Promise.all([
+    supabase
       .from('guest_service_items')
       .select(`
         id,
@@ -221,38 +226,37 @@ export async function getGuestServiceCatalog(propertyId: string): Promise<GuestS
           name
         )
       `)
+      .eq('property_id', propertyId)
       .eq('is_available', true)
-      .order('name', { ascending: true })
+      .order('name', { ascending: true }),
+    supabase
+      .from('housekeeping_types')
+      .select('id, name, description, estimated_minutes')
+      .eq('property_id', propertyId)
+      .eq('is_active', true)
+      .order('name', { ascending: true }),
+    supabase
+      .from('maintenance_types')
+      .select('id, name, description, category, estimated_minutes')
+      .eq('property_id', propertyId)
+      .eq('is_active', true)
+      .order('name', { ascending: true }),
+  ])
 
-    if (items && items.length > 0) {
-      let candidateItems = items.filter(
-        (i: any) =>
-          i.guest_service_categories?.property_id === propertyId ||
-          i.property_id === propertyId
-      )
-
-      if (candidateItems.length === 0) {
-        // Fallback to all database items so live restaurant dishes are never empty on QR
-        candidateItems = items
-      }
-
-      if (candidateItems.length > 0) {
-        dbFoodItems = candidateItems.map((i: any) => ({
-          id: i.id,
-          name: i.name,
-          category_name: i.guest_service_categories?.name || 'Main Course',
-          description: i.description || (i.guest_service_categories?.name ? `From ${i.guest_service_categories.name} menu` : 'Freshly prepared specialty dish'),
-          price: parseFloat(i.price) || 0,
-          tax_rate_percentage: parseFloat(i.tax_rate_percentage) || 5,
-          dietary_type: i.dietary_type || 'veg',
-          is_available: true,
-          preparation_time_mins: i.preparation_time_mins || 20,
-          image_url: i.image_url || '',
-        }))
-      }
-    }
-  } catch (e) {
-    console.error('getGuestServiceCatalog food items error:', e)
+  let dbFoodItems: any[] = []
+  if (foodRes.data && foodRes.data.length > 0) {
+    dbFoodItems = foodRes.data.map((i: any) => ({
+      id: i.id,
+      name: i.name,
+      category_name: i.guest_service_categories?.name || 'Main Course',
+      description: i.description || (i.guest_service_categories?.name ? `From ${i.guest_service_categories.name} menu` : 'Freshly prepared specialty dish'),
+      price: parseFloat(i.price) || 0,
+      tax_rate_percentage: parseFloat(i.tax_rate_percentage) || 5,
+      dietary_type: i.dietary_type || 'veg',
+      is_available: true,
+      preparation_time_mins: i.preparation_time_mins || 20,
+      image_url: i.image_url || '',
+    }))
   }
 
   const defaultFoodItems = [
@@ -326,31 +330,16 @@ export async function getGuestServiceCatalog(propertyId: string): Promise<GuestS
 
   const foodItems = dbFoodItems.length > 0 ? dbFoodItems : defaultFoodItems
 
-  // 2. Fetch live Housekeeping Types created for this property
-  let dbHkItems: any[] = []
-  try {
-    const { data: hkTypes } = await supabase
-      .from('housekeeping_types')
-      .select('*')
-      .eq('property_id', propertyId)
-      .eq('is_active', true)
-      .order('name', { ascending: true })
-
-    if (hkTypes && hkTypes.length > 0) {
-      dbHkItems = hkTypes.map((h: any) => ({
-        id: `type-hk-${h.id}`,
-        name: h.name,
-        description: h.description || 'Standard room turnover service and replenishment',
-        price: 0,
-        tax_rate_percentage: 0,
-        dietary_type: 'general',
-        is_available: true,
-        preparation_time_mins: h.estimated_minutes || 30,
-      }))
-    }
-  } catch (hkErr) {
-    console.error('getGuestServiceCatalog hkTypes error:', hkErr)
-  }
+  const dbHkItems: any[] = (hkRes.data || []).map((h: any) => ({
+    id: `type-hk-${h.id}`,
+    name: h.name,
+    description: h.description || 'Standard room turnover service and replenishment',
+    price: 0,
+    tax_rate_percentage: 0,
+    dietary_type: 'general',
+    is_available: true,
+    preparation_time_mins: h.estimated_minutes || 30,
+  }))
 
   const defaultHkItems = [
     {
@@ -407,31 +396,16 @@ export async function getGuestServiceCatalog(propertyId: string): Promise<GuestS
 
   const housekeepingItems = dbHkItems.length > 0 ? dbHkItems : defaultHkItems
 
-  // 3. Fetch live Maintenance Types created for this property
-  let dbMtItems: any[] = []
-  try {
-    const { data: mtTypes } = await supabase
-      .from('maintenance_types')
-      .select('*')
-      .eq('property_id', propertyId)
-      .eq('is_active', true)
-      .order('name', { ascending: true })
-
-    if (mtTypes && mtTypes.length > 0) {
-      dbMtItems = mtTypes.map((m: any) => ({
-        id: `type-mt-${m.id}`,
-        name: m.name,
-        description: m.description || `In-room technical inspection (${m.category || 'General'})`,
-        price: 0,
-        tax_rate_percentage: 0,
-        dietary_type: 'general',
-        is_available: true,
-        preparation_time_mins: m.estimated_minutes || 30,
-      }))
-    }
-  } catch (mtErr) {
-    console.error('getGuestServiceCatalog mtTypes error:', mtErr)
-  }
+  const dbMtItems: any[] = (mtRes.data || []).map((m: any) => ({
+    id: `type-mt-${m.id}`,
+    name: m.name,
+    description: m.description || `In-room technical inspection (${m.category || 'General'})`,
+    price: 0,
+    tax_rate_percentage: 0,
+    dietary_type: 'general',
+    is_available: true,
+    preparation_time_mins: m.estimated_minutes || 30,
+  }))
 
   const defaultMtItems = [
     {
@@ -575,7 +549,7 @@ export async function submitGuestOrder(payload: {
 
     if (orderError) throw orderError
 
-    // Insert order items
+    // Insert guest order items & route restaurant order concurrently
     const orderItemsPayload = payload.items.map((it) => ({
       order_id: order.id,
       item_name: it.item_name,
@@ -586,11 +560,9 @@ export async function submitGuestOrder(payload: {
       special_requests: it.special_requests || '',
     }))
 
-    await supabase.from('guest_order_items').insert(orderItemsPayload)
-
-    // Automatically route order to Restaurant section (restaurant_orders) for kitchen fulfillment
-    try {
-      const { data: restOrder, error: restInsErr } = await supabase
+    const [, restOrderResult] = await Promise.all([
+      supabase.from('guest_order_items').insert(orderItemsPayload),
+      supabase
         .from('restaurant_orders')
         .insert({
           property_id: payload.property_id,
@@ -607,27 +579,27 @@ export async function submitGuestOrder(payload: {
           kot_number: `KOT-${Math.floor(100 + Math.random() * 900)}`,
         })
         .select('id')
-        .maybeSingle()
+        .maybeSingle(),
+    ])
 
-      if (restInsErr) {
-        console.error('Restaurant order insert error:', restInsErr)
-      } else if (restOrder?.id) {
-        const restOrderItems = payload.items.map((it) => ({
-          order_id: restOrder.id,
-          item_name: it.item_name,
-          quantity: it.quantity,
-          price: it.unit_price,
-          notes: it.special_requests || null,
-        }))
-        const { error: itemsInsErr } = await supabase.from('restaurant_order_items').insert(restOrderItems)
-        if (itemsInsErr) console.error('Restaurant order items insert error:', itemsInsErr)
-      }
-      revalidatePath('/restaurant')
-      revalidatePath('/restaurant/food-requests')
-      revalidatePath('/restaurant/reports')
-    } catch (restErr) {
-      console.error('Restaurant order dispatch error:', restErr)
+    if (restOrderResult.error) {
+      console.error('Restaurant order insert error:', restOrderResult.error)
+    } else if (restOrderResult.data?.id) {
+      const restOrderItems = payload.items.map((it) => ({
+        order_id: restOrderResult.data!.id,
+        item_name: it.item_name,
+        quantity: it.quantity,
+        price: it.unit_price,
+        notes: it.special_requests || null,
+      }))
+      const { error: itemsInsErr } = await supabase
+        .from('restaurant_order_items')
+        .insert(restOrderItems)
+      if (itemsInsErr) console.error('Restaurant order items insert error:', itemsInsErr)
     }
+    revalidatePath('/restaurant')
+    revalidatePath('/restaurant/food-requests')
+    revalidatePath('/restaurant/reports')
 
     return {
       success: true,
@@ -746,7 +718,7 @@ export async function submitGuestServiceRequest(payload: {
           `Reported by: ${guestInfo} via Room QR`,
         ].filter(Boolean).join('\n')
 
-        // Find a valid user_id to satisfy reported_by if the schema has a NOT NULL constraint
+        // Find a valid property user to satisfy optional reported_by (never scan auth.admin.listUsers)
         let reportedBy: string | null = null
         try {
           const { data: pUser } = await adminClient
@@ -757,13 +729,6 @@ export async function submitGuestServiceRequest(payload: {
             .maybeSingle()
           if (pUser?.user_id) reportedBy = pUser.user_id
         } catch {}
-
-        if (!reportedBy) {
-          try {
-            const { data: uList } = await adminClient.auth.admin.listUsers({ perPage: 1 })
-            if (uList?.users?.[0]?.id) reportedBy = uList.users[0].id
-          } catch {}
-        }
 
         const mtPayload: any = {
           property_id: payload.property_id,

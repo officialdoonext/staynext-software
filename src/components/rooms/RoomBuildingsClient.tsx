@@ -185,7 +185,7 @@ export default function RoomBuildingsClient({
   const totalRoomsCount = buildings.reduce((acc, b) => acc + (b.total_rooms || 0), 0)
 
   return (
-    <div className="space-y-6 w-full pb-16 font-sora">
+    <div className="space-y-6 w-full pb-16 font-sans">
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-gray-200">
         <div className="flex items-center gap-3">
@@ -239,7 +239,7 @@ export default function RoomBuildingsClient({
           <Button
             size="sm"
             onClick={openCreateModal}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 font-medium px-4 cursor-pointer rounded-md shadow-2xs"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 font-medium px-4 cursor-pointer rounded-md shadow-2xs"
           >
             <Plus className="h-4 w-4 mr-1.5" />
             Add Building Block
@@ -256,7 +256,7 @@ export default function RoomBuildingsClient({
               {buildings.length}
             </p>
           </div>
-          <div className="p-2.5 bg-[#f7f2fd] text-[#5e2b9d] rounded-md">
+          <div className="p-2.5 bg-[#EFF6FF] text-[#1868DB] rounded-md">
             <Building2 className="h-5 w-5" />
           </div>
         </div>
@@ -268,7 +268,7 @@ export default function RoomBuildingsClient({
               {totalFloorsCount}
             </p>
           </div>
-          <div className="p-2.5 bg-[#f7f2fd] text-[#5e2b9d] rounded-md">
+          <div className="p-2.5 bg-[#EFF6FF] text-[#1868DB] rounded-md">
             <Layers className="h-5 w-5" />
           </div>
         </div>
@@ -280,7 +280,7 @@ export default function RoomBuildingsClient({
               {totalRoomsCount}
             </p>
           </div>
-          <div className="p-2.5 bg-[#f7f2fd] text-[#5e2b9d] rounded-md">
+          <div className="p-2.5 bg-[#EFF6FF] text-[#1868DB] rounded-md">
             <BedDouble className="h-5 w-5" />
           </div>
         </div>
@@ -314,7 +314,7 @@ export default function RoomBuildingsClient({
       {/* Buildings Cards Grid */}
       {filteredBuildings.length === 0 ? (
         <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto my-8 shadow-2xs">
-          <div className="w-12 h-12 bg-[#f7f2fd] text-[#5e2b9d] rounded-md flex items-center justify-center mx-auto mb-4">
+          <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <Building2 className="h-6 w-6" />
           </div>
           <h3 className="text-base font-medium text-gray-900">No Building Blocks Found</h3>
@@ -324,7 +324,7 @@ export default function RoomBuildingsClient({
           <Button
             size="sm"
             onClick={openCreateModal}
-            className="mt-4 bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-8 cursor-pointer rounded-md font-medium"
+            className="mt-4 bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-8 cursor-pointer rounded-md font-medium"
           >
             <Plus className="h-3.5 w-3.5 mr-1" />
             Add Building Block
@@ -335,7 +335,7 @@ export default function RoomBuildingsClient({
           {filteredBuildings.map((b) => (
             <Card
               key={b.id}
-              className="border-gray-200 shadow-2xs hover:border-[#5e2b9d]/40 transition-all rounded-md flex flex-col justify-between"
+              className="border-gray-200 shadow-2xs hover:border-[#1868DB]/40 transition-all rounded-md flex flex-col justify-between"
             >
               <CardHeader className="pb-3 border-b border-gray-100">
                 <div className="flex items-start justify-between">
@@ -384,7 +384,7 @@ export default function RoomBuildingsClient({
                 <div className="pt-2 flex items-center justify-between border-t border-gray-100 text-xs">
                   <Link
                     href={`/rooms/floors?buildingId=${b.id}`}
-                    className="text-xs text-[#5e2b9d] hover:text-[#4d2282] font-medium flex items-center gap-1"
+                    className="text-xs text-[#1868DB] hover:text-[#1355B5] font-medium flex items-center gap-1"
                   >
                     View Floors &rarr;
                   </Link>
@@ -394,7 +394,7 @@ export default function RoomBuildingsClient({
                       variant="ghost"
                       size="sm"
                       onClick={() => openEditModal(b)}
-                      className="h-8 w-8 p-0 text-gray-500 hover:text-[#5e2b9d] cursor-pointer rounded-md"
+                      className="h-8 w-8 p-0 text-gray-500 hover:text-[#1868DB] cursor-pointer rounded-md"
                     >
                       <Edit2 className="h-3.5 w-3.5" />
                     </Button>
@@ -416,7 +416,7 @@ export default function RoomBuildingsClient({
 
       {/* Add / Edit Modal */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-        <DialogContent className="sm:max-w-[460px] font-sora rounded-md">
+        <DialogContent className="sm:max-w-[460px] font-sans rounded-md">
           <DialogHeader>
             <DialogTitle className="text-base font-medium text-gray-900">
               {editingBuilding ? 'Edit Building Block / Wing' : 'Add Building Block / Wing'}
@@ -467,7 +467,7 @@ export default function RoomBuildingsClient({
                 id="isBuildingActive"
                 checked={isActive}
                 onChange={(e) => setIsActive(e.target.checked)}
-                className="h-4 w-4 text-[#5e2b9d] rounded border-gray-300 focus:ring-[#5e2b9d] cursor-pointer"
+                className="h-4 w-4 text-[#1868DB] rounded border-gray-300 focus:ring-[#1868DB] cursor-pointer"
               />
               <label htmlFor="isBuildingActive" className="text-xs text-gray-700 cursor-pointer">
                 Active &amp; Available for Room Assignments
@@ -486,7 +486,7 @@ export default function RoomBuildingsClient({
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs rounded-md font-medium cursor-pointer"
+                className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs rounded-md font-medium cursor-pointer"
               >
                 {isSubmitting ? 'Saving...' : editingBuilding ? 'Update Building Block' : 'Create Building Block'}
               </Button>
@@ -497,7 +497,7 @@ export default function RoomBuildingsClient({
 
       {/* Delete Confirmation Modal */}
       <Dialog open={!!deleteTarget} onOpenChange={(open) => !open && setDeleteTarget(null)}>
-        <DialogContent className="sm:max-w-[400px] font-sora rounded-md">
+        <DialogContent className="sm:max-w-[400px] font-sans rounded-md">
           <DialogHeader>
             <DialogTitle className="text-base font-medium text-gray-900">
               Delete Building Block

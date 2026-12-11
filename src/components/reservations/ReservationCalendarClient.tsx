@@ -311,7 +311,7 @@ export default function ReservationCalendarClient({
           )}
 
           <Link href="/reservations/new">
-            <Button size="sm" className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 font-medium rounded-md cursor-pointer">
+            <Button size="sm" className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 font-medium rounded-md cursor-pointer">
               <Plus className="h-4 w-4 mr-1.5" />
               New Booking
             </Button>
@@ -376,7 +376,7 @@ export default function ReservationCalendarClient({
             <button
               onClick={() => setWindowDays(7)}
               className={`px-2.5 py-1 text-xs rounded font-medium cursor-pointer transition-colors ${
-                windowDays === 7 ? 'bg-white text-[#5e2b9d] shadow-2xs' : 'text-gray-600 hover:text-gray-900'
+                windowDays === 7 ? 'bg-white text-[#1868DB] shadow-2xs' : 'text-gray-600 hover:text-gray-900'
               }`}
             >
               7 Days
@@ -384,7 +384,7 @@ export default function ReservationCalendarClient({
             <button
               onClick={() => setWindowDays(14)}
               className={`px-2.5 py-1 text-xs rounded font-medium cursor-pointer transition-colors ${
-                windowDays === 14 ? 'bg-white text-[#5e2b9d] shadow-2xs' : 'text-gray-600 hover:text-gray-900'
+                windowDays === 14 ? 'bg-white text-[#1868DB] shadow-2xs' : 'text-gray-600 hover:text-gray-900'
               }`}
             >
               14 Days
@@ -392,7 +392,7 @@ export default function ReservationCalendarClient({
             <button
               onClick={() => setWindowDays(30)}
               className={`px-2.5 py-1 text-xs rounded font-medium cursor-pointer transition-colors ${
-                windowDays === 30 ? 'bg-white text-[#5e2b9d] shadow-2xs' : 'text-gray-600 hover:text-gray-900'
+                windowDays === 30 ? 'bg-white text-[#1868DB] shadow-2xs' : 'text-gray-600 hover:text-gray-900'
               }`}
             >
               30 Days
@@ -405,7 +405,7 @@ export default function ReservationCalendarClient({
               <span>Confirmed</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded bg-[#5e2b9d]" />
+              <span className="w-2.5 h-2.5 rounded bg-[#1868DB]" />
               <span>Checked In</span>
             </div>
             <div className="flex items-center gap-1.5">
@@ -421,7 +421,7 @@ export default function ReservationCalendarClient({
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-3">
             <span className="font-semibold text-gray-900 flex items-center gap-1">
-              <Clock className="h-3.5 w-3.5 text-[#5e2b9d]" /> Standard Times:
+              <Clock className="h-3.5 w-3.5 text-[#1868DB]" /> Standard Times:
             </span>
             <span className="text-gray-600 bg-gray-100 px-2 py-0.5 rounded text-[11px]">Check-In: 2:00 PM</span>
             <span className="text-gray-600 bg-gray-100 px-2 py-0.5 rounded text-[11px]">Check-Out: 11:00 AM</span>
@@ -441,7 +441,7 @@ export default function ReservationCalendarClient({
           <span className="text-[11px] text-gray-400 font-medium">Room Inventory by Category:</span>
           {Object.entries(categoryInventory).map(([cat, count]) => (
             <span key={cat} className="text-[11px] px-2 py-0.5 rounded bg-gray-50 border border-gray-200 text-gray-700 font-medium">
-              {cat}: <strong className="text-[#5e2b9d]">{count.available}</strong>/{count.total} free
+              {cat}: <strong className="text-[#1868DB]">{count.available}</strong>/{count.total} free
             </span>
           ))}
           {maintenanceRoomsCount > 0 && (
@@ -467,13 +467,13 @@ export default function ReservationCalendarClient({
                     <th
                       key={idx}
                       className={`p-2.5 text-center border-r border-gray-200 ${columnMinWidth} ${
-                        isToday ? 'bg-[#f7f2fd] text-[#5e2b9d]' : 'text-gray-600'
+                        isToday ? 'bg-[#EFF6FF] text-[#1868DB]' : 'text-gray-600'
                       }`}
                     >
                       <div className="text-[10px] uppercase font-bold tracking-wider">
                         {d.toLocaleDateString('en-US', { weekday: 'short' })}
                       </div>
-                      <div className={`text-sm font-semibold mt-0.5 ${isToday ? 'text-[#5e2b9d]' : 'text-gray-900'}`}>
+                      <div className={`text-sm font-semibold mt-0.5 ${isToday ? 'text-[#1868DB]' : 'text-gray-900'}`}>
                         {d.getDate()}
                       </div>
                     </th>
@@ -565,7 +565,7 @@ export default function ReservationCalendarClient({
                       {/* Room Label (Sticky Left) */}
                       <td className="w-48 p-3 font-semibold text-gray-900 sticky left-0 bg-white z-20 border-r border-gray-200 shadow-xs align-middle">
                         <div className="flex items-center gap-1.5">
-                          <DoorOpen className="h-3.5 w-3.5 text-[#5e2b9d] shrink-0" />
+                          <DoorOpen className="h-3.5 w-3.5 text-[#1868DB] shrink-0" />
                           <span className="font-semibold text-xs">Room {room.room_number}</span>
                         </div>
                         <div className="text-[10px] text-gray-400 font-normal pl-5">
@@ -593,7 +593,7 @@ export default function ReservationCalendarClient({
                               <div
                                 key={idx}
                                 className={`h-full border-r border-gray-100 flex items-center justify-center ${
-                                  isToday ? 'bg-[#f7f2fd]/25' : ''
+                                  isToday ? 'bg-[#EFF6FF]/25' : ''
                                 }`}
                               >
                                 {room.status === 'maintenance' || room.status === 'blocked' ? (
@@ -611,7 +611,7 @@ export default function ReservationCalendarClient({
                           {activeSpans.map(({ res, span }) => {
                             const isCheckedIn = res.status === 'checked_in'
                             const bgClasses = isCheckedIn
-                              ? 'bg-gradient-to-r from-[#5e2b9d] via-[#6d32b5] to-[#793ebd] text-white border-[#4d2282]'
+                              ? 'bg-gradient-to-r from-[#1868DB] via-[#6d32b5] to-[#793ebd] text-white border-[#1355B5]'
                               : 'bg-gradient-to-r from-emerald-600 via-emerald-600 to-emerald-500 text-white border-emerald-700'
 
                             return (
@@ -691,7 +691,7 @@ export default function ReservationCalendarClient({
                   isUnassigned
                     ? 'bg-amber-500 text-white'
                     : isCheckedIn
-                    ? 'bg-[#5e2b9d] text-white'
+                    ? 'bg-[#1868DB] text-white'
                     : isConfirmed
                     ? 'bg-emerald-600 text-white'
                     : 'bg-gray-100 text-gray-700'
@@ -705,7 +705,7 @@ export default function ReservationCalendarClient({
             <div className="space-y-2">
               {/* Room / Allocation */}
               <div className="flex items-center gap-2">
-                <DoorOpen className="h-3.5 w-3.5 text-[#5e2b9d] shrink-0" />
+                <DoorOpen className="h-3.5 w-3.5 text-[#1868DB] shrink-0" />
                 <div className="truncate flex-1">
                   {res.room_number ? (
                     <span className="font-semibold text-gray-900">
@@ -737,7 +737,7 @@ export default function ReservationCalendarClient({
                   </div>
                   <div className="flex justify-between text-[11px] text-gray-500 pt-0.5">
                     <span>Duration:</span>
-                    <span className="font-medium text-[#5e2b9d]">{res.nights} Night{res.nights > 1 ? 's' : ''} stay</span>
+                    <span className="font-medium text-[#1868DB]">{res.nights} Night{res.nights > 1 ? 's' : ''} stay</span>
                   </div>
                 </div>
               </div>
@@ -860,7 +860,7 @@ export default function ReservationCalendarClient({
                 size="sm"
                 disabled={!selectedRoomId || assignLoading}
                 onClick={handleConfirmAssignment}
-                className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs rounded-md cursor-pointer font-medium"
+                className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs rounded-md cursor-pointer font-medium"
               >
                 {assignLoading ? 'Assigning...' : 'Confirm Room'}
               </Button>
@@ -901,7 +901,7 @@ export default function ReservationCalendarClient({
               </div>
               <div className="flex justify-between py-1 border-b border-gray-100">
                 <span className="text-gray-500">Assigned Room:</span>
-                <span className="font-semibold text-[#5e2b9d]">
+                <span className="font-semibold text-[#1868DB]">
                   {selectedBookingDetails.room_number ? `Room ${selectedBookingDetails.room_number}` : 'Unallocated'}
                 </span>
               </div>
@@ -936,7 +936,7 @@ export default function ReservationCalendarClient({
                 <Badge
                   className={`text-[10px] font-medium rounded ${
                     selectedBookingDetails.status === 'checked_in'
-                      ? 'bg-[#5e2b9d] text-white'
+                      ? 'bg-[#1868DB] text-white'
                       : 'bg-emerald-600 text-white'
                   }`}
                 >
@@ -960,7 +960,7 @@ export default function ReservationCalendarClient({
               <Link href="/reservations">
                 <Button
                   size="sm"
-                  className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs rounded-md cursor-pointer font-medium"
+                  className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs rounded-md cursor-pointer font-medium"
                 >
                   Open Reservations List
                 </Button>
@@ -975,7 +975,7 @@ export default function ReservationCalendarClient({
         <CardHeader className="py-3 px-4 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <CardTitle className="text-sm font-medium text-gray-900 flex items-center gap-2">
-              <CalendarRange className="h-4 w-4 text-[#5e2b9d]" />
+              <CalendarRange className="h-4 w-4 text-[#1868DB]" />
               All Bookings Directory ({filteredReservations.length})
             </CardTitle>
             <p className="text-xs text-gray-500 mt-0.5">
@@ -990,7 +990,7 @@ export default function ReservationCalendarClient({
               placeholder="Search reservation, guest..."
               value={searchFilter}
               onChange={(e) => setSearchFilter(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+              className="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
             />
           </div>
         </CardHeader>
@@ -1027,7 +1027,7 @@ export default function ReservationCalendarClient({
                         </td>
                         <td className="p-3">
                           {res.room_number ? (
-                            <span className="font-medium text-[#5e2b9d] bg-[#f7f2fd] px-2 py-0.5 rounded text-[11px]">
+                            <span className="font-medium text-[#1868DB] bg-[#EFF6FF] px-2 py-0.5 rounded text-[11px]">
                               Room {res.room_number}
                             </span>
                           ) : (
@@ -1039,7 +1039,7 @@ export default function ReservationCalendarClient({
                         </td>
                         <td className="p-3 text-gray-700">
                           <div className="flex items-center gap-1 font-medium text-gray-900">
-                            <Clock className="h-3 w-3 text-[#5e2b9d] shrink-0" />
+                            <Clock className="h-3 w-3 text-[#1868DB] shrink-0" />
                             <span>{formatDate(res.check_in_date)} {formatTimeString(res.check_in_time)}</span>
                           </div>
                           <div className="text-[10px] text-gray-500 pl-4 mt-0.5">
@@ -1050,7 +1050,7 @@ export default function ReservationCalendarClient({
                           <Badge
                             className={`text-[10px] font-medium rounded ${
                               res.status === 'checked_in'
-                                ? 'bg-[#5e2b9d] text-white'
+                                ? 'bg-[#1868DB] text-white'
                                 : res.status === 'confirmed'
                                 ? 'bg-emerald-600 text-white'
                                 : 'bg-gray-200 text-gray-700'
@@ -1075,7 +1075,7 @@ export default function ReservationCalendarClient({
                               size="sm"
                               variant="outline"
                               onClick={() => handleJumpToBooking(res.check_in_date)}
-                              className="h-7 px-2 text-[11px] text-[#5e2b9d] border-[#5e2b9d]/30 hover:bg-[#f7f2fd] rounded cursor-pointer"
+                              className="h-7 px-2 text-[11px] text-[#1868DB] border-[#1868DB]/30 hover:bg-[#EFF6FF] rounded cursor-pointer"
                             >
                               Jump to Dates
                             </Button>

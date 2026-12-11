@@ -88,7 +88,7 @@ export function InvoicesClient({ initialInvoices, propertyId }: InvoicesClientPr
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
               Invoices &amp; Tax Documents
             </h1>
             <p className="text-xs text-gray-500 mt-0.5">
@@ -118,7 +118,7 @@ export function InvoicesClient({ initialInvoices, propertyId }: InvoicesClientPr
         </div>
         <div className="bg-white p-4 rounded-md border border-gray-200 shadow-2xs">
           <span className="text-xs font-medium text-gray-600">Total GST Collected</span>
-          <p className="text-2xl font-medium text-[#5e2b9d] mt-2">{formatCurrency(totalTax)}</p>
+          <p className="text-2xl font-medium text-[#1868DB] mt-2">{formatCurrency(totalTax)}</p>
           <p className="text-[11px] text-gray-500 mt-0.5">Automated tax reporting</p>
         </div>
         <div className="bg-white p-4 rounded-md border border-gray-200 shadow-2xs">
@@ -139,7 +139,7 @@ export function InvoicesClient({ initialInvoices, propertyId }: InvoicesClientPr
             placeholder="Search invoice #, guest, email..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
           />
         </div>
         <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -151,7 +151,7 @@ export function InvoicesClient({ initialInvoices, propertyId }: InvoicesClientPr
                 onClick={() => setStatusFilter(st)}
                 className={`px-2.5 py-1 text-xs rounded-md capitalize cursor-pointer transition-colors ${
                   statusFilter === st
-                    ? 'bg-[#5e2b9d] text-white font-medium'
+                    ? 'bg-[#1868DB] text-white font-medium'
                     : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                 }`}
               >
@@ -164,10 +164,10 @@ export function InvoicesClient({ initialInvoices, propertyId }: InvoicesClientPr
 
       {filtered.length === 0 ? (
         <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto my-8 shadow-2xs">
-          <div className="w-12 h-12 bg-[#f7f2fd] text-[#5e2b9d] rounded-md flex items-center justify-center mx-auto mb-4">
+          <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <FileText className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-medium text-gray-900 font-sora">No Invoices Found</h3>
+          <h3 className="text-base font-medium text-gray-900 font-sans">No Invoices Found</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             {searchTerm || statusFilter !== 'all'
               ? 'No invoices match your selected search or filter.'
@@ -197,7 +197,7 @@ export function InvoicesClient({ initialInvoices, propertyId }: InvoicesClientPr
                 return (
                   <TableRow key={inv.id} className="hover:bg-gray-50/50">
                     <TableCell>
-                      <span className="font-mono text-xs font-semibold text-[#5e2b9d] block">
+                      <span className="font-mono text-xs font-semibold text-[#1868DB] block">
                         {inv.invoiceNumber}
                       </span>
                       <span className="text-[9px] bg-purple-50 text-purple-700 border border-purple-200 px-1 py-0.2 rounded-xs font-medium">
@@ -240,7 +240,7 @@ export function InvoicesClient({ initialInvoices, propertyId }: InvoicesClientPr
                         <Button
                           variant="outline"
                           size="sm"
-                          className="h-7 px-2.5 text-xs text-gray-700 hover:bg-[#f7f2fd] hover:text-[#5e2b9d] cursor-pointer rounded-md font-medium"
+                          className="h-7 px-2.5 text-xs text-gray-700 hover:bg-[#EFF6FF] hover:text-[#1868DB] cursor-pointer rounded-md font-medium"
                         >
                           <Eye className="h-3.5 w-3.5 mr-1" />
                           View / Print

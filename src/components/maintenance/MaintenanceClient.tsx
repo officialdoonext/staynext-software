@@ -154,7 +154,7 @@ export default function MaintenanceClient({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-gray-200">
         <div>
           <h1 className="text-xl font-medium tracking-tight text-gray-900 flex items-center gap-2">
-            <Wrench className="h-5 w-5 text-[#5e2b9d]" />
+            <Wrench className="h-5 w-5 text-[#1868DB]" />
             Engineering &amp; Facility Maintenance
           </h1>
           <p className="text-xs text-gray-500 mt-1">
@@ -182,15 +182,15 @@ export default function MaintenanceClient({
             <Button
               size="sm"
               variant="outline"
-              className="border-[#dfcef6] text-[#5e2b9d] hover:bg-[#f7f2fd] text-xs h-9 font-medium rounded-md cursor-pointer"
+              className="border-[#BFDBFE] text-[#1868DB] hover:bg-[#EFF6FF] text-xs h-9 font-medium rounded-md cursor-pointer"
             >
-              <Wrench className="h-4 w-4 mr-1.5 text-[#5e2b9d]" />
+              <Wrench className="h-4 w-4 mr-1.5 text-[#1868DB]" />
               Maintenance Types
             </Button>
           </Link>
 
           <Link href="/maintenance/new">
-            <Button size="sm" className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 font-medium rounded-md cursor-pointer">
+            <Button size="sm" className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 font-medium rounded-md cursor-pointer">
               <Plus className="h-4 w-4 mr-1.5" />
               Log Work Order
             </Button>
@@ -259,11 +259,11 @@ export default function MaintenanceClient({
         <Card className="border-purple-200 bg-purple-50/20 rounded-md shadow-2xs">
           <CardContent className="pt-4 flex items-center justify-between">
             <div>
-              <span className="text-xs font-semibold text-[#5e2b9d] flex items-center gap-1.5">
-                <DollarSign className="h-4 w-4 text-[#5e2b9d]" />
+              <span className="text-xs font-semibold text-[#1868DB] flex items-center gap-1.5">
+                <DollarSign className="h-4 w-4 text-[#1868DB]" />
                 Repair Expenses
               </span>
-              <div className="text-2xl font-bold text-[#5e2b9d] mt-1">
+              <div className="text-2xl font-bold text-[#1868DB] mt-1">
                 {formatCurrency(
                   tickets.reduce((acc, t) => acc + (t.actual_cost || t.estimated_cost || 0), 0)
                 )}
@@ -283,7 +283,7 @@ export default function MaintenanceClient({
             placeholder="Search work order title, room, guest name, or problem description..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
           />
         </div>
 
@@ -364,7 +364,7 @@ export default function MaintenanceClient({
                   <td className="px-4 py-3">
                     <div className="font-semibold text-gray-900">
                       {item.room_number ? (
-                        <span className="text-[#5e2b9d] font-bold">Room {item.room_number}</span>
+                        <span className="text-[#1868DB] font-bold">Room {item.room_number}</span>
                       ) : (
                         <span className="text-gray-700">General Facility</span>
                       )}
@@ -372,7 +372,7 @@ export default function MaintenanceClient({
 
                     <div className="mt-1">
                       {item.source === 'room_qr' ? (
-                        <Badge className="bg-purple-100 text-[#5e2b9d] border-[#dfcef6] text-[9px] rounded-xs font-medium flex items-center gap-1 w-fit">
+                        <Badge className="bg-purple-100 text-[#1868DB] border-[#BFDBFE] text-[9px] rounded-xs font-medium flex items-center gap-1 w-fit">
                           <QrCode className="h-2.5 w-2.5" />
                           Room QR
                         </Badge>
@@ -510,7 +510,7 @@ export default function MaintenanceClient({
           <div className="bg-white max-w-lg w-full rounded-md p-5 space-y-4 shadow-xl">
             <div className="flex items-center justify-between pb-2 border-b border-gray-100">
               <div className="flex items-center gap-2">
-                <Wrench className="h-4 w-4 text-[#5e2b9d]" />
+                <Wrench className="h-4 w-4 text-[#1868DB]" />
                 <span className="text-sm font-semibold text-gray-900">
                   Maintenance Request Details
                 </span>
@@ -537,7 +537,7 @@ export default function MaintenanceClient({
                 <div>
                   <span className="text-[10px] text-gray-400 block uppercase font-medium">Source</span>
                   {selectedTicketDetail.source === 'room_qr' ? (
-                    <Badge className="bg-purple-100 text-[#5e2b9d] border-[#dfcef6] text-[10px] font-medium">
+                    <Badge className="bg-purple-100 text-[#1868DB] border-[#BFDBFE] text-[10px] font-medium">
                       Room QR Scan
                     </Badge>
                   ) : (
@@ -582,7 +582,7 @@ export default function MaintenanceClient({
               {/* Guest Details */}
               {(selectedTicketDetail.guest_name || selectedTicketDetail.guest_phone) && (
                 <div className="p-2.5 bg-purple-50/50 border border-purple-100 rounded-md text-xs">
-                  <span className="text-[10px] font-semibold text-[#5e2b9d] uppercase block mb-1">
+                  <span className="text-[10px] font-semibold text-[#1868DB] uppercase block mb-1">
                     Guest Contact Details:
                   </span>
                   <div className="flex items-center gap-3 text-gray-800">
@@ -698,7 +698,7 @@ export default function MaintenanceClient({
                   placeholder={resolveModalTicket?.estimated_cost ? String(resolveModalTicket.estimated_cost) : '0.00'}
                   value={actualCost}
                   onChange={(e) => setActualCost(e.target.value === '' ? '' : Number(e.target.value))}
-                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
             </div>

@@ -61,7 +61,7 @@ export function FinancialReportClient({ pnl, propertyId }: FinancialReportClient
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
               Profit &amp; Loss (P&amp;L) Statement
             </h1>
             <p className="text-xs text-gray-500 mt-0.5">
@@ -73,7 +73,7 @@ export function FinancialReportClient({ pnl, propertyId }: FinancialReportClient
           <Button
             size="sm"
             onClick={handleExportCSV}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
           >
             <Download className="h-4 w-4 mr-1.5" />
             Export P&amp;L Statement
@@ -103,7 +103,7 @@ export function FinancialReportClient({ pnl, propertyId }: FinancialReportClient
           <span className="text-xs text-gray-500 font-medium">Net Operating Income</span>
           <p
             className={`text-2xl font-medium mt-2 font-mono ${
-              pnl.netOperatingIncome >= 0 ? 'text-[#5e2b9d]' : 'text-rose-600'
+              pnl.netOperatingIncome >= 0 ? 'text-[#1868DB]' : 'text-rose-600'
             }`}
           >
             {formatCurrency(pnl.netOperatingIncome)}
@@ -123,7 +123,7 @@ export function FinancialReportClient({ pnl, propertyId }: FinancialReportClient
       {/* P&L Detailed Ledger Paper */}
       <div className="bg-white border border-gray-200 rounded-md p-6 sm:p-8 shadow-2xs space-y-6">
         <div>
-          <h2 className="text-sm font-medium text-[#5e2b9d] uppercase tracking-wider font-sora">
+          <h2 className="text-sm font-medium text-[#1868DB] uppercase tracking-wider font-sans">
             1. Operating Revenues (Top Line)
           </h2>
           <div className="mt-3 divide-y divide-gray-100 text-xs">
@@ -153,7 +153,7 @@ export function FinancialReportClient({ pnl, propertyId }: FinancialReportClient
         </div>
 
         <div>
-          <h2 className="text-sm font-medium text-rose-600 uppercase tracking-wider font-sora">
+          <h2 className="text-sm font-medium text-rose-600 uppercase tracking-wider font-sans">
             2. Operating Expenses &amp; Department Outlays
           </h2>
           <div className="mt-3 divide-y divide-gray-100 text-xs">
@@ -179,9 +179,9 @@ export function FinancialReportClient({ pnl, propertyId }: FinancialReportClient
         </div>
 
         <div className="border-t border-gray-200 pt-4">
-          <div className="flex justify-between items-center bg-[#f7f2fd] p-4 rounded-md">
+          <div className="flex justify-between items-center bg-[#EFF6FF] p-4 rounded-md">
             <div>
-              <h3 className="text-base font-medium text-[#5e2b9d] font-sora">
+              <h3 className="text-base font-medium text-[#1868DB] font-sans">
                 Net Operating Income (NOI)
               </h3>
               <p className="text-xs text-gray-500 mt-0.5">
@@ -189,7 +189,7 @@ export function FinancialReportClient({ pnl, propertyId }: FinancialReportClient
               </p>
             </div>
             <div className="text-right">
-              <span className="text-2xl font-mono font-medium text-[#5e2b9d]">
+              <span className="text-2xl font-mono font-medium text-[#1868DB]">
                 {formatCurrency(pnl.netOperatingIncome)}
               </span>
               <span className="block text-xs text-emerald-700 font-medium">

@@ -53,21 +53,20 @@ export interface TravelAgentRecord {
  */
 export async function getCorporateAccounts(
   propertyId: string,
-  search?: string
+  search?: string,
+  preloadedAllowedIds?: string[]
 ): Promise<CorporateAccountRecord[]> {
   try {
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
     if (!propertyId || !allowedPropertyIds.includes(propertyId)) return []
 
     const supabase = await createClient()
 
-    const query = supabase
+    const { data, error } = await supabase
       .from('corporate_accounts')
-      .select('*')
+      .select('id, property_id, company_name, contact_person, email, phone, address, tax_id, credit_limit, discount_percentage, payment_terms, is_active, created_at')
       .eq('property_id', propertyId)
       .order('company_name', { ascending: true })
-
-    const { data, error } = await query
 
     if (error || !data) return []
 
@@ -169,9 +168,12 @@ export async function deleteCorporateAccount(id: string): Promise<{ success: boo
 /**
  * Fetch corporate contracts
  */
-export async function getCorporateContracts(propertyId: string): Promise<CorporateContractRecord[]> {
+export async function getCorporateContracts(
+  propertyId: string,
+  preloadedAllowedIds?: string[]
+): Promise<CorporateContractRecord[]> {
   try {
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
     if (!propertyId || !allowedPropertyIds.includes(propertyId)) return []
 
     const supabase = await createClient()
@@ -285,16 +287,19 @@ export async function deleteCorporateContract(id: string): Promise<{ success: bo
 /**
  * Fetch travel agents
  */
-export async function getTravelAgents(propertyId: string): Promise<TravelAgentRecord[]> {
+export async function getTravelAgents(
+  propertyId: string,
+  preloadedAllowedIds?: string[]
+): Promise<TravelAgentRecord[]> {
   try {
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
     if (!propertyId || !allowedPropertyIds.includes(propertyId)) return []
 
     const supabase = await createClient()
 
     const { data, error } = await supabase
       .from('travel_agents')
-      .select('*')
+      .select('id, property_id, name, agency_name, iata_number, email, phone, commission_percentage, is_active, created_at')
       .eq('property_id', propertyId)
       .order('name', { ascending: true })
 

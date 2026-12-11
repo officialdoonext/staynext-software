@@ -73,7 +73,7 @@ export function OccupancyReportClient({ data, propertyId }: OccupancyReportClien
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
               Room Occupancy &amp; Inventory Yield
             </h1>
             <p className="text-xs text-gray-500 mt-0.5">
@@ -85,7 +85,7 @@ export function OccupancyReportClient({ data, propertyId }: OccupancyReportClien
           <Button
             size="sm"
             onClick={handleExportCSV}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
           >
             <Download className="h-4 w-4 mr-1.5" />
             Export CSV
@@ -97,7 +97,7 @@ export function OccupancyReportClient({ data, propertyId }: OccupancyReportClien
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div className="bg-white p-4 rounded-md border border-gray-200 shadow-2xs">
           <span className="text-xs text-gray-500 font-medium">Overall Occupancy</span>
-          <p className="text-2xl font-medium text-[#5e2b9d] mt-2 font-mono">
+          <p className="text-2xl font-medium text-[#1868DB] mt-2 font-mono">
             {overallOccupancy}%
           </p>
           <p className="text-[11px] text-gray-500 mt-0.5">Live property utilization</p>
@@ -125,10 +125,10 @@ export function OccupancyReportClient({ data, propertyId }: OccupancyReportClien
       {/* Table */}
       {data.length === 0 ? (
         <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto my-8 shadow-2xs">
-          <div className="w-12 h-12 bg-[#f7f2fd] text-[#5e2b9d] rounded-md flex items-center justify-center mx-auto mb-4">
+          <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <Building className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-medium text-gray-900 font-sora">No Room Types Defined</h3>
+          <h3 className="text-base font-medium text-gray-900 font-sans">No Room Types Defined</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             Configure room types (Deluxe, Suite, Standard) and rooms in Property Management to view yield metrics.
           </p>
@@ -163,7 +163,7 @@ export function OccupancyReportClient({ data, propertyId }: OccupancyReportClien
                     {formatCurrency(row.basePrice)}
                   </TableCell>
                   <TableCell className="text-right">
-                    <span className="font-mono text-xs font-medium text-[#5e2b9d]">
+                    <span className="font-mono text-xs font-medium text-[#1868DB]">
                       {row.occupancyPercent}%
                     </span>
                   </TableCell>

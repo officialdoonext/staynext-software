@@ -62,18 +62,12 @@ export function CustomDatePicker({
     return new Date(y, m - 1, d)
   }, [currentValue])
 
-  // Active view year & month for navigation
-  const [viewDate, setViewDate] = useState<Date>(() => {
-    if (selectedDateObj) return new Date(selectedDateObj)
-    return new Date()
-  })
-
-  // Synchronize viewDate when currentValue changes
-  useEffect(() => {
-    if (selectedDateObj) {
-      setViewDate(new Date(selectedDateObj))
-    }
-  }, [selectedDateObj])
+  // Active view year & month for navigation (derives cleanly from selectedDateObj unless manually paged)
+  const [navState, setNavState] = useState<{ date: Date; valueSnapshot: string } | null>(null)
+  const viewDate =
+    navState && navState.valueSnapshot === currentValue
+      ? navState.date
+      : selectedDateObj || navState?.date || new Date()
 
   // Close on outside click
   useEffect(() => {
@@ -113,11 +107,11 @@ export function CustomDatePicker({
 
   // Month navigation
   const handlePrevMonth = () => {
-    setViewDate(new Date(currentYear, currentMonth - 1, 1))
+    setNavState({ date: new Date(currentYear, currentMonth - 1, 1), valueSnapshot: currentValue })
   }
 
   const handleNextMonth = () => {
-    setViewDate(new Date(currentYear, currentMonth + 1, 1))
+    setNavState({ date: new Date(currentYear, currentMonth + 1, 1), valueSnapshot: currentValue })
   }
 
   const handleSelectDate = (date: Date) => {
@@ -231,10 +225,10 @@ export function CustomDatePicker({
         aria-expanded={isOpen}
         className={cn(
           "flex h-9 w-full items-center justify-between gap-2 rounded-md border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-900 shadow-xs transition-colors",
-          "hover:border-gray-400 focus:outline-none focus:ring-1 focus:ring-[#5e2b9d] focus:border-[#5e2b9d]",
+          "hover:border-gray-400 focus:outline-none focus:ring-1 focus:ring-[#1868DB] focus:border-[#1868DB]",
           disabled && "cursor-not-allowed opacity-50 bg-gray-50",
           !disabled && "cursor-pointer",
-          isOpen && "border-[#5e2b9d] ring-1 ring-[#5e2b9d]",
+          isOpen && "border-[#1868DB] ring-1 ring-[#1868DB]",
           triggerClassName
         )}
       >
@@ -320,8 +314,8 @@ export function CustomDatePicker({
                     !item.isDisabled && "cursor-pointer",
                     !item.isCurrentMonth && "text-gray-300",
                     item.isCurrentMonth && !item.isSelected && "text-gray-700 hover:bg-gray-100 hover:text-gray-900",
-                    item.isToday && !item.isSelected && "border border-[#5e2b9d] text-[#5e2b9d] font-semibold",
-                    item.isSelected && "bg-[#5e2b9d] text-white font-semibold shadow-xs hover:bg-[#4d2282]"
+                    item.isToday && !item.isSelected && "border border-[#1868DB] text-[#1868DB] font-semibold",
+                    item.isSelected && "bg-[#1868DB] text-white font-semibold shadow-xs hover:bg-[#1355B5]"
                   )}
                 >
                   {item.date.getDate()}

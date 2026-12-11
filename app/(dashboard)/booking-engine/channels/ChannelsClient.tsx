@@ -110,7 +110,7 @@ export function ChannelsClient() {
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
               Channel Manager &amp; 2-Way OTA Synchronization
             </h1>
             <p className="text-xs text-gray-500 mt-0.5">
@@ -122,7 +122,7 @@ export function ChannelsClient() {
           <Button
             size="sm"
             onClick={() => setIsConnectOpen(true)}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
           >
             <Plus className="h-4 w-4 mr-1.5" />
             Connect New OTA
@@ -139,7 +139,7 @@ export function ChannelsClient() {
             <div>
               <div className="flex items-start justify-between">
                 <div>
-                  <h3 className="text-base font-medium text-gray-900 font-sora">{ch.name}</h3>
+                  <h3 className="text-base font-medium text-gray-900 font-sans">{ch.name}</h3>
                   <Badge variant="outline" className="font-mono text-[10px] bg-gray-50 mt-1 rounded-sm">
                     {ch.code}
                   </Badge>
@@ -163,7 +163,7 @@ export function ChannelsClient() {
                 </div>
                 <div className="flex justify-between">
                   <span>Active Listings:</span>
-                  <span className="font-medium text-[#5e2b9d]">{ch.activeListings} Room Types</span>
+                  <span className="font-medium text-[#1868DB]">{ch.activeListings} Room Types</span>
                 </div>
               </div>
             </div>
@@ -185,7 +185,7 @@ export function ChannelsClient() {
                 size="sm"
                 disabled={syncingId === ch.id}
                 onClick={() => handleSyncChannel(ch.id)}
-                className="h-7 text-xs border-gray-200 text-[#5e2b9d] hover:bg-[#f7f2fd] cursor-pointer rounded-md font-medium"
+                className="h-7 text-xs border-gray-200 text-[#1868DB] hover:bg-[#EFF6FF] cursor-pointer rounded-md font-medium"
               >
                 <RefreshCw className={`h-3 w-3 mr-1 ${syncingId === ch.id ? 'animate-spin' : ''}`} />
                 {syncingId === ch.id ? 'Syncing...' : 'Sync Now'}
@@ -199,7 +199,7 @@ export function ChannelsClient() {
       <Dialog open={isConnectOpen} onOpenChange={setIsConnectOpen}>
         <DialogContent className="max-w-md rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Connect Distribution Partner</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Connect Distribution Partner</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Provide OTA partner details and API hotel ID / authentication credentials.
             </DialogDescription>
@@ -214,7 +214,7 @@ export function ChannelsClient() {
                 value={connectName}
                 onChange={(e) => setConnectName(e.target.value)}
                 required
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -225,7 +225,7 @@ export function ChannelsClient() {
                 placeholder="e.g. BKG-HOTEL-84920"
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d] font-mono"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB] font-mono"
               />
             </div>
 
@@ -242,7 +242,7 @@ export function ChannelsClient() {
               <Button
                 type="submit"
                 size="sm"
-                className="text-xs bg-[#5e2b9d] hover:bg-[#4d2282] text-white cursor-pointer rounded-md font-medium"
+                className="text-xs bg-[#1868DB] hover:bg-[#1355B5] text-white cursor-pointer rounded-md font-medium"
               >
                 Establish 2-Way Connection
               </Button>

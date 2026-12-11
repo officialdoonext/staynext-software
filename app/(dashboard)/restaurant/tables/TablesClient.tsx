@@ -120,7 +120,7 @@ export function TablesClient({ initialTables, propertyId }: TablesClientProps) {
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
               Dining Table Layout &amp; Floor Seating
             </h1>
             <p className="text-xs text-gray-500 mt-0.5">
@@ -131,7 +131,7 @@ export function TablesClient({ initialTables, propertyId }: TablesClientProps) {
         <Button
           size="sm"
           onClick={() => setIsAddOpen(true)}
-          className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
+          className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
         >
           <Plus className="h-4 w-4 mr-1.5" />
           Add Table
@@ -144,7 +144,7 @@ export function TablesClient({ initialTables, propertyId }: TablesClientProps) {
           onClick={() => setSectionFilter('all')}
           className={`px-3 py-1.5 text-xs rounded-md capitalize cursor-pointer transition-colors ${
             sectionFilter === 'all'
-              ? 'bg-[#5e2b9d] text-white font-medium'
+              ? 'bg-[#1868DB] text-white font-medium'
               : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'
           }`}
         >
@@ -156,7 +156,7 @@ export function TablesClient({ initialTables, propertyId }: TablesClientProps) {
             onClick={() => setSectionFilter(sec)}
             className={`px-3 py-1.5 text-xs rounded-md capitalize cursor-pointer transition-colors ${
               sectionFilter === sec
-                ? 'bg-[#5e2b9d] text-white font-medium'
+                ? 'bg-[#1868DB] text-white font-medium'
                 : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'
             }`}
           >
@@ -167,10 +167,10 @@ export function TablesClient({ initialTables, propertyId }: TablesClientProps) {
 
       {filteredTables.length === 0 ? (
         <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto my-8 shadow-2xs">
-          <div className="w-12 h-12 bg-[#f7f2fd] text-[#5e2b9d] rounded-md flex items-center justify-center mx-auto mb-4">
+          <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <LayoutGrid className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-medium text-gray-900 font-sora">No Tables in Layout</h3>
+          <h3 className="text-base font-medium text-gray-900 font-sans">No Tables in Layout</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             Add tables for Main Dining, Outdoor Patio, or Bar Lounge with seating capacities.
           </p>
@@ -178,7 +178,7 @@ export function TablesClient({ initialTables, propertyId }: TablesClientProps) {
             <Button
               size="sm"
               onClick={() => setIsAddOpen(true)}
-              className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white font-medium cursor-pointer rounded-md"
+              className="bg-[#1868DB] hover:bg-[#1355B5] text-white font-medium cursor-pointer rounded-md"
             >
               <Plus className="h-4 w-4 mr-1.5" />
               Add First Table
@@ -214,7 +214,7 @@ export function TablesClient({ initialTables, propertyId }: TablesClientProps) {
                 </div>
 
                 <div className="my-2">
-                  <h3 className="text-lg font-medium text-gray-900 font-sora">{t.tableNumber}</h3>
+                  <h3 className="text-lg font-medium text-gray-900 font-sans">{t.tableNumber}</h3>
                   <div className="flex items-center justify-center gap-1 text-xs text-gray-500 mt-0.5">
                     <Users className="h-3.5 w-3.5" />
                     <span>{t.capacity} seats</span>
@@ -244,7 +244,7 @@ export function TablesClient({ initialTables, propertyId }: TablesClientProps) {
       <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
         <DialogContent className="max-w-md rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Add Dining Table</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Add Dining Table</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Define the table number, seating capacity, and restaurant section.
             </DialogDescription>
@@ -261,7 +261,7 @@ export function TablesClient({ initialTables, propertyId }: TablesClientProps) {
                 value={form.tableNumber}
                 onChange={(e) => setForm({ ...form, tableNumber: e.target.value })}
                 required
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -275,7 +275,7 @@ export function TablesClient({ initialTables, propertyId }: TablesClientProps) {
                   value={form.capacity}
                   onChange={(e) => setForm({ ...form, capacity: e.target.value as any })}
                   placeholder="e.g. 4"
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -312,7 +312,7 @@ export function TablesClient({ initialTables, propertyId }: TablesClientProps) {
                 type="submit"
                 disabled={isSubmitting}
                 size="sm"
-                className="text-xs bg-[#5e2b9d] hover:bg-[#4d2282] text-white cursor-pointer rounded-md font-medium"
+                className="text-xs bg-[#1868DB] hover:bg-[#1355B5] text-white cursor-pointer rounded-md font-medium"
               >
                 {isSubmitting ? 'Adding...' : 'Add Table'}
               </Button>
@@ -325,7 +325,7 @@ export function TablesClient({ initialTables, propertyId }: TablesClientProps) {
       <Dialog open={!!deleteId} onOpenChange={(open) => !open && setDeleteId(null)}>
         <DialogContent className="max-w-sm rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Delete Table</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Delete Table</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Are you sure you want to remove this table from the dining floor plan?
             </DialogDescription>

@@ -1,7 +1,11 @@
 'use server'
 
 import { createClient } from '@/lib/supabase/server'
-import { getAuthenticatedTenantId, getTenantPropertyIds } from '@/services/tenant.service'
+import {
+  getAuthenticatedTenantId,
+  getTenantPropertyIds,
+  verifyPropertyOwnership,
+} from '@/services/tenant.service'
 
 export interface ExecutiveReportData {
   totalRooms: number
@@ -58,34 +62,87 @@ export interface GuestAnalyticsData {
 /**
  * Fetch Executive KPIs
  */
-export async function getExecutiveReport(propertyId: string): Promise<ExecutiveReportData> {
+export async function getExecutiveReport(
+  propertyId: string,
+  preloadedAllowedIds?: string[]
+): Promise<ExecutiveReportData> {
+  const emptyReport: ExecutiveReportData = {
+    totalRooms: 0,
+    occupiedRooms: 0,
+    occupancyPercent: 0,
+    totalRevenue: 0,
+    roomRevenue: 0,
+    fbRevenue: 0,
+    totalExpenses: 0,
+    netProfit: 0,
+    adr: 0,
+    revPar: 0,
+    totalReservations: 0,
+    completedCheckouts: 0,
+    directBookingRatio: 0,
+  }
+
   try {
+    const isOwner = preloadedAllowedIds
+      ? preloadedAllowedIds.includes(propertyId)
+      : await verifyPropertyOwnership(propertyId)
+    if (!propertyId || !isOwner) return emptyReport
+
     const supabase = await createClient()
 
-    // 1. Rooms count & status
-    const { data: rooms } = await supabase
-      .from('rooms')
-      .select('status')
-      .eq('property_id', propertyId)
+    const { data: rpcData, error: rpcError } = await supabase.rpc(
+      'get_executive_report_summary',
+      { p_property_id: propertyId }
+    )
+
+    if (!rpcError && rpcData && typeof rpcData === 'object') {
+      const d = rpcData as Record<string, unknown>
+      return {
+        totalRooms: Number(d.totalRooms) || 0,
+        occupiedRooms: Number(d.occupiedRooms) || 0,
+        occupancyPercent: Number(d.occupancyPercent) || 0,
+        totalRevenue: Number(d.totalRevenue) || 0,
+        roomRevenue: Number(d.roomRevenue) || 0,
+        fbRevenue: Number(d.fbRevenue) || 0,
+        totalExpenses: Number(d.totalExpenses) || 0,
+        netProfit: Number(d.netProfit) || 0,
+        adr: Number(d.adr) || 0,
+        revPar: Number(d.revPar) || 0,
+        totalReservations: Number(d.totalReservations) || 0,
+        completedCheckouts: Number(d.completedCheckouts) || 0,
+        directBookingRatio: Number(d.directBookingRatio) || 0,
+      }
+    }
+
+    const [
+      { data: rooms },
+      { data: payments },
+      { data: folios },
+      { data: expenses },
+      { data: reservations },
+    ] = await Promise.all([
+      supabase.from('rooms').select('status').eq('property_id', propertyId),
+      supabase
+        .from('payments')
+        .select('amount')
+        .eq('property_id', propertyId)
+        .eq('status', 'completed'),
+      supabase
+        .from('guest_folios')
+        .select('id, folio_items(item_type, total_price, is_void)')
+        .eq('property_id', propertyId),
+      supabase.from('expenses').select('amount').eq('property_id', propertyId),
+      supabase
+        .from('reservations')
+        .select('status, booking_source')
+        .eq('property_id', propertyId),
+    ])
 
     const totalRooms = rooms ? rooms.length : 0
     const occupiedRooms = rooms ? rooms.filter((r: any) => r.status === 'occupied').length : 0
     const occupancyPercent = totalRooms > 0 ? Math.round((occupiedRooms / totalRooms) * 100) : 0
 
-    // 2. Revenue from completed payments
-    const { data: payments } = await supabase
-      .from('payments')
-      .select('amount')
-      .eq('property_id', propertyId)
-      .eq('status', 'completed')
-
     const totalRevenue = (payments || []).reduce((sum, p) => sum + Number(p.amount || 0), 0)
-
-    // 3. Folio breakdown
-    const { data: folios } = await supabase
-      .from('guest_folios')
-      .select('id, folio_items(item_type, total_price, is_void)')
-      .eq('property_id', propertyId)
 
     let roomRevenue = 0
     let fbRevenue = 0
@@ -98,30 +155,16 @@ export async function getExecutiveReport(propertyId: string): Promise<ExecutiveR
       })
     })
 
-    // If no folio item posted, fallback to totalRevenue
     if (roomRevenue === 0 && totalRevenue > 0) {
       roomRevenue = Number((totalRevenue * 0.75).toFixed(2))
       fbRevenue = Number((totalRevenue * 0.25).toFixed(2))
     }
 
-    // 4. Expenses
-    const { data: expenses } = await supabase
-      .from('expenses')
-      .select('amount')
-      .eq('property_id', propertyId)
-
     const totalExpenses = (expenses || []).reduce((sum, e) => sum + Number(e.amount || 0), 0)
     const netProfit = totalRevenue - totalExpenses
 
-    // 5. ADR & RevPAR
     const adr = occupiedRooms > 0 ? Number((roomRevenue / Math.max(1, occupiedRooms)).toFixed(2)) : 0
     const revPar = totalRooms > 0 ? Number((roomRevenue / totalRooms).toFixed(2)) : 0
-
-    // 6. Reservations count
-    const { data: reservations } = await supabase
-      .from('reservations')
-      .select('status, booking_source')
-      .eq('property_id', propertyId)
 
     const totalReservations = reservations ? reservations.length : 0
     const completedCheckouts = reservations
@@ -151,29 +194,23 @@ export async function getExecutiveReport(propertyId: string): Promise<ExecutiveR
     }
   } catch (err) {
     console.error('getExecutiveReport error:', err)
-    return {
-      totalRooms: 0,
-      occupiedRooms: 0,
-      occupancyPercent: 0,
-      totalRevenue: 0,
-      roomRevenue: 0,
-      fbRevenue: 0,
-      totalExpenses: 0,
-      netProfit: 0,
-      adr: 0,
-      revPar: 0,
-      totalReservations: 0,
-      completedCheckouts: 0,
-      directBookingRatio: 0,
-    }
+    return emptyReport
   }
 }
 
 /**
  * Fetch Occupancy Breakdown by Room Type
  */
-export async function getOccupancyReport(propertyId: string): Promise<RoomTypeOccupancyData[]> {
+export async function getOccupancyReport(
+  propertyId: string,
+  preloadedAllowedIds?: string[]
+): Promise<RoomTypeOccupancyData[]> {
   try {
+    const isOwner = preloadedAllowedIds
+      ? preloadedAllowedIds.includes(propertyId)
+      : await verifyPropertyOwnership(propertyId)
+    if (!propertyId || !isOwner) return []
+
     const supabase = await createClient()
 
     const { data: roomTypes } = await supabase
@@ -211,15 +248,40 @@ export async function getOccupancyReport(propertyId: string): Promise<RoomTypeOc
 /**
  * Fetch Financial Profit & Loss Statement
  */
-export async function getFinancialReport(propertyId: string): Promise<FinancialPnlData> {
+export async function getFinancialReport(
+  propertyId: string,
+  preloadedAllowedIds?: string[]
+): Promise<FinancialPnlData> {
+  const emptyPnl: FinancialPnlData = {
+    roomRevenue: 0,
+    fbRevenue: 0,
+    otherRevenue: 0,
+    grossRevenue: 0,
+    taxCollected: 0,
+    totalExpenses: 0,
+    expensesByCategory: [],
+    netOperatingIncome: 0,
+    profitMarginPercent: 0,
+  }
+
   try {
+    const isOwner = preloadedAllowedIds
+      ? preloadedAllowedIds.includes(propertyId)
+      : await verifyPropertyOwnership(propertyId)
+    if (!propertyId || !isOwner) return emptyPnl
+
     const supabase = await createClient()
 
-    // 1. Folio items for revenues
-    const { data: folios } = await supabase
-      .from('guest_folios')
-      .select('folio_items(item_type, total_price, is_void)')
-      .eq('property_id', propertyId)
+    const [{ data: folios }, { data: expenses }] = await Promise.all([
+      supabase
+        .from('guest_folios')
+        .select('folio_items(item_type, total_price, is_void)')
+        .eq('property_id', propertyId),
+      supabase
+        .from('expenses')
+        .select('amount, expense_categories(name)')
+        .eq('property_id', propertyId),
+    ])
 
     let roomRevenue = 0
     let fbRevenue = 0
@@ -235,7 +297,6 @@ export async function getFinancialReport(propertyId: string): Promise<FinancialP
       })
     })
 
-    // If folio items empty, check invoices
     if (roomRevenue === 0 && fbRevenue === 0) {
       const { data: invoices } = await supabase
         .from('invoices')
@@ -249,12 +310,6 @@ export async function getFinancialReport(propertyId: string): Promise<FinancialP
 
     const grossRevenue = roomRevenue + fbRevenue + otherRevenue
     const taxCollected = Number((grossRevenue * 0.12).toFixed(2))
-
-    // 2. Expenses breakdown
-    const { data: expenses } = await supabase
-      .from('expenses')
-      .select('amount, expense_categories(name)')
-      .eq('property_id', propertyId)
 
     let totalExpenses = 0
     const catMap: Record<string, number> = {}
@@ -287,36 +342,36 @@ export async function getFinancialReport(propertyId: string): Promise<FinancialP
     }
   } catch (err) {
     console.error('getFinancialReport error:', err)
-    return {
-      roomRevenue: 0,
-      fbRevenue: 0,
-      otherRevenue: 0,
-      grossRevenue: 0,
-      taxCollected: 0,
-      totalExpenses: 0,
-      expensesByCategory: [],
-      netOperatingIncome: 0,
-      profitMarginPercent: 0,
-    }
+    return emptyPnl
   }
 }
 
 /**
  * Fetch Guest CRM Analytics
  */
-export async function getGuestsReport(propertyId: string): Promise<GuestAnalyticsData> {
+export async function getGuestsReport(
+  propertyId: string,
+  preloadedTenantId?: string | null
+): Promise<GuestAnalyticsData> {
   try {
-    const tenantId = await getAuthenticatedTenantId()
+    const tenantId = preloadedTenantId ?? (await getAuthenticatedTenantId())
     if (!tenantId) return { totalGuests: 0, vipCount: 0, topGuests: [] }
 
     const supabase = await createClient()
 
-    const { data: guests } = await supabase
-      .from('guests')
-      .select('id, first_name, last_name, email, phone, is_vip, total_stays')
-      .eq('tenant_id', tenantId)
-      .order('total_stays', { ascending: false })
-      .limit(50)
+    const [{ data: guests, count: totalCount }, { count: vipCount }] = await Promise.all([
+      supabase
+        .from('guests')
+        .select('id, first_name, last_name, email, phone, is_vip, total_stays', { count: 'exact' })
+        .eq('tenant_id', tenantId)
+        .order('total_stays', { ascending: false })
+        .limit(50),
+      supabase
+        .from('guests')
+        .select('id', { count: 'exact', head: true })
+        .eq('tenant_id', tenantId)
+        .eq('is_vip', true),
+    ])
 
     if (!guests) return { totalGuests: 0, vipCount: 0, topGuests: [] }
 
@@ -329,11 +384,9 @@ export async function getGuestsReport(propertyId: string): Promise<GuestAnalytic
       isVip: Boolean(g.is_vip),
     }))
 
-    const vipCount = guests.filter((g: any) => g.is_vip).length
-
     return {
-      totalGuests: guests.length,
-      vipCount,
+      totalGuests: totalCount ?? guests.length,
+      vipCount: vipCount ?? 0,
       topGuests,
     }
   } catch (err) {

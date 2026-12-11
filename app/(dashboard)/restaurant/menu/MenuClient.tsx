@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import Link from 'next/link'
 import {
   ArrowLeft,
@@ -43,7 +43,6 @@ import {
   getMenuCategories,
 } from '@/services/restaurant.service'
 import { toast } from 'sonner'
-import { useRouter } from 'next/navigation'
 
 interface MenuClientProps {
   initialItems: MenuItemRecord[]
@@ -53,30 +52,19 @@ interface MenuClientProps {
 }
 
 export function MenuClient({ initialItems, categories, propertyId, properties = [] }: MenuClientProps) {
-  const router = useRouter()
   const [items, setItems] = useState<MenuItemRecord[]>(initialItems)
   const [allCategories, setAllCategories] = useState<MenuCategoryRecord[]>(categories)
   const [currentPropertyId, setCurrentPropertyId] = useState(propertyId)
   const [selectedCat, setSelectedCat] = useState('all')
   const [searchTerm, setSearchTerm] = useState('')
 
-  useEffect(() => {
-    setItems(initialItems)
-  }, [initialItems])
-
-  useEffect(() => {
-    setAllCategories(categories)
-  }, [categories])
-
-  useEffect(() => {
-    setCurrentPropertyId(propertyId)
-  }, [propertyId])
-
   const handlePropertyChange = async (newPropId: string) => {
     setCurrentPropertyId(newPropId)
     try {
-      const freshItems = await getMenuItems(newPropId)
-      const freshCats = await getMenuCategories(newPropId)
+      const [freshItems, freshCats] = await Promise.all([
+        getMenuItems(newPropId),
+        getMenuCategories(newPropId),
+      ])
       setItems(freshItems)
       setAllCategories(freshCats)
       setSelectedCat('all')
@@ -306,11 +294,12 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
       setBulkItems([])
       setBulkRawText('')
       setBulkFileName('')
-      const freshItems = await getMenuItems(activeProp)
-      const freshCats = await getMenuCategories(activeProp)
+      const [freshItems, freshCats] = await Promise.all([
+        getMenuItems(activeProp),
+        getMenuCategories(activeProp),
+      ])
       setItems(freshItems)
       setAllCategories(freshCats)
-      router.refresh()
     } else {
       toast.error(res.error || 'Failed to upload items')
     }
@@ -365,7 +354,6 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
       })
       const freshItems = await getMenuItems(activeProp)
       setItems(freshItems)
-      router.refresh()
     } else {
       toast.error(res.error || 'Failed to add item')
     }
@@ -394,7 +382,6 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
       setAllCategories(freshCats)
       setItemForm((prev) => ({ ...prev, categoryId: res.categoryId! }))
       setCatName('')
-      router.refresh()
     } else {
       toast.error(res.error || 'Failed to create category')
     }
@@ -408,7 +395,6 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
       setItems((prev) =>
         prev.map((i) => (i.id === itemId ? { ...i, isAvailable: !current } : i))
       )
-      router.refresh()
     } else {
       toast.error(res.error || 'Failed to toggle')
     }
@@ -425,7 +411,6 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
       toast.success('Item deleted')
       setItems((prev) => prev.filter((i) => i.id !== deleteId))
       setDeleteId(null)
-      router.refresh()
     } else {
       toast.error(res.error || 'Failed to delete')
     }
@@ -442,7 +427,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
               Menu Items &amp; Food Catalog
             </h1>
             <p className="text-xs text-gray-500 mt-0.5">
@@ -478,7 +463,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
                 )
               }
             }}
-            className="text-xs h-9 cursor-pointer rounded-md font-medium border-[#dfcef6] text-[#5e2b9d] hover:bg-[#f7f2fd]"
+            className="text-xs h-9 cursor-pointer rounded-md font-medium border-[#BFDBFE] text-[#1868DB] hover:bg-[#EFF6FF]"
           >
             <UploadCloud className="h-4 w-4 mr-1.5" />
             Bulk Upload Menu
@@ -489,13 +474,13 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
             onClick={() => setIsAddCatOpen(true)}
             className="text-xs h-9 cursor-pointer rounded-md font-medium"
           >
-            <FolderPlus className="h-4 w-4 mr-1.5 text-[#5e2b9d]" />
+            <FolderPlus className="h-4 w-4 mr-1.5 text-[#1868DB]" />
             New Category
           </Button>
           <Button
             size="sm"
             onClick={() => setIsAddItemOpen(true)}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
           >
             <Plus className="h-4 w-4 mr-1.5" />
             Add Dish / Drink
@@ -510,7 +495,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
             onClick={() => setSelectedCat('all')}
             className={`px-3 py-1.5 text-xs rounded-md capitalize cursor-pointer transition-colors ${
               selectedCat === 'all'
-                ? 'bg-[#5e2b9d] text-white font-medium'
+                ? 'bg-[#1868DB] text-white font-medium'
                 : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'
             }`}
           >
@@ -522,7 +507,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
               onClick={() => setSelectedCat(c.id)}
               className={`px-3 py-1.5 text-xs rounded-md capitalize cursor-pointer transition-colors ${
                 selectedCat === c.id
-                  ? 'bg-[#5e2b9d] text-white font-medium'
+                  ? 'bg-[#1868DB] text-white font-medium'
                   : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'
               }`}
             >
@@ -538,17 +523,17 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
             placeholder="Search menu..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
           />
         </div>
       </div>
 
       {filteredItems.length === 0 ? (
         <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto my-8 shadow-2xs">
-          <div className="w-12 h-12 bg-[#f7f2fd] text-[#5e2b9d] rounded-md flex items-center justify-center mx-auto mb-4">
+          <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <UtensilsCrossed className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-medium text-gray-900 font-sora">No Dishes Found</h3>
+          <h3 className="text-base font-medium text-gray-900 font-sans">No Dishes Found</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             Add starters, main courses, desserts, and beverages to make them available on the POS and Guest QR app.
           </p>
@@ -565,17 +550,18 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
                 setIsSubmitting(false)
                 if (res.success) {
                   toast.success('Loaded 8 sample dishes across 5 categories!')
-                  const freshItems = await getMenuItems(activeProp)
-                  const freshCats = await getMenuCategories(activeProp)
+                  const [freshItems, freshCats] = await Promise.all([
+                    getMenuItems(activeProp),
+                    getMenuCategories(activeProp),
+                  ])
                   setItems(freshItems)
                   setAllCategories(freshCats)
-                  router.refresh()
                 } else {
                   toast.error(res.error || 'Failed to load samples')
                 }
               }}
               disabled={isSubmitting}
-              className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white font-medium cursor-pointer rounded-md text-xs"
+              className="bg-[#1868DB] hover:bg-[#1355B5] text-white font-medium cursor-pointer rounded-md text-xs"
             >
               <Sparkles className="h-4 w-4 mr-1.5" />
               Load 8 Sample Dishes
@@ -621,14 +607,14 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
                   </Button>
                 </div>
 
-                <h3 className="text-sm font-medium text-gray-900 mt-2 font-sora">{item.name}</h3>
+                <h3 className="text-sm font-medium text-gray-900 mt-2 font-sans">{item.name}</h3>
                 <p className="text-xs text-gray-500 mt-1 line-clamp-2">
                   {item.description || 'Freshly prepared specialty dish'}
                 </p>
               </div>
 
               <div className="pt-3 mt-3 border-t border-gray-100 flex items-center justify-between">
-                <span className="font-mono text-sm font-medium text-[#5e2b9d]">
+                <span className="font-mono text-sm font-medium text-[#1868DB]">
                   {formatCurrency(item.price)}
                 </span>
                 <button
@@ -652,7 +638,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
       <Dialog open={isAddItemOpen} onOpenChange={setIsAddItemOpen}>
         <DialogContent className="max-w-md rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Add Menu Dish / Item</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Add Menu Dish / Item</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Provide dish name, category, price, and dietary attributes.
             </DialogDescription>
@@ -667,7 +653,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
                 value={itemForm.name}
                 onChange={(e) => setItemForm({ ...itemForm, name: e.target.value })}
                 required
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -696,7 +682,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
                   value={itemForm.price}
                   onChange={(e) => setItemForm({ ...itemForm, price: e.target.value })}
                   required
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
             </div>
@@ -710,7 +696,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
                     name="veg"
                     checked={itemForm.isVeg}
                     onChange={() => setItemForm({ ...itemForm, isVeg: true })}
-                    className="text-[#5e2b9d]"
+                    className="text-[#1868DB]"
                   />
                   <span>Vegetarian</span>
                 </label>
@@ -720,7 +706,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
                     name="veg"
                     checked={!itemForm.isVeg}
                     onChange={() => setItemForm({ ...itemForm, isVeg: false })}
-                    className="text-[#5e2b9d]"
+                    className="text-[#1868DB]"
                   />
                   <span>Non-Vegetarian</span>
                 </label>
@@ -734,7 +720,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
                 rows={2}
                 value={itemForm.description}
                 onChange={(e) => setItemForm({ ...itemForm, description: e.target.value })}
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -752,7 +738,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
                 type="submit"
                 disabled={isSubmitting}
                 size="sm"
-                className="text-xs bg-[#5e2b9d] hover:bg-[#4d2282] text-white cursor-pointer rounded-md font-medium"
+                className="text-xs bg-[#1868DB] hover:bg-[#1355B5] text-white cursor-pointer rounded-md font-medium"
               >
                 {isSubmitting ? 'Saving...' : 'Add to Menu'}
               </Button>
@@ -765,7 +751,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
       <Dialog open={isAddCatOpen} onOpenChange={setIsAddCatOpen}>
         <DialogContent className="max-w-sm rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">New Menu Category</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">New Menu Category</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               e.g. Starters, Main Course, Breads, Beverages, Desserts
             </DialogDescription>
@@ -780,7 +766,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
                 value={catName}
                 onChange={(e) => setCatName(e.target.value)}
                 required
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -798,7 +784,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
                 type="submit"
                 disabled={isSubmitting}
                 size="sm"
-                className="text-xs bg-[#5e2b9d] hover:bg-[#4d2282] text-white cursor-pointer rounded-md font-medium"
+                className="text-xs bg-[#1868DB] hover:bg-[#1355B5] text-white cursor-pointer rounded-md font-medium"
               >
                 {isSubmitting ? 'Creating...' : 'Create'}
               </Button>
@@ -811,7 +797,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
       <Dialog open={!!deleteId} onOpenChange={(open) => !open && setDeleteId(null)}>
         <DialogContent className="max-w-sm rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Delete Menu Item</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Delete Menu Item</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Are you sure you want to permanently delete this item from the restaurant catalog?
             </DialogDescription>
@@ -841,8 +827,8 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
       <Dialog open={isBulkOpen} onOpenChange={(open) => !open && setIsBulkOpen(false)}>
         <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora flex items-center gap-2">
-              <UploadCloud className="h-5 w-5 text-[#5e2b9d]" />
+            <DialogTitle className="text-base font-medium font-sans flex items-center gap-2">
+              <UploadCloud className="h-5 w-5 text-[#1868DB]" />
               Bulk Upload Menu Items
             </DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
@@ -852,7 +838,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
 
           <div className="space-y-4 pt-2">
             {/* Action Bar: Download template & load samples */}
-            <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-[#f7f2fd]/60 border border-[#dfcef6] rounded-md">
+            <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-[#EFF6FF]/60 border border-[#BFDBFE] rounded-md">
               <div className="flex items-center gap-2">
                 <Button
                   type="button"
@@ -861,7 +847,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
                   onClick={handleDownloadSampleCsv}
                   className="text-xs h-7 px-2.5 cursor-pointer bg-white border-gray-200 text-gray-700 hover:bg-gray-50 rounded-md"
                 >
-                  <Download className="h-3.5 w-3.5 mr-1 text-[#5e2b9d]" />
+                  <Download className="h-3.5 w-3.5 mr-1 text-[#1868DB]" />
                   Download Sample CSV
                 </Button>
                 <Button
@@ -883,7 +869,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
                   onClick={() => setBulkActiveTab('file')}
                   className={`px-2.5 py-1 rounded text-xs font-medium cursor-pointer transition-colors ${
                     bulkActiveTab === 'file'
-                      ? 'bg-[#5e2b9d] text-white'
+                      ? 'bg-[#1868DB] text-white'
                       : 'text-gray-600 hover:text-gray-900'
                   }`}
                 >
@@ -894,7 +880,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
                   onClick={() => setBulkActiveTab('paste')}
                   className={`px-2.5 py-1 rounded text-xs font-medium cursor-pointer transition-colors ${
                     bulkActiveTab === 'paste'
-                      ? 'bg-[#5e2b9d] text-white'
+                      ? 'bg-[#1868DB] text-white'
                       : 'text-gray-600 hover:text-gray-900'
                   }`}
                 >
@@ -905,15 +891,15 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
 
             {/* Tab 1: File Upload */}
             {bulkActiveTab === 'file' && (
-              <div className="border-2 border-dashed border-gray-300 rounded-md p-6 text-center hover:border-[#5e2b9d] transition-colors bg-gray-50/50">
-                <FileSpreadsheet className="h-8 w-8 text-[#5e2b9d] mx-auto mb-2 opacity-80" />
+              <div className="border-2 border-dashed border-gray-300 rounded-md p-6 text-center hover:border-[#1868DB] transition-colors bg-gray-50/50">
+                <FileSpreadsheet className="h-8 w-8 text-[#1868DB] mx-auto mb-2 opacity-80" />
                 <div className="text-xs font-medium text-gray-900 mb-1">
                   Upload CSV, TSV, or spreadsheet export
                 </div>
                 <div className="text-[11px] text-gray-500 mb-3">
                   Format: Dish Name, Category, Price, Veg/Non-Veg, Description
                 </div>
-                <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#5e2b9d] text-white text-xs font-medium rounded-md cursor-pointer hover:bg-[#4d2282] transition-colors">
+                <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#1868DB] text-white text-xs font-medium rounded-md cursor-pointer hover:bg-[#1355B5] transition-colors">
                   <UploadCloud className="h-3.5 w-3.5" />
                   <span>Choose File</span>
                   <input
@@ -950,7 +936,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
                     setBulkItems(parsed)
                   }}
                   placeholder="Paneer Butter Masala, Main Course, 360, Veg, Rich tomato and butter gravy&#10;Chicken Biryani, Main Course, 420, Non-Veg, Basmati rice layered with spiced chicken"
-                  className="w-full p-2.5 text-xs font-mono bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full p-2.5 text-xs font-mono bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
             )}
@@ -1028,10 +1014,10 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
                             <td className="px-3 py-1.5 text-gray-400 text-[11px]">{idx + 1}</td>
                             <td className="px-3 py-1.5 font-medium text-gray-900">{item.name}</td>
                             <td className="px-3 py-1.5">
-                              <span className="inline-flex items-center gap-1 font-medium text-[#5e2b9d]">
+                              <span className="inline-flex items-center gap-1 font-medium text-[#1868DB]">
                                 {item.categoryName}
                                 {isNewCategory && (
-                                  <span className="text-[9px] bg-purple-100 text-[#5e2b9d] px-1 py-0.2 rounded font-semibold">
+                                  <span className="text-[9px] bg-purple-100 text-[#1868DB] px-1 py-0.2 rounded font-semibold">
                                     NEW
                                   </span>
                                 )}
@@ -1080,7 +1066,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
                 disabled={isBulkUploading || bulkItems.length === 0}
                 onClick={handleBulkSubmit}
                 size="sm"
-                className="text-xs bg-[#5e2b9d] hover:bg-[#4d2282] text-white cursor-pointer rounded-md font-medium"
+                className="text-xs bg-[#1868DB] hover:bg-[#1355B5] text-white cursor-pointer rounded-md font-medium"
               >
                 {isBulkUploading ? (
                   'Importing Menu...'

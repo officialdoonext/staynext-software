@@ -157,7 +157,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
           onClick={() => setActiveTab('basic')}
           className={`flex items-center gap-2 px-4 py-2.5 text-xs font-medium border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
             activeTab === 'basic'
-              ? 'border-[#5e2b9d] text-[#5e2b9d]'
+              ? 'border-[#1868DB] text-[#1868DB]'
               : 'border-transparent text-gray-500 hover:text-gray-700'
           }`}
         >
@@ -170,7 +170,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
           onClick={() => setActiveTab('contact')}
           className={`flex items-center gap-2 px-4 py-2.5 text-xs font-medium border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
             activeTab === 'contact'
-              ? 'border-[#5e2b9d] text-[#5e2b9d]'
+              ? 'border-[#1868DB] text-[#1868DB]'
               : 'border-transparent text-gray-500 hover:text-gray-700'
           }`}
         >
@@ -183,7 +183,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
           onClick={() => setActiveTab('business')}
           className={`flex items-center gap-2 px-4 py-2.5 text-xs font-medium border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
             activeTab === 'business'
-              ? 'border-[#5e2b9d] text-[#5e2b9d]'
+              ? 'border-[#1868DB] text-[#1868DB]'
               : 'border-transparent text-gray-500 hover:text-gray-700'
           }`}
         >
@@ -196,7 +196,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
           onClick={() => setActiveTab('policies')}
           className={`flex items-center gap-2 px-4 py-2.5 text-xs font-medium border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
             activeTab === 'policies'
-              ? 'border-[#5e2b9d] text-[#5e2b9d]'
+              ? 'border-[#1868DB] text-[#1868DB]'
               : 'border-transparent text-gray-500 hover:text-gray-700'
           }`}
         >
@@ -227,7 +227,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
             <Card className="border-gray-200 rounded-md">
               <CardHeader className="pb-3 border-b border-gray-100">
                 <CardTitle className="text-sm font-medium text-gray-900 flex items-center gap-2">
-                  <Building2 className="h-4 w-4 text-[#5e2b9d]" />
+                  <Building2 className="h-4 w-4 text-[#1868DB]" />
                   Basic Hotel Identity
                 </CardTitle>
               </CardHeader>
@@ -243,7 +243,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="e.g. Royal Orchid Resort &amp; Suites"
-                      className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                      className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                       required
                     />
                   </div>
@@ -297,7 +297,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
                       onChange={handleChange}
                       rows={3}
                       placeholder="Brief description of property amenities, location advantages and guest experience..."
-                      className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                      className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                     />
                   </div>
                 </div>
@@ -307,7 +307,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
             <Card className="border-gray-200 rounded-md">
               <CardHeader className="pb-3 border-b border-gray-100">
                 <CardTitle className="text-sm font-medium text-gray-900 flex items-center gap-2">
-                  <MapPin className="h-4 w-4 text-[#5e2b9d]" />
+                  <MapPin className="h-4 w-4 text-[#1868DB]" />
                   Physical Location
                 </CardTitle>
               </CardHeader>
@@ -323,7 +323,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
                       value={formData.address}
                       onChange={handleChange}
                       placeholder="e.g. 142 Lakeview Promenade, Near City Center"
-                      className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                      className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                       required
                     />
                   </div>
@@ -336,7 +336,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
                       value={formData.city}
                       onChange={handleChange}
                       placeholder="e.g. Hyderabad"
-                      className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                      className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                       required
                     />
                   </div>
@@ -349,7 +349,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
                       value={formData.state}
                       onChange={handleChange}
                       placeholder="e.g. Telangana"
-                      className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                      className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                     />
                   </div>
 
@@ -361,7 +361,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
                       value={formData.country}
                       onChange={handleChange}
                       placeholder="e.g. India"
-                      className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                      className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                     />
                   </div>
 
@@ -373,7 +373,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
                       value={formData.postal_code}
                       onChange={handleChange}
                       placeholder="e.g. 500081"
-                      className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                      className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                     />
                   </div>
                 </div>
@@ -388,7 +388,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
             <Card className="border-gray-200 rounded-md">
               <CardHeader className="pb-3 border-b border-gray-100">
                 <CardTitle className="text-sm font-medium text-gray-900 flex items-center gap-2">
-                  <Mail className="h-4 w-4 text-[#5e2b9d]" />
+                  <Mail className="h-4 w-4 text-[#1868DB]" />
                   Contact Information
                 </CardTitle>
               </CardHeader>
@@ -404,7 +404,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="frontdesk@hotel.com"
-                      className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                      className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                     />
                   </div>
 
@@ -418,7 +418,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="+91 98765 43210"
-                      className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                      className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                     />
                   </div>
 
@@ -432,7 +432,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
                       value={formData.website}
                       onChange={handleChange}
                       placeholder="https://www.hotel.com"
-                      className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                      className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                     />
                   </div>
                 </div>
@@ -442,7 +442,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
             <Card className="border-gray-200 rounded-md">
               <CardHeader className="pb-3 border-b border-gray-100">
                 <CardTitle className="text-sm font-medium text-gray-900 flex items-center gap-2">
-                  <Clock className="h-4 w-4 text-[#5e2b9d]" />
+                  <Clock className="h-4 w-4 text-[#1868DB]" />
                   Operating Hours &amp; Timezone
                 </CardTitle>
               </CardHeader>
@@ -520,7 +520,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
           <Card className="border-gray-200 rounded-md">
             <CardHeader className="pb-3 border-b border-gray-100">
               <CardTitle className="text-sm font-medium text-gray-900 flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-[#5e2b9d]" />
+                <ShieldCheck className="h-4 w-4 text-[#1868DB]" />
                 Taxation &amp; Statutory Compliance
               </CardTitle>
             </CardHeader>
@@ -536,7 +536,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
                     value={formData.gstin}
                     onChange={handleChange}
                     placeholder="36AAAAA0000A1Z5"
-                    className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                   <span className="text-[10px] text-gray-400 mt-0.5 block">Printed on official guest tax invoices</span>
                 </div>
@@ -551,7 +551,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
                     value={formData.pan_number}
                     onChange={handleChange}
                     placeholder="ABCDE1234F"
-                    className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
 
@@ -565,7 +565,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
                     value={formData.business_reg_no}
                     onChange={handleChange}
                     placeholder="MCH/HTL/2026/09"
-                    className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
               </div>
@@ -579,7 +579,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
             <Card className="border-gray-200 rounded-md">
               <CardHeader className="pb-3 border-b border-gray-100">
                 <CardTitle className="text-sm font-medium text-gray-900 flex items-center gap-2">
-                  <FileText className="h-4 w-4 text-[#5e2b9d]" />
+                  <FileText className="h-4 w-4 text-[#1868DB]" />
                   Invoice &amp; Receipt Prefixes
                 </CardTitle>
               </CardHeader>
@@ -595,7 +595,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
                       value={formData.invoice_prefix}
                       onChange={handleChange}
                       placeholder="INV"
-                      className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                      className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                     />
                     <span className="text-[10px] text-gray-400 mt-0.5 block">e.g. INV-2026-0001</span>
                   </div>
@@ -610,7 +610,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
                       value={formData.receipt_prefix}
                       onChange={handleChange}
                       placeholder="REC"
-                      className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                      className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                     />
                     <span className="text-[10px] text-gray-400 mt-0.5 block">e.g. REC-2026-0001</span>
                   </div>
@@ -634,7 +634,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
                     value={formData.cancellation_policy}
                     onChange={handleChange}
                     rows={3}
-                    className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
 
@@ -647,7 +647,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
                     value={formData.terms_and_conditions}
                     onChange={handleChange}
                     rows={3}
-                    className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
               </CardContent>
@@ -687,7 +687,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
                   else if (activeTab === 'contact') setActiveTab('business')
                   else if (activeTab === 'business') setActiveTab('policies')
                 }}
-                className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white font-medium text-xs h-9 rounded-md cursor-pointer"
+                className="bg-[#1868DB] hover:bg-[#1355B5] text-white font-medium text-xs h-9 rounded-md cursor-pointer"
               >
                 Next Step &rarr;
               </Button>
@@ -695,7 +695,7 @@ export default function PropertyForm({ initialData, isEdit = false, propertyStat
               <Button
                 type="submit"
                 disabled={loading || (!isEdit && propertyStats && !propertyStats.canAdd)}
-                className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white font-medium text-xs h-9 rounded-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                className="bg-[#1868DB] hover:bg-[#1355B5] text-white font-medium text-xs h-9 rounded-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? (
                   <>

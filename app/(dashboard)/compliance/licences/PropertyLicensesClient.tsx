@@ -110,7 +110,7 @@ export default function PropertyLicensesClient({ initialLicenses }: PropertyLice
           </Link>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sora">
+              <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sans">
                 Property Licenses &amp; Statutory Permits
               </h1>
               <Badge variant="outline" className="text-[10px] bg-purple-50 text-purple-700 border-purple-200">
@@ -127,7 +127,7 @@ export default function PropertyLicensesClient({ initialLicenses }: PropertyLice
           <Button
             size="sm"
             onClick={openAddModal}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
           >
             <Plus className="h-4 w-4 mr-1.5" />
             Add Statutory Permit
@@ -137,8 +137,8 @@ export default function PropertyLicensesClient({ initialLicenses }: PropertyLice
 
       {/* Add Modal */}
       {showAddModal && (
-        <Card className="border-[#dfcef6] bg-[#f7f2fd]/30 rounded-md shadow-sm">
-          <CardHeader className="pb-3 border-b border-[#eee4fa]">
+        <Card className="border-[#BFDBFE] bg-[#EFF6FF]/30 rounded-md shadow-sm">
+          <CardHeader className="pb-3 border-b border-[#DBEAFE]">
             <CardTitle className="text-sm font-semibold text-gray-900 flex items-center justify-between">
               <span>Register Property Statutory Permit</span>
               <button
@@ -193,7 +193,7 @@ export default function PropertyLicensesClient({ initialLicenses }: PropertyLice
                     value={formData.license_number}
                     onChange={(e) => setFormData({ ...formData, license_number: e.target.value })}
                     placeholder="e.g. GHMC/TL/2025/9421"
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                     required
                   />
                 </div>
@@ -205,7 +205,7 @@ export default function PropertyLicensesClient({ initialLicenses }: PropertyLice
                     value={formData.issuing_authority}
                     onChange={(e) => setFormData({ ...formData, issuing_authority: e.target.value })}
                     placeholder="e.g. Food Safety and Standards Authority"
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                     required
                   />
                 </div>
@@ -256,7 +256,7 @@ export default function PropertyLicensesClient({ initialLicenses }: PropertyLice
                   type="submit"
                   disabled={loading}
                   size="sm"
-                  className="bg-[#5e2b9d] text-white text-xs h-8 rounded-md cursor-pointer font-medium"
+                  className="bg-[#1868DB] text-white text-xs h-8 rounded-md cursor-pointer font-medium"
                 >
                   <Save className="h-3.5 w-3.5 mr-1" />
                   Save Statutory Permit

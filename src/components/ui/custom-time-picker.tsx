@@ -140,10 +140,10 @@ export function CustomTimePicker({
         aria-expanded={isOpen}
         className={cn(
           "flex h-9 w-full items-center justify-between gap-2 rounded-md border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-900 shadow-xs transition-colors",
-          "hover:border-gray-400 focus:outline-none focus:ring-1 focus:ring-[#5e2b9d] focus:border-[#5e2b9d]",
+          "hover:border-gray-400 focus:outline-none focus:ring-1 focus:ring-[#1868DB] focus:border-[#1868DB]",
           disabled && "cursor-not-allowed opacity-50 bg-gray-50",
           !disabled && "cursor-pointer",
-          isOpen && "border-[#5e2b9d] ring-1 ring-[#5e2b9d]",
+          isOpen && "border-[#1868DB] ring-1 ring-[#1868DB]",
           triggerClassName
         )}
       >
@@ -177,7 +177,7 @@ export function CustomTimePicker({
           <div className="flex items-center justify-between pb-2 mb-2 border-b border-gray-100 text-xs font-semibold text-gray-900">
             <span>Select Time</span>
             {currentValue && (
-              <span className="text-[#5e2b9d] bg-[#f7f2fd] px-2 py-0.5 rounded text-[11px]">
+              <span className="text-[#1868DB] bg-[#EFF6FF] px-2 py-0.5 rounded text-[11px]">
                 {displayLabel}
               </span>
             )}
@@ -205,7 +205,7 @@ export function CustomTimePicker({
                       className={cn(
                         "w-full py-1 text-xs rounded transition-colors cursor-pointer",
                         isSelected
-                          ? "bg-[#5e2b9d] text-white font-semibold"
+                          ? "bg-[#1868DB] text-white font-semibold"
                           : "text-gray-700 hover:bg-gray-100"
                       )}
                     >
@@ -233,7 +233,7 @@ export function CustomTimePicker({
                       className={cn(
                         "w-full py-1 text-xs rounded transition-colors cursor-pointer",
                         isSelected
-                          ? "bg-[#5e2b9d] text-white font-semibold"
+                          ? "bg-[#1868DB] text-white font-semibold"
                           : "text-gray-700 hover:bg-gray-100"
                       )}
                     >

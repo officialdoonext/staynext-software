@@ -30,50 +30,81 @@ export interface MaintenanceItem {
 /**
  * Fetch maintenance tickets and guest QR maintenance requests
  */
-export async function getMaintenanceRequests(propertyId?: string): Promise<MaintenanceItem[]> {
-  const allowedPropertyIds = await getTenantPropertyIds()
+const MAINTENANCE_COLUMNS = `
+  id, property_id, room_id, title, description, category, priority,
+  status, assigned_to, estimated_cost, actual_cost, resolved_at, created_at
+`
+
+const GUEST_SERVICE_MT_COLUMNS = `
+  id, property_id, room_id, guest_name, guest_phone, request_type,
+  description, guest_notes, priority, status, created_at
+`
+
+export async function getMaintenanceRequests(
+  propertyId?: string,
+  preloadedAllowedIds?: string[]
+): Promise<MaintenanceItem[]> {
+  const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
   if (allowedPropertyIds.length === 0) return []
   if (propertyId && !allowedPropertyIds.includes(propertyId)) return []
   const targetPropertyIds = propertyId ? [propertyId] : allowedPropertyIds
 
   const supabase = createAdminClient()
 
-  // 1. Fetch from maintenance_requests (DO NOT join employees because foreign key doesn't exist)
-  let query = supabase
-    .from('maintenance_requests')
-    .select(`
-      *,
-      room:rooms(id, room_number)
-    `)
-    .in('property_id', targetPropertyIds)
-    .order('created_at', { ascending: false })
+  // Fetch maintenance tickets and QR maintenance requests concurrently (strictly property-scoped)
+  const [{ data, error }, { data: guestReqs, error: gError }] = await Promise.all([
+    supabase
+      .from('maintenance_requests')
+      .select(`
+        ${MAINTENANCE_COLUMNS},
+        room:rooms(id, room_number)
+      `)
+      .in('property_id', targetPropertyIds)
+      .order('created_at', { ascending: false })
+      .limit(250),
+    supabase
+      .from('guest_service_requests')
+      .select(GUEST_SERVICE_MT_COLUMNS)
+      .eq('category_slug', 'maintenance')
+      .in('property_id', targetPropertyIds)
+      .order('created_at', { ascending: false })
+      .limit(200),
+  ])
 
-  const { data, error } = await query
   if (error) {
     console.error('getMaintenanceRequests error:', error)
   }
-
-  let mtData = data
-  if (!mtData && error) {
-    // Graceful fallback without room join in case schema relationship cache is cold
-    let fallback = supabase
-      .from('maintenance_requests')
-      .select('*')
-      .in('property_id', targetPropertyIds)
-      .order('created_at', { ascending: false })
-    const { data: fbData } = await fallback
-    if (fbData) mtData = fbData
+  if (gError) {
+    console.error('Error fetching guest_service_requests for maintenance:', gError)
   }
 
-  // Pre-fetch room numbers map for any tickets that have room_id
-  const roomIds = (mtData || []).map((m: any) => m.room_id).filter(Boolean)
+  let mtData: any[] | null = (data as any[] | null)
+  if (!mtData && error) {
+    const { data: fbData } = await supabase
+      .from('maintenance_requests')
+      .select(MAINTENANCE_COLUMNS)
+      .in('property_id', targetPropertyIds)
+      .order('created_at', { ascending: false })
+      .limit(250)
+    if (fbData) mtData = fbData as any[]
+  }
+
+  // Batch fetch any missing room numbers across both datasets in a single query
+  const missingRoomIds = new Set<string>()
+  for (const m of (mtData || []) as any[]) {
+    if (m.room_id && !m.room?.room_number) missingRoomIds.add(m.room_id)
+  }
+  for (const gr of (guestReqs || []) as any[]) {
+    if (gr.room_id) missingRoomIds.add(gr.room_id)
+  }
+
   let roomsMap: Record<string, string> = {}
-  if (roomIds.length > 0) {
+  if (missingRoomIds.size > 0) {
     try {
       const { data: rData } = await supabase
         .from('rooms')
         .select('id, room_number')
-        .in('id', roomIds)
+        .in('id', Array.from(missingRoomIds))
       if (rData) {
         roomsMap = Object.fromEntries(rData.map((r: any) => [r.id, r.room_number]))
       }
@@ -116,84 +147,50 @@ export async function getMaintenanceRequests(propertyId?: string): Promise<Maint
     }
   })
 
-  // 2. Also query guest_service_requests where category_slug = 'maintenance'
-  try {
-    let gQuery = supabase
-      .from('guest_service_requests')
-      .select('*')
-      .eq('category_slug', 'maintenance')
-      .order('created_at', { ascending: false })
+  if (guestReqs && guestReqs.length > 0) {
+    for (const gr of guestReqs) {
+      const grTime = new Date(gr.created_at).getTime()
+      const match = items.find(
+        (it) => it.room_id === gr.room_id && Math.abs(new Date(it.created_at).getTime() - grTime) < 30000
+      )
 
-    if (propertyId) {
-      gQuery = gQuery.eq('property_id', propertyId)
-    }
-
-    const { data: guestReqs, error: gError } = await gQuery
-    if (gError) {
-      console.error('Error fetching guest_service_requests for maintenance:', gError)
-    }
-
-    if (guestReqs && guestReqs.length > 0) {
-      const gRoomIds = guestReqs.map((gr: any) => gr.room_id).filter(Boolean)
-      let gRoomsMap: Record<string, string> = {}
-      if (gRoomIds.length > 0) {
-        try {
-          const { data: grRooms } = await supabase
-            .from('rooms')
-            .select('id, room_number')
-            .in('id', gRoomIds)
-          if (grRooms) {
-            gRoomsMap = Object.fromEntries(grRooms.map((r: any) => [r.id, r.room_number]))
-          }
-        } catch {}
-      }
-
-      for (const gr of guestReqs) {
-        const grTime = new Date(gr.created_at).getTime()
-        const match = items.find(
-          (it) => it.room_id === gr.room_id && Math.abs(new Date(it.created_at).getTime() - grTime) < 30000
-        )
-
-        if (match) {
-          if (gr.guest_name && (!match.guest_name || match.guest_name === 'Guest')) {
-            match.guest_name = gr.guest_name
-          }
-          if (gr.guest_phone && !match.guest_phone) {
-            match.guest_phone = gr.guest_phone
-          }
-          match.source = 'room_qr'
-        } else {
-          const fullDesc = [
-            `Issue: ${gr.request_type}`,
-            gr.description && gr.description !== gr.request_type ? `Details: ${gr.description}` : '',
-            gr.guest_notes ? `Guest Notes: ${gr.guest_notes}` : '',
-            `Reported by: ${gr.guest_name || 'Guest'}${gr.guest_phone ? ` (${gr.guest_phone})` : ''} via Room QR`,
-          ].filter(Boolean).join('\n')
-
-          items.push({
-            id: gr.id,
-            property_id: gr.property_id,
-            room_id: gr.room_id,
-            room_number: gRoomsMap[gr.room_id] || 'Room',
-            title: gr.request_type || 'Guest Maintenance Issue',
-            description: fullDesc,
-            category: 'Guest Room',
-            priority: gr.priority || 'medium',
-            status: gr.status === 'completed' || gr.status === 'resolved' ? 'resolved' : gr.status === 'in_progress' ? 'in_progress' : 'open',
-            assigned_employee_name: 'Engineering Team',
-            guest_name: gr.guest_name,
-            guest_phone: gr.guest_phone,
-            source: 'room_qr',
-            estimated_cost: 0,
-            actual_cost: 0,
-            reported_at: gr.created_at,
-            created_at: gr.created_at,
-          })
+      if (match) {
+        if (gr.guest_name && (!match.guest_name || match.guest_name === 'Guest')) {
+          match.guest_name = gr.guest_name
         }
+        if (gr.guest_phone && !match.guest_phone) {
+          match.guest_phone = gr.guest_phone
+        }
+        match.source = 'room_qr'
+      } else {
+        const fullDesc = [
+          `Issue: ${gr.request_type}`,
+          gr.description && gr.description !== gr.request_type ? `Details: ${gr.description}` : '',
+          gr.guest_notes ? `Guest Notes: ${gr.guest_notes}` : '',
+          `Reported by: ${gr.guest_name || 'Guest'}${gr.guest_phone ? ` (${gr.guest_phone})` : ''} via Room QR`,
+        ].filter(Boolean).join('\n')
+
+        items.push({
+          id: gr.id,
+          property_id: gr.property_id,
+          room_id: gr.room_id,
+          room_number: roomsMap[gr.room_id] || 'Room',
+          title: gr.request_type || 'Guest Maintenance Issue',
+          description: fullDesc,
+          category: 'Guest Room',
+          priority: gr.priority || 'medium',
+          status: gr.status === 'completed' || gr.status === 'resolved' ? 'resolved' : gr.status === 'in_progress' ? 'in_progress' : 'open',
+          assigned_employee_name: 'Engineering Team',
+          guest_name: gr.guest_name,
+          guest_phone: gr.guest_phone,
+          source: 'room_qr',
+          estimated_cost: 0,
+          actual_cost: 0,
+          reported_at: gr.created_at,
+          created_at: gr.created_at,
+        })
       }
     }
-  } catch (gErr) {
-    console.error('Error fetching guest maintenance requests:', gErr)
   }
 
   items.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
@@ -409,7 +406,7 @@ export async function getMaintenanceTypes(params: {
 
     let query = supabase
       .from('maintenance_types')
-      .select('*', { count: 'exact' })
+      .select('id, property_id, name, description, category, estimated_minutes, priority, is_active, created_at', { count: 'exact' })
       .in('property_id', targetPropertyIds)
       .order('created_at', { ascending: false })
       .range(from, to)
@@ -422,20 +419,21 @@ export async function getMaintenanceTypes(params: {
       query = query.eq('category', params.category)
     }
 
-    let { data, count, error } = await query
+    const initialRes = await query
+    let data = initialRes.data
+    let count = initialRes.count
+    let error = initialRes.error
 
-    if (error || !data || data.length === 0) {
+    if (error) {
       try {
         const admin = createAdminClient()
         let adminQuery = admin
           .from('maintenance_types')
-          .select('*', { count: 'exact' })
+          .select('id, property_id, name, description, category, estimated_minutes, priority, is_active, created_at', { count: 'exact' })
+          .in('property_id', targetPropertyIds)
           .order('created_at', { ascending: false })
           .range(from, to)
 
-        if (params.propertyId) {
-          adminQuery = adminQuery.eq('property_id', params.propertyId)
-        }
         if (params.search && params.search.trim()) {
           adminQuery = adminQuery.ilike('name', `%${params.search.trim()}%`)
         }
@@ -444,7 +442,7 @@ export async function getMaintenanceTypes(params: {
         }
 
         const adminRes = await adminQuery
-        if (adminRes.data && adminRes.data.length > 0) {
+        if (!adminRes.error && adminRes.data) {
           data = adminRes.data
           count = adminRes.count
           error = null

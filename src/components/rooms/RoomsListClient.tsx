@@ -107,7 +107,7 @@ export default function RoomsListClient({
         )
       case 'occupied':
         return (
-          <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#5e2b9d] bg-[#f7f2fd] px-2 py-0.5 rounded-sm border border-[#dfcef6]">
+          <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#1868DB] bg-[#EFF6FF] px-2 py-0.5 rounded-sm border border-[#BFDBFE]">
             <BedDouble className="h-3 w-3" />
             Occupied
           </span>
@@ -222,7 +222,7 @@ export default function RoomsListClient({
           </Link>
 
           <Link href="/rooms/qr-codes">
-            <Button variant="outline" size="sm" className="text-xs h-9 rounded-md cursor-pointer border-[#dfcef6] text-[#5e2b9d] hover:bg-[#f7f2fd]">
+            <Button variant="outline" size="sm" className="text-xs h-9 rounded-md cursor-pointer border-[#BFDBFE] text-[#1868DB] hover:bg-[#EFF6FF]">
               <QrCode className="h-3.5 w-3.5 mr-1.5" />
               QR Codes
             </Button>
@@ -232,14 +232,14 @@ export default function RoomsListClient({
             variant="outline"
             size="sm"
             onClick={() => setIsBulkUploadOpen(true)}
-            className="text-xs h-9 rounded-md cursor-pointer border-[#dfcef6] text-[#5e2b9d] hover:bg-[#f7f2fd] font-medium"
+            className="text-xs h-9 rounded-md cursor-pointer border-[#BFDBFE] text-[#1868DB] hover:bg-[#EFF6FF] font-medium"
           >
             <Upload className="h-3.5 w-3.5 mr-1.5" />
             Bulk Upload
           </Button>
 
           <Link href="/rooms/new">
-            <Button className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 font-medium rounded-md cursor-pointer">
+            <Button className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 font-medium rounded-md cursor-pointer">
               <Plus className="h-4 w-4 mr-1.5" />
               Add Room
             </Button>
@@ -256,7 +256,7 @@ export default function RoomsListClient({
             placeholder="Search room number or type..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
           />
         </div>
 
@@ -319,7 +319,7 @@ export default function RoomsListClient({
               type="button"
               onClick={() => setViewMode('grid')}
               className={`p-1.5 cursor-pointer ${
-                viewMode === 'grid' ? 'bg-[#5e2b9d] text-white' : 'text-gray-500 hover:text-gray-900'
+                viewMode === 'grid' ? 'bg-[#1868DB] text-white' : 'text-gray-500 hover:text-gray-900'
               }`}
               title="Grid View"
             >
@@ -329,7 +329,7 @@ export default function RoomsListClient({
               type="button"
               onClick={() => setViewMode('table')}
               className={`p-1.5 cursor-pointer ${
-                viewMode === 'table' ? 'bg-[#5e2b9d] text-white' : 'text-gray-500 hover:text-gray-900'
+                viewMode === 'table' ? 'bg-[#1868DB] text-white' : 'text-gray-500 hover:text-gray-900'
               }`}
               title="Table View"
             >
@@ -342,12 +342,12 @@ export default function RoomsListClient({
       {/* Empty State */}
       {filtered.length === 0 ? (
         <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto my-8">
-          <BedDouble className="h-8 w-8 text-[#5e2b9d] mx-auto mb-3" />
+          <BedDouble className="h-8 w-8 text-[#1868DB] mx-auto mb-3" />
           <h3 className="text-sm font-medium text-gray-900">No rooms found</h3>
           <p className="text-xs text-gray-500 mt-1">Try resetting search filters or register a new room unit.</p>
           <div className="mt-4">
             <Link href="/rooms/new">
-              <Button size="sm" className="bg-[#5e2b9d] text-white text-xs rounded-md cursor-pointer">
+              <Button size="sm" className="bg-[#1868DB] text-white text-xs rounded-md cursor-pointer">
                 Add Room Unit
               </Button>
             </Link>
@@ -359,7 +359,7 @@ export default function RoomsListClient({
           {filtered.map((room) => (
             <Card
               key={room.id}
-              className="border-gray-200 rounded-md shadow-2xs hover:border-[#dfcef6] transition-all flex flex-col justify-between"
+              className="border-gray-200 rounded-md shadow-2xs hover:border-[#BFDBFE] transition-all flex flex-col justify-between"
             >
               <CardHeader className="pb-2.5 border-b border-gray-100">
                 <div className="flex items-start justify-between">
@@ -425,7 +425,7 @@ export default function RoomsListClient({
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="h-7 w-7 p-0 text-gray-500 hover:text-[#5e2b9d] rounded-sm cursor-pointer"
+                        className="h-7 w-7 p-0 text-gray-500 hover:text-[#1868DB] rounded-sm cursor-pointer"
                         title="View QR Code"
                       >
                         <QrCode className="h-3.5 w-3.5" />
@@ -569,7 +569,7 @@ export default function RoomsListClient({
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="h-7 w-7 p-0 text-gray-500 hover:text-[#5e2b9d] rounded-sm cursor-pointer"
+                          className="h-7 w-7 p-0 text-gray-500 hover:text-[#1868DB] rounded-sm cursor-pointer"
                           title="QR Code"
                         >
                           <QrCode className="h-3.5 w-3.5" />

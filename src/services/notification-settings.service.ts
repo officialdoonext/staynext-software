@@ -37,10 +37,9 @@ export async function getNotificationRecipients(
   try {
     const supabase = await createClient()
 
-    // 1. Try dedicated table first
     let query = supabase
       .from('notification_recipients')
-      .select('*')
+      .select('id, property_id, category, channel, recipient, template_id, label, is_active, created_at')
       .eq('property_id', propertyId)
       .order('created_at', { ascending: false })
 
@@ -51,18 +50,18 @@ export async function getNotificationRecipients(
       query = query.eq('channel', channel)
     }
 
-    const { data, error } = await query
+    const [{ data, error }, { data: prop }] = await Promise.all([
+      query,
+      supabase
+        .from('properties')
+        .select('settings')
+        .eq('id', propertyId)
+        .single(),
+    ])
 
     if (!error && data && data.length > 0) {
       return data as NotificationRecipientItem[]
     }
-
-    // 2. Fallback to properties.settings.notifications JSON store if table is empty or pending migration
-    const { data: prop } = await supabase
-      .from('properties')
-      .select('settings')
-      .eq('id', propertyId)
-      .single()
 
     const jsonRecipients: NotificationRecipientItem[] =
       prop?.settings?.notifications?.recipients || []

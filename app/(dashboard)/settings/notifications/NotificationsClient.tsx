@@ -178,7 +178,7 @@ export function NotificationsClient({
   }
 
   return (
-    <div className="space-y-6 w-full pb-16 font-sora">
+    <div className="space-y-6 w-full pb-16 font-sans">
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-3 border-b border-gray-200">
         <div className="flex items-center gap-3">
@@ -206,7 +206,7 @@ export function NotificationsClient({
             <Button
               variant="outline"
               size="sm"
-              className="text-xs h-8.5 rounded-md cursor-pointer border-[#5e2b9d]/30 text-[#5e2b9d] hover:bg-[#f7f2fd]"
+              className="text-xs h-8.5 rounded-md cursor-pointer border-[#1868DB]/30 text-[#1868DB] hover:bg-[#EFF6FF]"
             >
               Configure WhatsApp &amp; Media API &rarr;
             </Button>
@@ -233,7 +233,7 @@ export function NotificationsClient({
               onClick={() => setSelectedCategory('housekeeping')}
               className={`w-full flex items-center justify-between px-3 py-2.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                 selectedCategory === 'housekeeping'
-                  ? 'bg-[#5e2b9d] text-white shadow-2xs'
+                  ? 'bg-[#1868DB] text-white shadow-2xs'
                   : 'text-gray-700 hover:bg-gray-100'
               }`}
             >
@@ -258,7 +258,7 @@ export function NotificationsClient({
               onClick={() => setSelectedCategory('maintenance')}
               className={`w-full flex items-center justify-between px-3 py-2.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                 selectedCategory === 'maintenance'
-                  ? 'bg-[#5e2b9d] text-white shadow-2xs'
+                  ? 'bg-[#1868DB] text-white shadow-2xs'
                   : 'text-gray-700 hover:bg-gray-100'
               }`}
             >
@@ -281,7 +281,7 @@ export function NotificationsClient({
           {/* Helper notice */}
           <div className="p-3 bg-gray-50 border-t border-gray-100 text-[11px] text-gray-500 space-y-1">
             <div className="font-semibold text-gray-700 flex items-center gap-1">
-              <Bell className="h-3.5 w-3.5 text-[#5e2b9d]" />
+              <Bell className="h-3.5 w-3.5 text-[#1868DB]" />
               <span>Instant Triggers</span>
             </div>
             <p className="text-[10px] leading-relaxed text-gray-500">
@@ -299,14 +299,14 @@ export function NotificationsClient({
             <div>
               <div className="flex items-center gap-2">
                 {selectedCategory === 'housekeeping' ? (
-                  <Sparkles className="h-5 w-5 text-[#5e2b9d]" />
+                  <Sparkles className="h-5 w-5 text-[#1868DB]" />
                 ) : (
-                  <Wrench className="h-5 w-5 text-[#5e2b9d]" />
+                  <Wrench className="h-5 w-5 text-[#1868DB]" />
                 )}
                 <h2 className="text-base font-semibold text-gray-900 capitalize">
                   {selectedCategory} Notification Rules
                 </h2>
-                <Badge variant="outline" className="text-[10px] bg-purple-50 text-[#5e2b9d] border-[#dfcef6]">
+                <Badge variant="outline" className="text-[10px] bg-purple-50 text-[#1868DB] border-[#BFDBFE]">
                   {selectedCategory === 'housekeeping' ? 'Turnover & Cleaning' : 'Engineering & Repairs'}
                 </Badge>
               </div>
@@ -322,7 +322,7 @@ export function NotificationsClient({
                 onClick={() => setSelectedChannel('mail')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm font-medium transition-all cursor-pointer ${
                   selectedChannel === 'mail'
-                    ? 'bg-white text-[#5e2b9d] shadow-2xs font-semibold'
+                    ? 'bg-white text-[#1868DB] shadow-2xs font-semibold'
                     : 'text-gray-600 hover:text-gray-900'
                 }`}
               >
@@ -338,7 +338,7 @@ export function NotificationsClient({
                 onClick={() => setSelectedChannel('whatsapp')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm font-medium transition-all cursor-pointer ${
                   selectedChannel === 'whatsapp'
-                    ? 'bg-white text-[#5e2b9d] shadow-2xs font-semibold'
+                    ? 'bg-white text-[#1868DB] shadow-2xs font-semibold'
                     : 'text-gray-600 hover:text-gray-900'
                 }`}
               >
@@ -354,7 +354,7 @@ export function NotificationsClient({
                 onClick={() => setSelectedChannel('sms')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm font-medium transition-all cursor-pointer ${
                   selectedChannel === 'sms'
-                    ? 'bg-white text-[#5e2b9d] shadow-2xs font-semibold'
+                    ? 'bg-white text-[#1868DB] shadow-2xs font-semibold'
                     : 'text-gray-600 hover:text-gray-900'
                 }`}
               >
@@ -371,7 +371,7 @@ export function NotificationsClient({
           <Card className="border-gray-200 shadow-2xs rounded-md">
             <CardHeader className="pb-3 border-b border-gray-100">
               <CardTitle className="text-xs font-semibold text-gray-900 flex items-center gap-2 uppercase tracking-wider">
-                <Plus className="h-3.5 w-3.5 text-[#5e2b9d]" />
+                <Plus className="h-3.5 w-3.5 text-[#1868DB]" />
                 Add New {selectedChannel === 'mail' ? 'Email' : selectedChannel === 'whatsapp' ? 'WhatsApp Number' : 'SMS Mobile'} for {selectedCategory}
               </CardTitle>
             </CardHeader>
@@ -399,7 +399,7 @@ export function NotificationsClient({
                       }
                       value={recipientInput}
                       onChange={(e) => setRecipientInput(e.target.value)}
-                      className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                      className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                       required
                     />
                   </div>
@@ -415,7 +415,7 @@ export function NotificationsClient({
                         placeholder="e.g. hk_request_alert, maint_issue_v1"
                         value={templateIdInput}
                         onChange={(e) => setTemplateIdInput(e.target.value)}
-                        className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                        className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                         required
                       />
                     </div>
@@ -432,7 +432,7 @@ export function NotificationsClient({
                         placeholder="e.g. STAYNX, 10072..."
                         value={templateIdInput}
                         onChange={(e) => setTemplateIdInput(e.target.value)}
-                        className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                        className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                       />
                     </div>
                   )}
@@ -447,7 +447,7 @@ export function NotificationsClient({
                       placeholder="e.g. Executive Housekeeper, Shift Lead"
                       value={labelInput}
                       onChange={(e) => setLabelInput(e.target.value)}
-                      className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                      className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                     />
                   </div>
                 </div>
@@ -460,7 +460,7 @@ export function NotificationsClient({
                       id="activeCheckbox"
                       checked={isActiveInput}
                       onChange={(e) => setIsActiveInput(e.target.checked)}
-                      className="h-4 w-4 rounded text-[#5e2b9d] focus:ring-[#5e2b9d] cursor-pointer"
+                      className="h-4 w-4 rounded text-[#1868DB] focus:ring-[#1868DB] cursor-pointer"
                     />
                     <label htmlFor="activeCheckbox" className="text-xs text-gray-700 cursor-pointer">
                       Enable immediately for live QR request dispatches
@@ -477,7 +477,7 @@ export function NotificationsClient({
                         size="sm"
                         className="text-xs h-8.5 font-medium rounded-md cursor-pointer px-3 border-gray-200 text-gray-700 hover:bg-gray-50"
                       >
-                        <Mail className="h-3.5 w-3.5 mr-1 text-[#5e2b9d]" />
+                        <Mail className="h-3.5 w-3.5 mr-1 text-[#1868DB]" />
                         {isSendingTestEmail ? 'Sending Test...' : 'Send Test Email'}
                       </Button>
                     )}
@@ -486,7 +486,7 @@ export function NotificationsClient({
                       type="submit"
                       disabled={isSubmitting}
                       size="sm"
-                      className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-8.5 font-medium rounded-md cursor-pointer px-4 shadow-2xs"
+                      className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-8.5 font-medium rounded-md cursor-pointer px-4 shadow-2xs"
                     >
                       <Plus className="h-3.5 w-3.5 mr-1" />
                       Save &amp; Add Recipient
@@ -540,7 +540,7 @@ export function NotificationsClient({
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-2">
                             {item.channel === 'mail' ? (
-                              <Mail className="h-4 w-4 text-[#5e2b9d] shrink-0" />
+                              <Mail className="h-4 w-4 text-[#1868DB] shrink-0" />
                             ) : item.channel === 'whatsapp' ? (
                               <MessageSquare className="h-4 w-4 text-emerald-600 shrink-0" />
                             ) : (

@@ -152,7 +152,7 @@ export function TravelAgentsClient({ initialAgents, propertyId }: TravelAgentsCl
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
               Travel Agents &amp; Booking Intermediaries
             </h1>
             <p className="text-xs text-gray-500 mt-0.5">
@@ -164,7 +164,7 @@ export function TravelAgentsClient({ initialAgents, propertyId }: TravelAgentsCl
           <Button
             size="sm"
             onClick={() => setIsAddOpen(true)}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
           >
             <Plus className="h-4 w-4 mr-1.5" />
             Add Travel Agent
@@ -190,17 +190,17 @@ export function TravelAgentsClient({ initialAgents, propertyId }: TravelAgentsCl
             placeholder="Search agent, agency, IATA #..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
           />
         </div>
       </div>
 
       {filtered.length === 0 ? (
         <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto my-8 shadow-2xs">
-          <div className="w-12 h-12 bg-[#f7f2fd] text-[#5e2b9d] rounded-md flex items-center justify-center mx-auto mb-4">
+          <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <Users className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-medium text-gray-900 font-sora">No Travel Agents Registered</h3>
+          <h3 className="text-base font-medium text-gray-900 font-sans">No Travel Agents Registered</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             Register independent travel advisors, tour operators, and destination management companies (DMCs).
           </p>
@@ -208,7 +208,7 @@ export function TravelAgentsClient({ initialAgents, propertyId }: TravelAgentsCl
             <Button
               size="sm"
               onClick={() => setIsAddOpen(true)}
-              className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white font-medium cursor-pointer rounded-md"
+              className="bg-[#1868DB] hover:bg-[#1355B5] text-white font-medium cursor-pointer rounded-md"
             >
               <Plus className="h-4 w-4 mr-1.5" />
               Register First Agent
@@ -237,7 +237,7 @@ export function TravelAgentsClient({ initialAgents, propertyId }: TravelAgentsCl
                   </Button>
                 </div>
 
-                <h3 className="text-base font-medium text-gray-900 mt-2 font-sora">{agent.name}</h3>
+                <h3 className="text-base font-medium text-gray-900 mt-2 font-sans">{agent.name}</h3>
                 {agent.agencyName && (
                   <p className="text-xs text-gray-600 mt-0.5 font-medium">{agent.agencyName}</p>
                 )}
@@ -260,7 +260,7 @@ export function TravelAgentsClient({ initialAgents, propertyId }: TravelAgentsCl
 
               <div className="pt-3 mt-3 border-t border-gray-100 flex items-center justify-between text-xs">
                 <span className="text-gray-500">Commission Rate:</span>
-                <span className="font-mono font-medium text-[#5e2b9d] text-sm">
+                <span className="font-mono font-medium text-[#1868DB] text-sm">
                   {agent.commissionPercentage}%
                 </span>
               </div>
@@ -273,7 +273,7 @@ export function TravelAgentsClient({ initialAgents, propertyId }: TravelAgentsCl
       <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
         <DialogContent className="max-w-md rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Register Travel Agent</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Register Travel Agent</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Set up agency affiliation, accreditation numbers, and standard commission rate.
             </DialogDescription>
@@ -288,7 +288,7 @@ export function TravelAgentsClient({ initialAgents, propertyId }: TravelAgentsCl
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 required
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -300,7 +300,7 @@ export function TravelAgentsClient({ initialAgents, propertyId }: TravelAgentsCl
                   placeholder="e.g. Blue Sky Holidays"
                   value={form.agencyName}
                   onChange={(e) => setForm({ ...form, agencyName: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -311,7 +311,7 @@ export function TravelAgentsClient({ initialAgents, propertyId }: TravelAgentsCl
                   placeholder="e.g. 1432098"
                   value={form.iataNumber}
                   onChange={(e) => setForm({ ...form, iataNumber: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
             </div>
@@ -324,7 +324,7 @@ export function TravelAgentsClient({ initialAgents, propertyId }: TravelAgentsCl
                   placeholder="agent@agency.com"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -335,7 +335,7 @@ export function TravelAgentsClient({ initialAgents, propertyId }: TravelAgentsCl
                   placeholder="+91 99887 76655"
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
             </div>
@@ -353,7 +353,7 @@ export function TravelAgentsClient({ initialAgents, propertyId }: TravelAgentsCl
                 value={form.commissionPercentage}
                 onChange={(e) => setForm({ ...form, commissionPercentage: e.target.value })}
                 required
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -371,7 +371,7 @@ export function TravelAgentsClient({ initialAgents, propertyId }: TravelAgentsCl
                 type="submit"
                 disabled={isSubmitting}
                 size="sm"
-                className="text-xs bg-[#5e2b9d] hover:bg-[#4d2282] text-white cursor-pointer rounded-md font-medium"
+                className="text-xs bg-[#1868DB] hover:bg-[#1355B5] text-white cursor-pointer rounded-md font-medium"
               >
                 {isSubmitting ? 'Registering...' : 'Register Agent'}
               </Button>
@@ -384,7 +384,7 @@ export function TravelAgentsClient({ initialAgents, propertyId }: TravelAgentsCl
       <Dialog open={!!deleteId} onOpenChange={(open) => !open && setDeleteId(null)}>
         <DialogContent className="max-w-sm rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Delete Travel Agent</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Delete Travel Agent</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Are you sure you want to delete this travel agent profile?
             </DialogDescription>

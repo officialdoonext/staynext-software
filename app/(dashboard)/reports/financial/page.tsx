@@ -1,15 +1,16 @@
 import React from 'react'
-import { getActiveTenantPropertyId } from '@/services/tenant.service'
+import { resolveAuthContext } from '@/services/tenant.service'
 import { getFinancialReport } from '@/services/report.service'
 import { FinancialReportClient } from './FinancialReportClient'
 
 export const metadata = { title: 'P&L Financial Statement | StayNext' }
 
 export default async function FinancialReportPage() {
-  const propertyId = (await getActiveTenantPropertyId()) || ''
+  const ctx = await resolveAuthContext()
+  const propertyId = ctx?.activePropertyId || ''
 
   const pnl = propertyId
-    ? await getFinancialReport(propertyId)
+    ? await getFinancialReport(propertyId, ctx?.allowedPropertyIds)
     : {
         roomRevenue: 0,
         fbRevenue: 0,

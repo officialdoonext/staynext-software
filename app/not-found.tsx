@@ -12,7 +12,7 @@ export default function NotFound() {
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col justify-center items-center px-4 py-12">
       <div className="max-w-md w-full text-center space-y-6 bg-white p-8 rounded-md border border-gray-200 shadow-sm">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-md bg-[#f7f2fd] border border-[#dfcef6] text-[#5e2b9d] mb-2">
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-md bg-[#EFF6FF] border border-[#BFDBFE] text-[#1868DB] mb-2">
           <span className="text-2xl font-medium font-mono">404</span>
         </div>
 
@@ -32,30 +32,30 @@ export default function NotFound() {
           <div className="grid grid-cols-2 gap-2 text-left">
             <Link
               href="/dashboard"
-              className="flex items-center gap-2 p-2.5 rounded-md border border-gray-100 hover:border-[#dfcef6] hover:bg-[#f7f2fd]/50 transition-all text-xs font-medium text-gray-700 hover:text-[#5e2b9d] cursor-pointer"
+              className="flex items-center gap-2 p-2.5 rounded-md border border-gray-100 hover:border-[#BFDBFE] hover:bg-[#EFF6FF]/50 transition-all text-xs font-medium text-gray-700 hover:text-[#1868DB] cursor-pointer"
             >
-              <LayoutDashboard className="h-4 w-4 text-[#5e2b9d] shrink-0" />
+              <LayoutDashboard className="h-4 w-4 text-[#1868DB] shrink-0" />
               <span>Dashboard</span>
             </Link>
             <Link
               href="/reservations"
-              className="flex items-center gap-2 p-2.5 rounded-md border border-gray-100 hover:border-[#dfcef6] hover:bg-[#f7f2fd]/50 transition-all text-xs font-medium text-gray-700 hover:text-[#5e2b9d] cursor-pointer"
+              className="flex items-center gap-2 p-2.5 rounded-md border border-gray-100 hover:border-[#BFDBFE] hover:bg-[#EFF6FF]/50 transition-all text-xs font-medium text-gray-700 hover:text-[#1868DB] cursor-pointer"
             >
-              <CalendarCheck className="h-4 w-4 text-[#5e2b9d] shrink-0" />
+              <CalendarCheck className="h-4 w-4 text-[#1868DB] shrink-0" />
               <span>Reservations</span>
             </Link>
             <Link
               href="/front-desk"
-              className="flex items-center gap-2 p-2.5 rounded-md border border-gray-100 hover:border-[#dfcef6] hover:bg-[#f7f2fd]/50 transition-all text-xs font-medium text-gray-700 hover:text-[#5e2b9d] cursor-pointer"
+              className="flex items-center gap-2 p-2.5 rounded-md border border-gray-100 hover:border-[#BFDBFE] hover:bg-[#EFF6FF]/50 transition-all text-xs font-medium text-gray-700 hover:text-[#1868DB] cursor-pointer"
             >
-              <ConciergeBell className="h-4 w-4 text-[#5e2b9d] shrink-0" />
+              <ConciergeBell className="h-4 w-4 text-[#1868DB] shrink-0" />
               <span>Front Desk</span>
             </Link>
             <Link
               href="/rooms"
-              className="flex items-center gap-2 p-2.5 rounded-md border border-gray-100 hover:border-[#dfcef6] hover:bg-[#f7f2fd]/50 transition-all text-xs font-medium text-gray-700 hover:text-[#5e2b9d] cursor-pointer"
+              className="flex items-center gap-2 p-2.5 rounded-md border border-gray-100 hover:border-[#BFDBFE] hover:bg-[#EFF6FF]/50 transition-all text-xs font-medium text-gray-700 hover:text-[#1868DB] cursor-pointer"
             >
-              <BedDouble className="h-4 w-4 text-[#5e2b9d] shrink-0" />
+              <BedDouble className="h-4 w-4 text-[#1868DB] shrink-0" />
               <span>Rooms</span>
             </Link>
           </div>
@@ -63,7 +63,7 @@ export default function NotFound() {
 
         <div className="pt-4 flex flex-col sm:flex-row gap-2">
           <Link href="/dashboard" className="w-full">
-            <Button className="w-full bg-[#5e2b9d] hover:bg-[#4d2282] text-white font-medium text-xs h-9 rounded-md cursor-pointer">
+            <Button className="w-full bg-[#1868DB] hover:bg-[#1355B5] text-white font-medium text-xs h-9 rounded-md cursor-pointer">
               <ArrowLeft className="h-4 w-4 mr-1.5" />
               Return to Dashboard
             </Button>

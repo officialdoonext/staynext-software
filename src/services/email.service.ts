@@ -183,7 +183,7 @@ export async function sendTestSmtpEmail(
     subject: '🔔 [StayNext Test] Gmail SMTP Verification',
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 550px; margin: 0 auto; padding: 20px; border: 1px solid #e5e7eb; border-radius: 8px;">
-        <h2 style="color: #5e2b9d; margin-top: 0;">StayNext SMTP Mailer Verification</h2>
+        <h2 style="color: #1868DB; margin-top: 0;">StayNext SMTP Mailer Verification</h2>
         <p style="color: #374151; font-size: 14px;">
           This test email confirms that your Gmail SMTP credentials (<code>smtp.gmail.com:465</code>) are active and sending emails successfully.
         </p>

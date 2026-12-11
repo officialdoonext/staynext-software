@@ -10,33 +10,48 @@ import {
   checkTenantAccess,
 } from './auth.service'
 
+const TENANT_PROFILE_COLUMNS =
+  'id, name, phone, username, email, city, address, status, is_active, subscription_expires_at, subscription_plan'
+
+type AuthUserLike = {
+  id: string
+  email?: string | null
+  user_metadata?: any
+}
+
 /**
- * Robust hierarchical lookup to find the tenant record for a user.
- * Bypasses RLS using the admin client.
+ * Robust read-only hierarchical lookup to find the tenant record for a user.
+ * Uses explicit column selection and embedded joins to minimize round trips.
  */
 async function lookupTenantRecord(
   admin: any,
-  user: { id: string; email?: string | null; user_metadata?: any },
+  user: AuthUserLike,
   identifier?: string
 ): Promise<any | null> {
   const meta = user.user_metadata || {}
 
   try {
-    // 1. Fetch via tenant_users mapping
+    // 1. Fetch via tenant_users mapping with embedded tenant record (1 query)
     if (user.id) {
       const { data: mapping } = await admin
         .from('tenant_users')
-        .select('tenant_id')
+        .select(`tenant_id, tenants(${TENANT_PROFILE_COLUMNS})`)
         .eq('user_id', user.id)
+        .limit(1)
         .maybeSingle()
+
+      const joinedTenant = Array.isArray((mapping as any)?.tenants)
+        ? (mapping as any).tenants[0]
+        : (mapping as any)?.tenants
+
+      if (joinedTenant) return joinedTenant
 
       if (mapping?.tenant_id) {
         const { data: tenant } = await admin
           .from('tenants')
-          .select('*')
+          .select(TENANT_PROFILE_COLUMNS)
           .eq('id', mapping.tenant_id)
           .maybeSingle()
-
         if (tenant) return tenant
       }
     }
@@ -45,57 +60,60 @@ async function lookupTenantRecord(
     if (meta.tenant_id) {
       const { data: tenant } = await admin
         .from('tenants')
-        .select('*')
+        .select(TENANT_PROFILE_COLUMNS)
         .eq('id', meta.tenant_id)
         .maybeSingle()
 
       if (tenant) return tenant
     }
 
-    // 3. Fallback search by email (case-insensitive)
-    const emailToSearch = user.email || (identifier && identifier.includes('@') ? identifier : null)
-    if (emailToSearch) {
-      const { data: tenant } = await admin
-        .from('tenants')
-        .select('*')
-        .ilike('email', emailToSearch.trim())
-        .maybeSingle()
-
-      if (tenant) return tenant
-    }
-
-    // 4. Fallback search by username (case-insensitive)
+    // 3. Fallback search by email or username in a single query
+    const emailToSearch =
+      user.email || (identifier && identifier.includes('@') ? identifier : null)
     const usernameToSearch =
       meta.username ||
       (identifier && !identifier.includes('@') ? identifier : null) ||
       (user.email ? user.email.split('@')[0] : null)
-    if (usernameToSearch) {
+
+    const orFilters: string[] = []
+    if (emailToSearch) orFilters.push(`email.ilike.${emailToSearch.trim()}`)
+    if (usernameToSearch) orFilters.push(`username.ilike.${String(usernameToSearch).trim()}`)
+
+    if (orFilters.length > 0) {
       const { data: tenant } = await admin
         .from('tenants')
-        .select('*')
-        .ilike('username', usernameToSearch.trim())
+        .select(TENANT_PROFILE_COLUMNS)
+        .or(orFilters.join(','))
+        .limit(1)
         .maybeSingle()
 
       if (tenant) return tenant
     }
 
-    // 5. Fallback via property_users -> properties
+    // 4. Fallback via property_users -> properties -> tenants (1 query)
     if (user.id) {
       const { data: propUser } = await admin
         .from('property_users')
-        .select('property_id, properties(tenant_id)')
+        .select(`property_id, properties(tenant_id, tenants(${TENANT_PROFILE_COLUMNS}))`)
         .eq('user_id', user.id)
         .limit(1)
         .maybeSingle()
 
-      const propTenantId = (propUser as any)?.properties?.tenant_id
-      if (propTenantId) {
+      const propObj = Array.isArray((propUser as any)?.properties)
+        ? (propUser as any).properties[0]
+        : (propUser as any)?.properties
+      const propTenant = Array.isArray(propObj?.tenants)
+        ? propObj.tenants[0]
+        : propObj?.tenants
+
+      if (propTenant) return propTenant
+
+      if (propObj?.tenant_id) {
         const { data: tenant } = await admin
           .from('tenants')
-          .select('*')
-          .eq('id', propTenantId)
+          .select(TENANT_PROFILE_COLUMNS)
+          .eq('id', propObj.tenant_id)
           .maybeSingle()
-
         if (tenant) return tenant
       }
     }
@@ -107,18 +125,25 @@ async function lookupTenantRecord(
 }
 
 /**
- * Server-side tenant profile retrieval for /onboarding and dashboard layout.
+ * Read-only server-side tenant profile retrieval for /onboarding and dashboard layout.
+ * Accepts an optional pre-fetched user to avoid duplicate auth.getUser() round trips.
  */
-export async function getServerTenantProfile(): Promise<TenantProfile | null> {
-  const supabase = await createServerClient()
-  const admin = createAdminClient()
+export async function getServerTenantProfile(
+  existingUser?: AuthUserLike | null
+): Promise<TenantProfile | null> {
+  let user = existingUser ?? null
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  if (!user) {
+    const supabase = await createServerClient()
+    const {
+      data: { user: fetchedUser },
+    } = await supabase.auth.getUser()
+    user = fetchedUser
+  }
 
   if (!user) return null
 
+  const admin = createAdminClient()
   const meta = user.user_metadata || {}
   const tenantRecord = await lookupTenantRecord(admin, user)
 
@@ -136,7 +161,6 @@ export async function getServerTenantProfile(): Promise<TenantProfile | null> {
 
   const rawExpiry =
     tenantRecord?.subscription_expires_at ||
-    tenantRecord?.expiry_date ||
     meta.subscription_expires_at ||
     meta.expiry_date ||
     getYesterdayIso()
@@ -144,37 +168,10 @@ export async function getServerTenantProfile(): Promise<TenantProfile | null> {
   const access = checkTenantAccess({
     is_active: tenantRecord?.is_active ?? meta.is_active,
     status: tenantRecord?.status ?? meta.status,
-    subscription_expires_at: tenantRecord?.subscription_expires_at ?? meta.subscription_expires_at,
-    expiry_date: tenantRecord?.expiry_date ?? meta.expiry_date,
+    subscription_expires_at:
+      tenantRecord?.subscription_expires_at ?? meta.subscription_expires_at,
+    expiry_date: meta.expiry_date,
   })
-
-  // Synchronize and self-heal tenant_users and auth user_metadata if tenant is found
-  if (tenantRecord?.id && user.id) {
-    try {
-      await admin.from('tenant_users').upsert(
-        {
-          tenant_id: tenantRecord.id,
-          user_id: user.id,
-          role: 'hotel_owner',
-          is_active: access.isActive,
-        },
-        { onConflict: 'tenant_id,user_id' }
-      )
-    } catch {}
-
-    try {
-      await admin.auth.admin.updateUserById(user.id, {
-        user_metadata: {
-          ...meta,
-          tenant_id: tenantRecord.id,
-          status: access.status,
-          is_active: access.isActive,
-          subscription_expires_at: access.expiryDate || rawExpiry,
-          expiry_date: access.expiryDate || rawExpiry,
-        },
-      })
-    } catch {}
-  }
 
   return {
     id: tenantRecord?.id,
@@ -277,40 +274,36 @@ export async function signUpTenantAction(payload: SignUpData) {
 
     const userId = authData.user.id
 
-    // 2. Auto-confirm email via admin client so user is not blocked by email verification
-    try {
-      await admin.auth.admin.updateUserById(userId, {
-        email_confirm: true,
-        user_metadata: {
-          username: payload.username,
-          property_name: payload.propertyName,
-          mobile_number: payload.mobileNumber,
-          city: payload.city,
-          address: payload.address,
-          status: 'inactive',
-          is_active: false,
-          expiry_date: yesterdayIso,
-          subscription_expires_at: yesterdayIso,
-        },
-      })
-    } catch {
-      // Continue even if admin update is not permitted
-    }
-
-    // 3. Provision tenant in Supabase Database tables using admin client (bypasses RLS)
-    try {
-      let tenantId: string | undefined
-
-      // Check if tenant was already provisioned by trigger
-      const { data: existingTenant } = await admin
+    // 2. Auto-confirm email & check existing tenant concurrently
+    const [, existingTenantRes] = await Promise.all([
+      admin.auth.admin
+        .updateUserById(userId, {
+          email_confirm: true,
+          user_metadata: {
+            username: payload.username,
+            property_name: payload.propertyName,
+            mobile_number: payload.mobileNumber,
+            city: payload.city,
+            address: payload.address,
+            status: 'inactive',
+            is_active: false,
+            expiry_date: yesterdayIso,
+            subscription_expires_at: yesterdayIso,
+          },
+        })
+        .catch(() => null),
+      admin
         .from('tenants')
         .select('id')
         .eq('email', payload.email)
-        .maybeSingle()
+        .maybeSingle(),
+    ])
 
-      if (existingTenant?.id) {
-        tenantId = existingTenant.id
-      } else {
+    // 3. Provision tenant in Supabase Database tables using admin client (bypasses RLS)
+    try {
+      let tenantId: string | undefined = existingTenantRes?.data?.id
+
+      if (!tenantId) {
         const { data: newTenant } = await admin
           .from('tenants')
           .insert({
@@ -332,23 +325,24 @@ export async function signUpTenantAction(payload: SignUpData) {
       }
 
       if (tenantId) {
-        await admin.from('tenant_users').upsert(
-          {
-            tenant_id: tenantId,
-            user_id: userId,
-            role: 'hotel_owner',
-            is_active: false,
-          },
-          { onConflict: 'tenant_id,user_id' }
-        )
+        const [, existingPropRes] = await Promise.all([
+          admin.from('tenant_users').upsert(
+            {
+              tenant_id: tenantId,
+              user_id: userId,
+              role: 'hotel_owner',
+              is_active: false,
+            },
+            { onConflict: 'tenant_id,user_id' }
+          ),
+          admin
+            .from('properties')
+            .select('id')
+            .eq('tenant_id', tenantId)
+            .maybeSingle(),
+        ])
 
-        const { data: existingProp } = await admin
-          .from('properties')
-          .select('id')
-          .eq('tenant_id', tenantId)
-          .maybeSingle()
-
-        let propId = existingProp?.id
+        let propId = existingPropRes.data?.id
 
         if (!propId) {
           const { data: newProp } = await admin
@@ -419,7 +413,7 @@ export async function signUpTenantAction(payload: SignUpData) {
 
 /**
  * Server Action: Authenticates a tenant using email or username.
- * Sets session cookies and returns access check.
+ * Sets session cookies and synchronizes tenant/property mappings once at sign-in.
  */
 export async function signInTenantAction(identifier: string, password: string) {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -471,14 +465,15 @@ export async function signInTenantAction(identifier: string, password: string) {
     const access = checkTenantAccess({
       is_active: tenantRecord?.is_active ?? meta.is_active,
       status: tenantRecord?.status ?? meta.status,
-      subscription_expires_at: tenantRecord?.subscription_expires_at ?? meta.subscription_expires_at,
-      expiry_date: tenantRecord?.expiry_date ?? meta.expiry_date,
+      subscription_expires_at:
+        tenantRecord?.subscription_expires_at ?? meta.subscription_expires_at,
+      expiry_date: meta.expiry_date,
     })
 
-    // Synchronize tenant_users and auth user_metadata if tenant is found
+    // Synchronize tenant_users, metadata, and property activation concurrently on login
     if (tenantRecord?.id && authData.user.id) {
-      try {
-        await admin.from('tenant_users').upsert(
+      const syncTasks: PromiseLike<any>[] = [
+        admin.from('tenant_users').upsert(
           {
             tenant_id: tenantRecord.id,
             user_id: authData.user.id,
@@ -486,11 +481,8 @@ export async function signInTenantAction(identifier: string, password: string) {
             is_active: access.isActive,
           },
           { onConflict: 'tenant_id,user_id' }
-        )
-      } catch {}
-
-      try {
-        await admin.auth.admin.updateUserById(authData.user.id, {
+        ),
+        admin.auth.admin.updateUserById(authData.user.id, {
           user_metadata: {
             ...meta,
             tenant_id: tenantRecord.id,
@@ -499,22 +491,23 @@ export async function signInTenantAction(identifier: string, password: string) {
             subscription_expires_at: access.expiryDate,
             expiry_date: access.expiryDate,
           },
-        })
-      } catch {}
+        }),
+      ]
 
       if (access.isActive) {
-        try {
-          await admin
+        syncTasks.push(
+          admin
             .from('properties')
             .update({ is_active: true })
-            .eq('tenant_id', tenantRecord.id)
-
-          await admin
+            .eq('tenant_id', tenantRecord.id),
+          admin
             .from('property_users')
             .update({ is_active: true })
             .eq('user_id', authData.user.id)
-        } catch {}
+        )
       }
+
+      await Promise.allSettled(syncTasks)
     }
 
     return {
@@ -524,10 +517,15 @@ export async function signInTenantAction(identifier: string, password: string) {
     }
   } catch (err: any) {
     const errorMsg = err?.message || ''
-    if (errorMsg.includes('fetch failed') || errorMsg.includes('timeout') || errorMsg.includes('ConnectTimeoutError')) {
+    if (
+      errorMsg.includes('fetch failed') ||
+      errorMsg.includes('timeout') ||
+      errorMsg.includes('ConnectTimeoutError')
+    ) {
       return {
         success: false,
-        error: 'Network connection to Supabase timed out. Please check your internet connection and try again.',
+        error:
+          'Network connection to Supabase timed out. Please check your internet connection and try again.',
       }
     }
     return {

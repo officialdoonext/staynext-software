@@ -54,7 +54,7 @@ export function InvoicePrintClient({ invoice }: InvoicePrintClientProps) {
             </Button>
           </Link>
           <div>
-            <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sans">
               Tax Invoice {invoice.invoice_number}
             </h1>
             <p className="text-xs text-gray-500">Official GST Compliance Document</p>
@@ -64,7 +64,7 @@ export function InvoicePrintClient({ invoice }: InvoicePrintClientProps) {
           <Button
             size="sm"
             onClick={handlePrint}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
           >
             <Printer className="h-4 w-4 mr-1.5" />
             Print / Save PDF
@@ -78,7 +78,7 @@ export function InvoicePrintClient({ invoice }: InvoicePrintClientProps) {
         <div className="flex flex-col sm:flex-row justify-between items-start gap-6 border-b border-gray-200 pb-8">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-2xl font-bold tracking-tight text-[#5e2b9d] font-sora">
+              <span className="text-2xl font-bold tracking-tight text-[#1868DB] font-sans">
                 {property.name || 'StayNext Hotel & Suites'}
               </span>
             </div>
@@ -90,14 +90,14 @@ export function InvoicePrintClient({ invoice }: InvoicePrintClientProps) {
             <div className="text-xs text-gray-600 mt-2 space-y-0.5">
               <p>Phone: {property.phone || '+91 40 2345 6789'}</p>
               <p>Email: {property.email || 'billing@staynext.com'}</p>
-              <p className="font-medium text-[#5e2b9d]">
+              <p className="font-medium text-[#1868DB]">
                 GSTIN: {property.tax_id || '36AAACH7409R1ZZ'}
               </p>
             </div>
           </div>
 
           <div className="text-right sm:text-right w-full sm:w-auto">
-            <span className="inline-block px-3 py-1 bg-[#f7f2fd] text-[#5e2b9d] text-xs font-medium uppercase tracking-wider rounded-md border border-[#5e2b9d]/20 mb-2">
+            <span className="inline-block px-3 py-1 bg-[#EFF6FF] text-[#1868DB] text-xs font-medium uppercase tracking-wider rounded-md border border-[#1868DB]/20 mb-2">
               Tax Invoice
             </span>
             <h2 className="text-lg font-mono font-medium text-gray-900">
@@ -213,7 +213,7 @@ export function InvoicePrintClient({ invoice }: InvoicePrintClientProps) {
         <div className="flex flex-col sm:flex-row justify-between items-start gap-6 border-t border-gray-200 pt-6">
           <div className="text-xs text-gray-500 max-w-sm space-y-1">
             <p className="font-semibold text-gray-800">Total in Words (INR):</p>
-            <p className="text-[#5e2b9d] font-medium italic">{amountToWordsIndian(total)}</p>
+            <p className="text-[#1868DB] font-medium italic">{amountToWordsIndian(total)}</p>
             <div className="pt-2 text-xs space-y-0.5">
               <p className="font-medium text-gray-700">Statutory Tax Breakup:</p>
               <p>&bull; Central GST (CGST) @ 6%: {formatCurrency(cgst)}</p>
@@ -239,7 +239,7 @@ export function InvoicePrintClient({ invoice }: InvoicePrintClientProps) {
             </div>
             <div className="flex justify-between text-sm font-medium text-gray-900 border-t border-gray-200 pt-2">
               <span>Total Invoice Amount:</span>
-              <span className="font-mono text-[#5e2b9d] text-base font-bold">
+              <span className="font-mono text-[#1868DB] text-base font-bold">
                 {formatCurrency(total)}
               </span>
             </div>
@@ -247,7 +247,7 @@ export function InvoicePrintClient({ invoice }: InvoicePrintClientProps) {
         </div>
 
         {/* Bank & Instant Settlement UPI Information */}
-        <div className="mt-8 p-4 bg-[#f7f2fd]/50 border border-[#dfcef6] rounded-md grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+        <div className="mt-8 p-4 bg-[#EFF6FF]/50 border border-[#BFDBFE] rounded-md grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
           <div>
             <h4 className="font-semibold text-gray-900 mb-1">Direct Bank Remittance (NEFT / RTGS / IMPS)</h4>
             <p className="text-gray-600">Bank Name: <span className="font-medium text-gray-900">HDFC Bank Ltd</span></p>
@@ -257,7 +257,7 @@ export function InvoicePrintClient({ invoice }: InvoicePrintClientProps) {
           </div>
           <div>
             <h4 className="font-semibold text-gray-900 mb-1">Instant UPI Settlement</h4>
-            <p className="text-gray-600">VPA / UPI ID: <span className="font-mono font-semibold text-[#5e2b9d]">staynext.hotel@icici</span></p>
+            <p className="text-gray-600">VPA / UPI ID: <span className="font-mono font-semibold text-[#1868DB]">staynext.hotel@icici</span></p>
             <p className="text-[11px] text-gray-500 mt-1">Scan from any UPI App (GPay, PhonePe, Paytm) to settle outstanding folio immediately.</p>
           </div>
         </div>

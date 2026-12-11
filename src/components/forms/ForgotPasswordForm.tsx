@@ -56,14 +56,14 @@ export default function ForgotPasswordForm() {
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#5e2b9d] focus:border-[#5e2b9d]"
+          className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#1868DB] focus:border-[#1868DB]"
           placeholder="you@example.com"
         />
       </div>
       <button
         type="submit"
         disabled={loading}
-        className="w-full py-2.5 px-4 bg-[#5e2b9d] hover:bg-[#4d2282] disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-medium rounded-md transition-colors cursor-pointer"
+        className="w-full py-2.5 px-4 bg-[#1868DB] hover:bg-[#1355B5] disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-medium rounded-md transition-colors cursor-pointer"
       >
         {loading ? 'Sending...' : 'Send reset link'}
       </button>

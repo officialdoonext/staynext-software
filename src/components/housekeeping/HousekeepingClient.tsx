@@ -228,7 +228,7 @@ export default function HousekeepingClient({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-gray-200">
         <div>
           <h1 className="text-xl font-medium tracking-tight text-gray-900 flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-[#5e2b9d]" />
+            <Sparkles className="h-5 w-5 text-[#1868DB]" />
             Housekeeping &amp; Turnover Management
           </h1>
           <p className="text-xs text-gray-500 mt-1">
@@ -256,9 +256,9 @@ export default function HousekeepingClient({
             <Button
               size="sm"
               variant="outline"
-              className="border-[#dfcef6] text-[#5e2b9d] hover:bg-[#f7f2fd] text-xs h-9 font-medium rounded-md cursor-pointer"
+              className="border-[#BFDBFE] text-[#1868DB] hover:bg-[#EFF6FF] text-xs h-9 font-medium rounded-md cursor-pointer"
             >
-              <Sparkles className="h-4 w-4 mr-1.5 text-[#5e2b9d]" />
+              <Sparkles className="h-4 w-4 mr-1.5 text-[#1868DB]" />
               Housekeeping Types
             </Button>
           </Link>
@@ -266,7 +266,7 @@ export default function HousekeepingClient({
           <Button
             size="sm"
             onClick={() => setShowAddTask(true)}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 font-medium rounded-md cursor-pointer"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 font-medium rounded-md cursor-pointer"
           >
             <Plus className="h-4 w-4 mr-1.5" />
             Dispatch Cleaning Task
@@ -350,7 +350,7 @@ export default function HousekeepingClient({
           onClick={() => setActiveTab('requests')}
           className={`flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-md cursor-pointer transition-colors ${
             activeTab === 'requests'
-              ? 'bg-[#5e2b9d] text-white shadow-sm'
+              ? 'bg-[#1868DB] text-white shadow-sm'
               : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
           }`}
         >
@@ -359,7 +359,7 @@ export default function HousekeepingClient({
           {pendingTasksCount > 0 && (
             <span
               className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
-                activeTab === 'requests' ? 'bg-white text-[#5e2b9d]' : 'bg-amber-100 text-amber-800'
+                activeTab === 'requests' ? 'bg-white text-[#1868DB]' : 'bg-amber-100 text-amber-800'
               }`}
             >
               {pendingTasksCount}
@@ -372,7 +372,7 @@ export default function HousekeepingClient({
           onClick={() => setActiveTab('rooms')}
           className={`flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-md cursor-pointer transition-colors ${
             activeTab === 'rooms'
-              ? 'bg-[#5e2b9d] text-white shadow-sm'
+              ? 'bg-[#1868DB] text-white shadow-sm'
               : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
           }`}
         >
@@ -380,7 +380,7 @@ export default function HousekeepingClient({
           <span>Room Turnover Matrix</span>
           <span
             className={`px-1.5 py-0.2 rounded-full text-[10px] font-medium ${
-              activeTab === 'rooms' ? 'bg-white text-[#5e2b9d]' : 'bg-gray-100 text-gray-700'
+              activeTab === 'rooms' ? 'bg-white text-[#1868DB]' : 'bg-gray-100 text-gray-700'
             }`}
           >
             {roomList.length} Rooms
@@ -400,7 +400,7 @@ export default function HousekeepingClient({
                 placeholder="Search request type, room number, guest name, or notes..."
                 value={taskSearchTerm}
                 onChange={(e) => setTaskSearchTerm(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -481,7 +481,7 @@ export default function HousekeepingClient({
                           <span className="text-[11px] text-gray-500">{task.floor_name}</span>
 
                           {task.source === 'room_qr' ? (
-                            <Badge className="bg-purple-100 text-[#5e2b9d] border-[#dfcef6] text-[10px] rounded-xs font-medium flex items-center gap-1">
+                            <Badge className="bg-purple-100 text-[#1868DB] border-[#BFDBFE] text-[10px] rounded-xs font-medium flex items-center gap-1">
                               <QrCode className="h-3 w-3" />
                               Room QR Scan
                             </Badge>
@@ -606,7 +606,7 @@ export default function HousekeepingClient({
                 placeholder="Filter room matrix by room number or category..."
                 value={roomSearchTerm}
                 onChange={(e) => setRoomSearchTerm(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -734,7 +734,7 @@ export default function HousekeepingClient({
           <div className="bg-white max-w-lg w-full rounded-md p-5 space-y-4 shadow-xl">
             <div className="flex items-center justify-between pb-2 border-b border-gray-100">
               <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-[#5e2b9d]" />
+                <Sparkles className="h-4 w-4 text-[#1868DB]" />
                 <span className="text-sm font-semibold text-gray-900">
                   Housekeeping Request Details
                 </span>
@@ -761,7 +761,7 @@ export default function HousekeepingClient({
                 <div>
                   <span className="text-[10px] text-gray-400 block uppercase font-medium">Source</span>
                   {selectedTaskDetail.source === 'room_qr' ? (
-                    <Badge className="bg-purple-100 text-[#5e2b9d] border-[#dfcef6] text-[10px] font-medium">
+                    <Badge className="bg-purple-100 text-[#1868DB] border-[#BFDBFE] text-[10px] font-medium">
                       Room QR Scan
                     </Badge>
                   ) : (
@@ -795,7 +795,7 @@ export default function HousekeepingClient({
               {/* Guest Information */}
               {(selectedTaskDetail.guest_name || selectedTaskDetail.guest_phone) && (
                 <div className="p-2.5 bg-purple-50/50 border border-purple-100 rounded-md text-xs">
-                  <span className="text-[10px] font-semibold text-[#5e2b9d] uppercase block mb-1">
+                  <span className="text-[10px] font-semibold text-[#1868DB] uppercase block mb-1">
                     Guest Contact Details:
                   </span>
                   <div className="flex items-center gap-3 text-gray-800">
@@ -946,7 +946,7 @@ export default function HousekeepingClient({
                   onChange={(e) => setNewTaskNotes(e.target.value)}
                   rows={2}
                   placeholder="e.g. Extra pillows, replace bathroom floor mat"
-                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -964,7 +964,7 @@ export default function HousekeepingClient({
                   type="submit"
                   disabled={actionLoading === 'create-task'}
                   size="sm"
-                  className="bg-[#5e2b9d] text-white text-xs h-8 rounded-md cursor-pointer font-medium"
+                  className="bg-[#1868DB] text-white text-xs h-8 rounded-md cursor-pointer font-medium"
                 >
                   Dispatch Task
                 </Button>

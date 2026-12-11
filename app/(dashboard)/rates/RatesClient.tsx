@@ -124,7 +124,7 @@ export function RatesClient({ initialPlans, propertyId }: RatesClientProps) {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-gray-200">
         <div>
-          <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+          <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
             Yield &amp; Rate Management
           </h1>
           <p className="text-xs text-gray-500 mt-1">
@@ -134,20 +134,20 @@ export function RatesClient({ initialPlans, propertyId }: RatesClientProps) {
         <div className="flex items-center gap-2">
           <Link href="/rates/seasonal">
             <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium">
-              <Calendar className="h-4 w-4 mr-1.5 text-[#5e2b9d]" />
+              <Calendar className="h-4 w-4 mr-1.5 text-[#1868DB]" />
               Seasonal Multipliers
             </Button>
           </Link>
           <Link href="/rates/promotions">
             <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium">
-              <Percent className="h-4 w-4 mr-1.5 text-[#5e2b9d]" />
+              <Percent className="h-4 w-4 mr-1.5 text-[#1868DB]" />
               Promotions &amp; Coupons
             </Button>
           </Link>
           <Button
             size="sm"
             onClick={() => setIsAddOpen(true)}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
           >
             <Plus className="h-4 w-4 mr-1.5" />
             Create Rate Plan
@@ -164,17 +164,17 @@ export function RatesClient({ initialPlans, propertyId }: RatesClientProps) {
             placeholder="Search rate plans, codes..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
           />
         </div>
       </div>
 
       {filtered.length === 0 ? (
         <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto my-8 shadow-2xs">
-          <div className="w-12 h-12 bg-[#f7f2fd] text-[#5e2b9d] rounded-md flex items-center justify-center mx-auto mb-4">
+          <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <Tag className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-medium text-gray-900 font-sora">No Rate Plans Defined</h3>
+          <h3 className="text-base font-medium text-gray-900 font-sans">No Rate Plans Defined</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             Configure EP (Room Only), CP (Bed &amp; Breakfast), MAP (Half Board), or AP (Full Board) rate plans.
           </p>
@@ -182,7 +182,7 @@ export function RatesClient({ initialPlans, propertyId }: RatesClientProps) {
             <Button
               size="sm"
               onClick={() => setIsAddOpen(true)}
-              className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white font-medium cursor-pointer rounded-md"
+              className="bg-[#1868DB] hover:bg-[#1355B5] text-white font-medium cursor-pointer rounded-md"
             >
               <Plus className="h-4 w-4 mr-1.5" />
               Create First Rate Plan
@@ -218,7 +218,7 @@ export function RatesClient({ initialPlans, propertyId }: RatesClientProps) {
                   </Button>
                 </div>
 
-                <h3 className="text-base font-medium text-gray-900 mt-2 font-sora">{plan.name}</h3>
+                <h3 className="text-base font-medium text-gray-900 mt-2 font-sans">{plan.name}</h3>
                 <p className="text-xs text-gray-500 mt-1 line-clamp-2">
                   {plan.description || 'Flexible guest booking plan with meal entitlements.'}
                 </p>
@@ -226,7 +226,7 @@ export function RatesClient({ initialPlans, propertyId }: RatesClientProps) {
                 <div className="mt-4 pt-3 border-t border-gray-100 space-y-1.5 text-xs text-gray-600">
                   <div className="flex items-center justify-between">
                     <span className="text-gray-400">Meal Plan:</span>
-                    <strong className="uppercase font-mono text-[#5e2b9d]">
+                    <strong className="uppercase font-mono text-[#1868DB]">
                       {plan.mealPlan === 'ep'
                         ? 'EP (Room Only)'
                         : plan.mealPlan === 'cp'
@@ -263,7 +263,7 @@ export function RatesClient({ initialPlans, propertyId }: RatesClientProps) {
       <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
         <DialogContent className="max-w-md rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Create Rate Plan</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Create Rate Plan</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Define meal plan packaging, cancellation terms, and tariff codes.
             </DialogDescription>
@@ -278,7 +278,7 @@ export function RatesClient({ initialPlans, propertyId }: RatesClientProps) {
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 required
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -290,7 +290,7 @@ export function RatesClient({ initialPlans, propertyId }: RatesClientProps) {
                   placeholder="e.g. BAR-BB"
                   value={form.code}
                   onChange={(e) => setForm({ ...form, code: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -318,7 +318,7 @@ export function RatesClient({ initialPlans, propertyId }: RatesClientProps) {
                 placeholder="e.g. Free cancellation up to 48 hours before check-in"
                 value={form.cancellationPolicy}
                 onChange={(e) => setForm({ ...form, cancellationPolicy: e.target.value })}
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -328,7 +328,7 @@ export function RatesClient({ initialPlans, propertyId }: RatesClientProps) {
                   type="checkbox"
                   checked={form.isRefundable}
                   onChange={(e) => setForm({ ...form, isRefundable: e.target.checked })}
-                  className="rounded text-[#5e2b9d]"
+                  className="rounded text-[#1868DB]"
                 />
                 <span>Refundable Rate Plan</span>
               </label>
@@ -338,7 +338,7 @@ export function RatesClient({ initialPlans, propertyId }: RatesClientProps) {
                   type="checkbox"
                   checked={form.isDefault}
                   onChange={(e) => setForm({ ...form, isDefault: e.target.checked })}
-                  className="rounded text-[#5e2b9d]"
+                  className="rounded text-[#1868DB]"
                 />
                 <span>Set as Default Rate Plan for Reservations</span>
               </label>
@@ -358,7 +358,7 @@ export function RatesClient({ initialPlans, propertyId }: RatesClientProps) {
                 type="submit"
                 disabled={isSubmitting}
                 size="sm"
-                className="text-xs bg-[#5e2b9d] hover:bg-[#4d2282] text-white cursor-pointer rounded-md font-medium"
+                className="text-xs bg-[#1868DB] hover:bg-[#1355B5] text-white cursor-pointer rounded-md font-medium"
               >
                 {isSubmitting ? 'Saving...' : 'Create Plan'}
               </Button>
@@ -371,7 +371,7 @@ export function RatesClient({ initialPlans, propertyId }: RatesClientProps) {
       <Dialog open={!!deleteId} onOpenChange={(open) => !open && setDeleteId(null)}>
         <DialogContent className="max-w-sm rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Delete Rate Plan</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Delete Rate Plan</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Are you sure you want to delete this rate plan? Existing bookings will preserve their contracted price.
             </DialogDescription>

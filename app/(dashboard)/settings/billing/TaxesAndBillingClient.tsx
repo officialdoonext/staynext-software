@@ -127,7 +127,7 @@ export function TaxesAndBillingClient({
   const tenant = property?.tenant
 
   return (
-    <div className="space-y-6 w-full pb-16 font-sora">
+    <div className="space-y-6 w-full pb-16 font-sans">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-gray-200">
         <div className="flex items-center gap-3">
@@ -152,7 +152,7 @@ export function TaxesAndBillingClient({
         <Button
           size="sm"
           onClick={() => setIsAddOpen(true)}
-          className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 font-medium px-4 cursor-pointer rounded-md"
+          className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 font-medium px-4 cursor-pointer rounded-md"
         >
           <Plus className="h-4 w-4 mr-1.5" />
           Add Tax Rate
@@ -161,7 +161,7 @@ export function TaxesAndBillingClient({
 
       {/* SaaS Subscription Card */}
       {tenant && (
-        <Card className="border-[#eee4fa] bg-[#f7f2fd]/30 shadow-2xs rounded-md">
+        <Card className="border-[#DBEAFE] bg-[#EFF6FF]/30 shadow-2xs rounded-md">
           <CardContent className="p-6">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
@@ -183,7 +183,7 @@ export function TaxesAndBillingClient({
                   StayNext Enterprise PMS &bull; {property?.name}
                 </h2>
                 <p className="text-xs text-gray-600 mt-1">
-                  Tenant status: <span className="font-semibold">{tenant.status}</span> &bull; Allowed Properties: <span className="font-semibold text-[#5e2b9d]">{tenant.allowedPropertiesCount}</span> &bull; Cloud Database: Supabase PostgreSQL RLS Isolated
+                  Tenant status: <span className="font-semibold">{tenant.status}</span> &bull; Allowed Properties: <span className="font-semibold text-[#1868DB]">{tenant.allowedPropertiesCount}</span> &bull; Cloud Database: Supabase PostgreSQL RLS Isolated
                 </p>
               </div>
               <div className="text-left sm:text-right">
@@ -202,7 +202,7 @@ export function TaxesAndBillingClient({
         <CardHeader className="border-b border-gray-100 pb-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Receipt className="h-4 w-4 text-[#5e2b9d]" />
+              <Receipt className="h-4 w-4 text-[#1868DB]" />
               <CardTitle className="text-sm font-medium text-gray-900">
                 Hospitality Statutory Tax Schedules
               </CardTitle>
@@ -232,7 +232,7 @@ export function TaxesAndBillingClient({
                   <TableCell className="font-mono text-xs text-gray-500">
                     {t.code || '-'}
                   </TableCell>
-                  <TableCell className="font-mono text-xs font-medium text-[#5e2b9d]">
+                  <TableCell className="font-mono text-xs font-medium text-[#1868DB]">
                     {t.ratePercentage}%
                   </TableCell>
                   <TableCell>
@@ -265,7 +265,7 @@ export function TaxesAndBillingClient({
 
       {/* Add Tax Modal */}
       <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
-        <DialogContent className="sm:max-w-[440px] font-sora rounded-md">
+        <DialogContent className="sm:max-w-[440px] font-sans rounded-md">
           <DialogHeader>
             <DialogTitle className="text-base font-medium text-gray-900">
               Create Statutory Tax Rule
@@ -323,7 +323,7 @@ export function TaxesAndBillingClient({
                 id="isDefaultTax"
                 checked={isDefault}
                 onChange={(e) => setIsDefault(e.target.checked)}
-                className="h-4 w-4 text-[#5e2b9d] rounded border-gray-300 focus:ring-[#5e2b9d] cursor-pointer"
+                className="h-4 w-4 text-[#1868DB] rounded border-gray-300 focus:ring-[#1868DB] cursor-pointer"
               />
               <label htmlFor="isDefaultTax" className="text-xs text-gray-700 cursor-pointer">
                 Set as default tax rate on room reservations
@@ -342,7 +342,7 @@ export function TaxesAndBillingClient({
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs rounded-md font-medium cursor-pointer"
+                className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs rounded-md font-medium cursor-pointer"
               >
                 {isSubmitting ? 'Saving...' : 'Create Tax Rule'}
               </Button>
@@ -353,7 +353,7 @@ export function TaxesAndBillingClient({
 
       {/* Delete Confirmation Modal */}
       <Dialog open={!!deleteTarget} onOpenChange={(open) => !open && setDeleteTarget(null)}>
-        <DialogContent className="sm:max-w-[400px] font-sora rounded-md">
+        <DialogContent className="sm:max-w-[400px] font-sans rounded-md">
           <DialogHeader>
             <DialogTitle className="text-base font-medium text-gray-900">
               Delete Tax Rate

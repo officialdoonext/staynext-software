@@ -159,7 +159,7 @@ export function ExpenseForm({ categories: initialCategories, propertyId }: Expen
             </Button>
           </Link>
           <div>
-            <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sans">
               Record Operational Expense
             </h1>
             <p className="text-xs text-gray-500">
@@ -172,8 +172,8 @@ export function ExpenseForm({ categories: initialCategories, propertyId }: Expen
       <form onSubmit={handleSubmit} className="space-y-6">
         <Card className="border-gray-200 shadow-2xs rounded-md">
           <CardHeader className="pb-3 border-b border-gray-100">
-            <CardTitle className="text-sm font-medium text-gray-900 flex items-center gap-2 font-sora">
-              <Receipt className="h-4 w-4 text-[#5e2b9d]" />
+            <CardTitle className="text-sm font-medium text-gray-900 flex items-center gap-2 font-sans">
+              <Receipt className="h-4 w-4 text-[#1868DB]" />
               Expense Details
             </CardTitle>
           </CardHeader>
@@ -188,7 +188,7 @@ export function ExpenseForm({ categories: initialCategories, propertyId }: Expen
                   placeholder="e.g. Monthly Commercial Laundry Detergent &amp; Fabric Softener"
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   required
                 />
               </div>
@@ -202,7 +202,7 @@ export function ExpenseForm({ categories: initialCategories, propertyId }: Expen
                   <button
                     type="button"
                     onClick={() => setIsAddCategoryOpen(true)}
-                    className="text-[11px] text-[#5e2b9d] hover:underline flex items-center gap-0.5 font-medium cursor-pointer"
+                    className="text-[11px] text-[#1868DB] hover:underline flex items-center gap-0.5 font-medium cursor-pointer"
                   >
                     <Plus className="h-3 w-3" />
                     <span>New Category</span>
@@ -236,7 +236,7 @@ export function ExpenseForm({ categories: initialCategories, propertyId }: Expen
                   min="0.01"
                   value={form.amount}
                   onChange={(e) => setForm({ ...form, amount: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   required
                 />
               </div>
@@ -312,7 +312,7 @@ export function ExpenseForm({ categories: initialCategories, propertyId }: Expen
                   placeholder="https://... or Invoice #BILL-2026-90"
                   value={form.receiptUrl}
                   onChange={(e) => setForm({ ...form, receiptUrl: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
             </div>
@@ -330,7 +330,7 @@ export function ExpenseForm({ categories: initialCategories, propertyId }: Expen
             type="submit"
             disabled={isSubmitting}
             size="sm"
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs font-medium cursor-pointer rounded-md"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs font-medium cursor-pointer rounded-md"
           >
             <Save className="h-4 w-4 mr-1.5" />
             {isSubmitting ? 'Saving Expense...' : 'Save & Record Expense'}
@@ -342,8 +342,8 @@ export function ExpenseForm({ categories: initialCategories, propertyId }: Expen
       <Dialog open={isAddCategoryOpen} onOpenChange={setIsAddCategoryOpen}>
         <DialogContent className="max-w-md rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora flex items-center gap-2">
-              <FolderTree className="h-4 w-4 text-[#5e2b9d]" />
+            <DialogTitle className="text-base font-medium font-sans flex items-center gap-2">
+              <FolderTree className="h-4 w-4 text-[#1868DB]" />
               Create Expense Category
             </DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
@@ -360,7 +360,7 @@ export function ExpenseForm({ categories: initialCategories, propertyId }: Expen
                 value={newCategoryForm.name}
                 onChange={(e) => setNewCategoryForm({ ...newCategoryForm, name: e.target.value })}
                 required
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 autoFocus
               />
             </div>
@@ -373,7 +373,7 @@ export function ExpenseForm({ categories: initialCategories, propertyId }: Expen
                   placeholder="e.g. EXP-HK"
                   value={newCategoryForm.code}
                   onChange={(e) => setNewCategoryForm({ ...newCategoryForm, code: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -385,7 +385,7 @@ export function ExpenseForm({ categories: initialCategories, propertyId }: Expen
                   step="0.01"
                   value={newCategoryForm.budget}
                   onChange={(e) => setNewCategoryForm({ ...newCategoryForm, budget: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
             </div>
@@ -397,7 +397,7 @@ export function ExpenseForm({ categories: initialCategories, propertyId }: Expen
                 rows={2}
                 value={newCategoryForm.description}
                 onChange={(e) => setNewCategoryForm({ ...newCategoryForm, description: e.target.value })}
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -415,7 +415,7 @@ export function ExpenseForm({ categories: initialCategories, propertyId }: Expen
                 type="submit"
                 disabled={isCreatingCategory}
                 size="sm"
-                className="text-xs bg-[#5e2b9d] hover:bg-[#4d2282] text-white cursor-pointer rounded-md font-medium"
+                className="text-xs bg-[#1868DB] hover:bg-[#1355B5] text-white cursor-pointer rounded-md font-medium"
               >
                 {isCreatingCategory ? 'Creating...' : 'Create & Select Category'}
               </Button>

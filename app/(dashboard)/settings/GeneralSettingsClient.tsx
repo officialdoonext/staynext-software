@@ -139,7 +139,7 @@ export function GeneralSettingsClient({ initialProperty, properties = [] }: Gene
   }
 
   return (
-    <div className="space-y-6 w-full pb-16 font-sora">
+    <div className="space-y-6 w-full pb-16 font-sans">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-gray-200">
         <div>
@@ -174,7 +174,7 @@ export function GeneralSettingsClient({ initialProperty, properties = [] }: Gene
               >
                 Tenant: {property.tenant.status.toUpperCase()}
               </Badge>
-              <Badge className="bg-[#5e2b9d] text-white text-[11px] rounded-sm px-2.5 py-0.5">
+              <Badge className="bg-[#1868DB] text-white text-[11px] rounded-sm px-2.5 py-0.5">
                 Plan: {property.tenant.subscriptionPlan.toUpperCase()}
               </Badge>
             </>
@@ -185,17 +185,17 @@ export function GeneralSettingsClient({ initialProperty, properties = [] }: Gene
       {/* Sub-Settings Quick Nav Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Link href="/settings/billing" className="block group">
-          <Card className="border-gray-200 shadow-2xs hover:border-[#5e2b9d] transition-all rounded-md cursor-pointer h-full">
+          <Card className="border-gray-200 shadow-2xs hover:border-[#1868DB] transition-all rounded-md cursor-pointer h-full">
             <CardHeader className="pb-2">
               <div className="flex items-center justify-between">
-                <div className="p-2 bg-[#f7f2fd] text-[#5e2b9d] rounded-md">
+                <div className="p-2 bg-[#EFF6FF] text-[#1868DB] rounded-md">
                   <Receipt className="h-4 w-4" />
                 </div>
                 <Badge variant="outline" className="text-[10px] rounded-sm">
                   SAC 9963
                 </Badge>
               </div>
-              <CardTitle className="text-sm font-medium mt-2 group-hover:text-[#5e2b9d]">
+              <CardTitle className="text-sm font-medium mt-2 group-hover:text-[#1868DB]">
                 Taxes &amp; Statutory Rates
               </CardTitle>
             </CardHeader>
@@ -206,17 +206,17 @@ export function GeneralSettingsClient({ initialProperty, properties = [] }: Gene
         </Link>
 
         <Link href="/settings/integrations" className="block group">
-          <Card className="border-gray-200 shadow-2xs hover:border-[#5e2b9d] transition-all rounded-md cursor-pointer h-full">
+          <Card className="border-gray-200 shadow-2xs hover:border-[#1868DB] transition-all rounded-md cursor-pointer h-full">
             <CardHeader className="pb-2">
               <div className="flex items-center justify-between">
-                <div className="p-2 bg-[#f7f2fd] text-[#5e2b9d] rounded-md">
+                <div className="p-2 bg-[#EFF6FF] text-[#1868DB] rounded-md">
                   <Cpu className="h-4 w-4" />
                 </div>
                 <Badge variant="purple" className="text-[10px] rounded-sm">
                   Active
                 </Badge>
               </div>
-              <CardTitle className="text-sm font-medium mt-2 group-hover:text-[#5e2b9d]">
+              <CardTitle className="text-sm font-medium mt-2 group-hover:text-[#1868DB]">
                 Third-Party Gateways
               </CardTitle>
             </CardHeader>
@@ -227,15 +227,15 @@ export function GeneralSettingsClient({ initialProperty, properties = [] }: Gene
         </Link>
 
         <Link href="/settings/notifications" className="block group">
-          <Card className="border-gray-200 shadow-2xs hover:border-[#5e2b9d] transition-all rounded-md cursor-pointer h-full">
+          <Card className="border-gray-200 shadow-2xs hover:border-[#1868DB] transition-all rounded-md cursor-pointer h-full">
             <CardHeader className="pb-2">
               <div className="flex items-center justify-between">
-                <div className="p-2 bg-[#f7f2fd] text-[#5e2b9d] rounded-md">
+                <div className="p-2 bg-[#EFF6FF] text-[#1868DB] rounded-md">
                   <Bell className="h-4 w-4" />
                 </div>
                 <span className="text-[10px] text-emerald-600 font-medium">Realtime</span>
               </div>
-              <CardTitle className="text-sm font-medium mt-2 group-hover:text-[#5e2b9d]">
+              <CardTitle className="text-sm font-medium mt-2 group-hover:text-[#1868DB]">
                 Notifications &amp; Triggers
               </CardTitle>
             </CardHeader>
@@ -246,17 +246,17 @@ export function GeneralSettingsClient({ initialProperty, properties = [] }: Gene
         </Link>
 
         <Link href="/settings/users" className="block group">
-          <Card className="border-gray-200 shadow-2xs hover:border-[#5e2b9d] transition-all rounded-md cursor-pointer h-full">
+          <Card className="border-gray-200 shadow-2xs hover:border-[#1868DB] transition-all rounded-md cursor-pointer h-full">
             <CardHeader className="pb-2">
               <div className="flex items-center justify-between">
-                <div className="p-2 bg-[#f7f2fd] text-[#5e2b9d] rounded-md">
+                <div className="p-2 bg-[#EFF6FF] text-[#1868DB] rounded-md">
                   <Users className="h-4 w-4" />
                 </div>
                 <Badge variant="outline" className="text-[10px] rounded-sm">
                   RBAC
                 </Badge>
               </div>
-              <CardTitle className="text-sm font-medium mt-2 group-hover:text-[#5e2b9d]">
+              <CardTitle className="text-sm font-medium mt-2 group-hover:text-[#1868DB]">
                 Team Users &amp; Permissions
               </CardTitle>
             </CardHeader>
@@ -272,7 +272,7 @@ export function GeneralSettingsClient({ initialProperty, properties = [] }: Gene
         <Card className="border-gray-200 shadow-2xs rounded-md">
           <CardHeader className="border-b border-gray-100 pb-3">
             <div className="flex items-center gap-2">
-              <Building className="h-4 w-4 text-[#5e2b9d]" />
+              <Building className="h-4 w-4 text-[#1868DB]" />
               <CardTitle className="text-sm font-medium text-gray-900">
                 Property Profile &amp; Legal Entity Information
               </CardTitle>
@@ -402,7 +402,7 @@ export function GeneralSettingsClient({ initialProperty, properties = [] }: Gene
         <Card className="border-gray-200 shadow-2xs rounded-md">
           <CardHeader className="border-b border-gray-100 pb-3">
             <div className="flex items-center gap-2">
-              <Clock className="h-4 w-4 text-[#5e2b9d]" />
+              <Clock className="h-4 w-4 text-[#1868DB]" />
               <CardTitle className="text-sm font-medium text-gray-900">
                 Operating Policies &amp; Localization
               </CardTitle>
@@ -487,7 +487,7 @@ export function GeneralSettingsClient({ initialProperty, properties = [] }: Gene
           <CardHeader className="border-b border-gray-100 pb-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-[#5e2b9d]" />
+                <ShieldCheck className="h-4 w-4 text-[#1868DB]" />
                 <CardTitle className="text-sm font-medium text-gray-900">
                   Indian Statutory &amp; Regulatory Compliance
                 </CardTitle>
@@ -574,7 +574,7 @@ export function GeneralSettingsClient({ initialProperty, properties = [] }: Gene
           <Button
             type="submit"
             disabled={isSaving}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 font-medium px-6 cursor-pointer rounded-md shadow-2xs"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 font-medium px-6 cursor-pointer rounded-md shadow-2xs"
           >
             <Save className="h-4 w-4 mr-1.5" />
             {isSaving ? 'Saving to Supabase...' : 'Save Changes'}

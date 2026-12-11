@@ -97,7 +97,7 @@ export function DepartmentsClient({ initialDepartments, propertyId }: Department
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
               Departments &amp; Functional Divisions
             </h1>
             <p className="text-xs text-gray-500 mt-0.5">
@@ -108,7 +108,7 @@ export function DepartmentsClient({ initialDepartments, propertyId }: Department
         <Button
           size="sm"
           onClick={() => setIsAddOpen(true)}
-          className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
+          className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
         >
           <Plus className="h-4 w-4 mr-1.5" />
           Add Department
@@ -117,10 +117,10 @@ export function DepartmentsClient({ initialDepartments, propertyId }: Department
 
       {departments.length === 0 ? (
         <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto my-8 shadow-2xs">
-          <div className="w-12 h-12 bg-[#f7f2fd] text-[#5e2b9d] rounded-md flex items-center justify-center mx-auto mb-4">
+          <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <FolderTree className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-medium text-gray-900 font-sora">No Departments Configured</h3>
+          <h3 className="text-base font-medium text-gray-900 font-sans">No Departments Configured</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             Set up organizational units like Front Office, Housekeeping, Food &amp; Beverage, and Security.
           </p>
@@ -128,7 +128,7 @@ export function DepartmentsClient({ initialDepartments, propertyId }: Department
             <Button
               size="sm"
               onClick={() => setIsAddOpen(true)}
-              className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white font-medium cursor-pointer rounded-md"
+              className="bg-[#1868DB] hover:bg-[#1355B5] text-white font-medium cursor-pointer rounded-md"
             >
               <Plus className="h-4 w-4 mr-1.5" />
               Add First Department
@@ -145,10 +145,10 @@ export function DepartmentsClient({ initialDepartments, propertyId }: Department
               <div>
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="p-2 bg-[#f7f2fd] text-[#5e2b9d] rounded-md">
+                    <div className="p-2 bg-[#EFF6FF] text-[#1868DB] rounded-md">
                       <FolderTree className="h-4 w-4" />
                     </div>
-                    <h3 className="text-base font-medium text-gray-900 font-sora">{dept.name}</h3>
+                    <h3 className="text-base font-medium text-gray-900 font-sans">{dept.name}</h3>
                   </div>
                   <Button
                     variant="ghost"
@@ -183,7 +183,7 @@ export function DepartmentsClient({ initialDepartments, propertyId }: Department
       <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
         <DialogContent className="max-w-md rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Create Department</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Create Department</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Define operational team unit and supervisory scope.
             </DialogDescription>
@@ -198,7 +198,7 @@ export function DepartmentsClient({ initialDepartments, propertyId }: Department
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 required
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -209,7 +209,7 @@ export function DepartmentsClient({ initialDepartments, propertyId }: Department
                 rows={2}
                 value={form.description}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -227,7 +227,7 @@ export function DepartmentsClient({ initialDepartments, propertyId }: Department
                 type="submit"
                 disabled={isSubmitting}
                 size="sm"
-                className="text-xs bg-[#5e2b9d] hover:bg-[#4d2282] text-white cursor-pointer rounded-md font-medium"
+                className="text-xs bg-[#1868DB] hover:bg-[#1355B5] text-white cursor-pointer rounded-md font-medium"
               >
                 {isSubmitting ? 'Saving...' : 'Create Department'}
               </Button>
@@ -240,7 +240,7 @@ export function DepartmentsClient({ initialDepartments, propertyId }: Department
       <Dialog open={!!deleteId} onOpenChange={(open) => !open && setDeleteId(null)}>
         <DialogContent className="max-w-sm rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Delete Department</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Delete Department</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Are you sure you want to delete this department? Staff members will remain in the employee directory.
             </DialogDescription>

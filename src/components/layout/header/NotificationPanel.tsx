@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect, useRef, useCallback } from 'react'
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import {
   Bell,
   Check,
@@ -64,14 +64,14 @@ export default function NotificationPanel() {
   const knownIdsRef = useRef<Set<string>>(new Set())
   const isFirstLoadRef = useRef(true)
 
-  // 1. Initialize read IDs from localStorage on client
+  // 1. Initialize read IDs from localStorage on client after hydration
   useEffect(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY)
       if (stored) {
         const parsed = JSON.parse(stored)
         if (Array.isArray(parsed)) {
-          setReadIds(new Set(parsed))
+          queueMicrotask(() => setReadIds(new Set(parsed)))
         }
       }
     } catch (e) {
@@ -159,14 +159,23 @@ export default function NotificationPanel() {
     setActiveAlert(null)
   }, [notifications, readIds])
 
-  // 5. Initial fetch and Realtime + Polling subscription
+  // 5. Initial fetch and Realtime + visibility-aware fallback polling
   useEffect(() => {
     loadNotifications(true)
 
-    // Polling fallback every 10 seconds for 100% reliable detection
+    // Visibility-aware 60s fallback poll (Realtime handles instant inserts when active)
     const pollInterval = setInterval(() => {
-      loadNotifications(false)
-    }, 10000)
+      if (typeof document === 'undefined' || !document.hidden) {
+        loadNotifications(false)
+      }
+    }, 60000)
+
+    const handleVisibilityChange = () => {
+      if (typeof document !== 'undefined' && !document.hidden) {
+        loadNotifications(false)
+      }
+    }
+    document.addEventListener('visibilitychange', handleVisibilityChange)
 
     // Supabase Realtime channel subscription
     const supabase = createClient()
@@ -201,18 +210,31 @@ export default function NotificationPanel() {
 
     return () => {
       clearInterval(pollInterval)
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
       supabase.removeChannel(channel)
       window.removeEventListener('new-service-request', handleCustomEvent)
     }
   }, [loadNotifications])
 
-  // Calculate unread counts
-  const unreadNotifications = notifications.filter((n) => !readIds.has(n.id))
-  const unreadCount = unreadNotifications.length
-
-  const foodCount = notifications.filter((n) => n.category === 'food' && !readIds.has(n.id)).length
-  const hkCount = notifications.filter((n) => n.category === 'housekeeping' && !readIds.has(n.id)).length
-  const maintCount = notifications.filter((n) => n.category === 'maintenance' && !readIds.has(n.id)).length
+  // Calculate unread counts once per list/readIds change
+  const { unreadNotifications, unreadCount, foodCount, hkCount, maintCount } = useMemo(() => {
+    const unread = notifications.filter((n) => !readIds.has(n.id))
+    let food = 0
+    let hk = 0
+    let maint = 0
+    for (const n of unread) {
+      if (n.category === 'food') food++
+      else if (n.category === 'housekeeping') hk++
+      else if (n.category === 'maintenance') maint++
+    }
+    return {
+      unreadNotifications: unread,
+      unreadCount: unread.length,
+      foodCount: food,
+      hkCount: hk,
+      maintCount: maint,
+    }
+  }, [notifications, readIds])
 
   // Filter list by active tab
   const filteredList = notifications.filter((item) => {
@@ -226,9 +248,9 @@ export default function NotificationPanel() {
       case 'food':
         return {
           label: 'Food Request',
-          icon: <UtensilsCrossed className="h-4 w-4 text-[#5e2b9d]" />,
-          badgeClass: 'bg-[#f7f2fd] text-[#5e2b9d] border-[#dfcef6]',
-          iconBg: 'bg-[#f7f2fd] border-[#dfcef6]',
+          icon: <UtensilsCrossed className="h-4 w-4 text-[#1868DB]" />,
+          badgeClass: 'bg-[#EFF6FF] text-[#1868DB] border-[#BFDBFE]',
+          iconBg: 'bg-[#EFF6FF] border-[#BFDBFE]',
         }
       case 'housekeeping':
         return {
@@ -275,17 +297,17 @@ export default function NotificationPanel() {
           aria-live="polite"
           className="fixed top-20 right-4 sm:right-6 z-50 max-w-sm sm:max-w-md w-full animate-in slide-in-from-top-4 fade-in-50 duration-300"
         >
-          <div className="bg-white rounded-lg border-2 border-[#5e2b9d]/30 shadow-2xl p-4 overflow-hidden relative backdrop-blur-sm">
+          <div className="bg-white rounded-lg border-2 border-[#1868DB]/30 shadow-2xl p-4 overflow-hidden relative backdrop-blur-sm">
             {/* Top accent line */}
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#5e2b9d] via-[#8c4be0] to-amber-500 animate-pulse" />
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#1868DB] via-[#8c4be0] to-amber-500 animate-pulse" />
 
             <div className="flex items-start justify-between gap-3 pt-1">
               <div className="flex items-center gap-2">
                 <span className="relative flex h-3 w-3">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#5e2b9d] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-[#5e2b9d]" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#1868DB] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-[#1868DB]" />
                 </span>
-                <span className="text-[11px] font-bold tracking-wider uppercase text-[#5e2b9d]">
+                <span className="text-[11px] font-bold tracking-wider uppercase text-[#1868DB]">
                   New Request Alert!
                 </span>
                 <span className="inline-flex items-center gap-1 text-[10px] text-amber-700 bg-amber-100/90 px-1.5 py-0.5 rounded-full font-medium animate-pulse border border-amber-200">
@@ -374,7 +396,7 @@ export default function NotificationPanel() {
               >
                 <Button
                   size="sm"
-                  className="h-7 text-xs px-3 bg-[#5e2b9d] hover:bg-[#4d2282] text-white rounded-md cursor-pointer font-medium"
+                  className="h-7 text-xs px-3 bg-[#1868DB] hover:bg-[#1355B5] text-white rounded-md cursor-pointer font-medium"
                 >
                   View Request
                   <ChevronRight className="h-3 w-3 ml-1" />
@@ -395,14 +417,14 @@ export default function NotificationPanel() {
             className={cn(
               'relative p-2 text-gray-500 hover:text-gray-900 hover:bg-gray-100 rounded-md transition-all focus:outline-none cursor-pointer',
               isOpen && 'bg-gray-100 text-gray-900',
-              hasNewAlertAnimation && 'animate-bounce text-[#5e2b9d]'
+              hasNewAlertAnimation && 'animate-bounce text-[#1868DB]'
             )}
             title="Real-time Service Requests & Notifications"
             aria-label="Service Requests and Notifications"
           >
             <Bell className={cn('h-5 w-5', unreadCount > 0 && 'text-gray-700')} />
             {unreadCount > 0 && (
-              <span className="absolute top-1.5 right-1.5 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-full bg-[#5e2b9d] text-[10px] font-bold text-white shadow-sm ring-2 ring-white leading-none">
+              <span className="absolute top-1.5 right-1.5 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-full bg-[#1868DB] text-[10px] font-bold text-white shadow-sm ring-2 ring-white leading-none">
                 {unreadCount > 99 ? '99+' : unreadCount}
               </span>
             )}
@@ -422,7 +444,7 @@ export default function NotificationPanel() {
                   Service Requests
                 </span>
                 {unreadCount > 0 ? (
-                  <Badge className="bg-[#5e2b9d] text-white text-[10px] px-1.5 py-0 h-4 font-semibold rounded-md">
+                  <Badge className="bg-[#1868DB] text-white text-[10px] px-1.5 py-0 h-4 font-semibold rounded-md">
                     {unreadCount} New
                   </Badge>
                 ) : (
@@ -436,7 +458,7 @@ export default function NotificationPanel() {
                 <button
                   type="button"
                   onClick={handleTestChime}
-                  className="flex items-center gap-1 text-[11px] text-gray-500 hover:text-[#5e2b9d] cursor-pointer transition-colors px-1.5 py-0.5 rounded hover:bg-white"
+                  className="flex items-center gap-1 text-[11px] text-gray-500 hover:text-[#1868DB] cursor-pointer transition-colors px-1.5 py-0.5 rounded hover:bg-white"
                   title="Test Notification Sound & Alert"
                 >
                   <Volume2 className="h-3 w-3" />
@@ -447,7 +469,7 @@ export default function NotificationPanel() {
                   <button
                     type="button"
                     onClick={markAllAsRead}
-                    className="flex items-center gap-1 text-[11px] font-medium text-[#5e2b9d] hover:text-[#4d2282] cursor-pointer transition-colors"
+                    className="flex items-center gap-1 text-[11px] font-medium text-[#1868DB] hover:text-[#1355B5] cursor-pointer transition-colors"
                   >
                     <CheckCheck className="h-3.5 w-3.5" />
                     Mark all read
@@ -464,7 +486,7 @@ export default function NotificationPanel() {
                 className={cn(
                   'px-2.5 py-1 text-[11px] rounded-md font-medium transition-colors cursor-pointer shrink-0',
                   activeTab === 'all'
-                    ? 'bg-[#5e2b9d] text-white shadow-xs'
+                    ? 'bg-[#1868DB] text-white shadow-xs'
                     : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-100'
                 )}
               >
@@ -476,7 +498,7 @@ export default function NotificationPanel() {
                 className={cn(
                   'px-2.5 py-1 text-[11px] rounded-md font-medium transition-colors cursor-pointer shrink-0 flex items-center gap-1',
                   activeTab === 'food'
-                    ? 'bg-[#5e2b9d] text-white shadow-xs'
+                    ? 'bg-[#1868DB] text-white shadow-xs'
                     : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-100'
                 )}
               >
@@ -489,7 +511,7 @@ export default function NotificationPanel() {
                 className={cn(
                   'px-2.5 py-1 text-[11px] rounded-md font-medium transition-colors cursor-pointer shrink-0 flex items-center gap-1',
                   activeTab === 'housekeeping'
-                    ? 'bg-[#5e2b9d] text-white shadow-xs'
+                    ? 'bg-[#1868DB] text-white shadow-xs'
                     : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-100'
                 )}
               >
@@ -502,7 +524,7 @@ export default function NotificationPanel() {
                 className={cn(
                   'px-2.5 py-1 text-[11px] rounded-md font-medium transition-colors cursor-pointer shrink-0 flex items-center gap-1',
                   activeTab === 'maintenance'
-                    ? 'bg-[#5e2b9d] text-white shadow-xs'
+                    ? 'bg-[#1868DB] text-white shadow-xs'
                     : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-100'
                 )}
               >
@@ -536,7 +558,7 @@ export default function NotificationPanel() {
                       'rounded-md p-3 transition-all relative border',
                       /* Unread card: distinct color shade card */
                       !isRead
-                        ? 'bg-[#f8f4fe] border-[#dfcef6] border-l-4 border-l-[#5e2b9d] shadow-2xs hover:bg-[#f3eafd]'
+                        ? 'bg-[#f8f4fe] border-[#BFDBFE] border-l-4 border-l-[#1868DB] shadow-2xs hover:bg-[#f3eafd]'
                         : /* Read card: another color shade card */
                           'bg-white border-gray-200 hover:bg-gray-50/80 text-gray-600'
                     )}
@@ -571,7 +593,7 @@ export default function NotificationPanel() {
                               className={cn(
                                 'text-[10px] font-bold px-1.5 py-0.5 rounded border',
                                 !isRead
-                                  ? 'bg-purple-100/70 text-[#5e2b9d] border-purple-200'
+                                  ? 'bg-purple-100/70 text-[#1868DB] border-purple-200'
                                   : 'bg-gray-100 text-gray-600 border-gray-200'
                               )}
                             >
@@ -580,8 +602,8 @@ export default function NotificationPanel() {
                           )}
 
                           {!isRead ? (
-                            <span className="ml-auto inline-flex items-center gap-1 text-[9px] font-bold text-[#5e2b9d] bg-[#eee4fa] px-1.5 py-0.2 rounded-full uppercase tracking-wider">
-                              <span className="h-1.5 w-1.5 rounded-full bg-[#5e2b9d] animate-pulse" />
+                            <span className="ml-auto inline-flex items-center gap-1 text-[9px] font-bold text-[#1868DB] bg-[#DBEAFE] px-1.5 py-0.2 rounded-full uppercase tracking-wider">
+                              <span className="h-1.5 w-1.5 rounded-full bg-[#1868DB] animate-pulse" />
                               Unread
                             </span>
                           ) : (
@@ -601,7 +623,7 @@ export default function NotificationPanel() {
                         >
                           <p
                             className={cn(
-                              'text-xs font-semibold leading-snug group-hover:text-[#5e2b9d] transition-colors',
+                              'text-xs font-semibold leading-snug group-hover:text-[#1868DB] transition-colors',
                               !isRead ? 'text-gray-900 font-medium' : 'text-gray-700'
                             )}
                           >
@@ -630,7 +652,7 @@ export default function NotificationPanel() {
                                 size="sm"
                                 variant="outline"
                                 onClick={() => markAsRead(item.id)}
-                                className="h-6 text-[10px] px-2 bg-white border-[#dfcef6] text-[#5e2b9d] hover:bg-[#5e2b9d] hover:text-white rounded cursor-pointer font-medium transition-colors"
+                                className="h-6 text-[10px] px-2 bg-white border-[#BFDBFE] text-[#1868DB] hover:bg-[#1868DB] hover:text-white rounded cursor-pointer font-medium transition-colors"
                                 title="Acknowledge and mark as read"
                               >
                                 <Check className="h-3 w-3 mr-0.5" />
@@ -644,7 +666,7 @@ export default function NotificationPanel() {
                                 markAsRead(item.id)
                                 setIsOpen(false)
                               }}
-                              className="inline-flex items-center gap-0.5 text-[10px] font-medium text-[#5e2b9d] hover:underline"
+                              className="inline-flex items-center gap-0.5 text-[10px] font-medium text-[#1868DB] hover:underline"
                             >
                               <span>View</span>
                               <ChevronRight className="h-3 w-3" />
@@ -664,21 +686,21 @@ export default function NotificationPanel() {
             <Link
               href="/restaurant/food-requests"
               onClick={() => setIsOpen(false)}
-              className="text-[11px] text-[#5e2b9d] hover:underline font-medium"
+              className="text-[11px] text-[#1868DB] hover:underline font-medium"
             >
               Food Orders &rarr;
             </Link>
             <Link
               href="/housekeeping"
               onClick={() => setIsOpen(false)}
-              className="text-[11px] text-[#5e2b9d] hover:underline font-medium"
+              className="text-[11px] text-[#1868DB] hover:underline font-medium"
             >
               Housekeeping &rarr;
             </Link>
             <Link
               href="/maintenance"
               onClick={() => setIsOpen(false)}
-              className="text-[11px] text-[#5e2b9d] hover:underline font-medium"
+              className="text-[11px] text-[#1868DB] hover:underline font-medium"
             >
               Maintenance &rarr;
             </Link>

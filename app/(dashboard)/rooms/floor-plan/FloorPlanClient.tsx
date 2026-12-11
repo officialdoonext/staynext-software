@@ -58,7 +58,7 @@ export default function FloorPlanClient({
       case 'available':
         return <span className="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-sm border border-emerald-200">Available</span>
       case 'occupied':
-        return <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#5e2b9d] bg-[#f7f2fd] px-2 py-0.5 rounded-sm border border-[#dfcef6]">Occupied</span>
+        return <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#1868DB] bg-[#EFF6FF] px-2 py-0.5 rounded-sm border border-[#BFDBFE]">Occupied</span>
       case 'reserved':
         return <span className="inline-flex items-center gap-1 text-[10px] font-medium text-sky-700 bg-sky-50 px-2 py-0.5 rounded-sm border border-sky-200">Reserved</span>
       case 'dirty':
@@ -95,7 +95,7 @@ export default function FloorPlanClient({
         </div>
 
         <Link href="/rooms/new">
-          <Button size="sm" className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-8 rounded-md cursor-pointer font-medium">
+          <Button size="sm" className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-8 rounded-md cursor-pointer font-medium">
             <Plus className="h-3.5 w-3.5 mr-1.5" />
             Add Room
           </Button>
@@ -109,7 +109,7 @@ export default function FloorPlanClient({
           onClick={() => setSelectedFloorId('all')}
           className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
             selectedFloorId === 'all'
-              ? 'bg-[#5e2b9d] text-white'
+              ? 'bg-[#1868DB] text-white'
               : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'
           }`}
         >
@@ -126,7 +126,7 @@ export default function FloorPlanClient({
               onClick={() => setSelectedFloorId(f.id)}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                 isSelected
-                  ? 'bg-[#5e2b9d] text-white'
+                  ? 'bg-[#1868DB] text-white'
                   : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'
               }`}
             >
@@ -139,7 +139,7 @@ export default function FloorPlanClient({
       {/* Room Matrix Grid */}
       {displayedRooms.length === 0 ? (
         <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto my-8">
-          <BedDouble className="h-8 w-8 text-[#5e2b9d] mx-auto mb-3" />
+          <BedDouble className="h-8 w-8 text-[#1868DB] mx-auto mb-3" />
           <h3 className="text-sm font-medium text-gray-900">No rooms on this floor</h3>
           <p className="text-xs text-gray-500 mt-1">Assign room units to this floor in room settings.</p>
         </div>
@@ -150,7 +150,7 @@ export default function FloorPlanClient({
               key={room.id}
               className={`border rounded-md shadow-2xs transition-all flex flex-col justify-between ${
                 room.status === 'occupied'
-                  ? 'border-[#dfcef6] bg-[#f7f2fd]/20'
+                  ? 'border-[#BFDBFE] bg-[#EFF6FF]/20'
                   : room.status === 'dirty'
                   ? 'border-amber-200 bg-amber-50/20'
                   : room.status === 'maintenance'

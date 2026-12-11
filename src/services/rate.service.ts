@@ -48,16 +48,19 @@ export interface RatePromotionRecord {
 /**
  * Fetch rate plans for property
  */
-export async function getRatePlans(propertyId: string): Promise<RatePlanRecord[]> {
+export async function getRatePlans(
+  propertyId: string,
+  preloadedAllowedIds?: string[]
+): Promise<RatePlanRecord[]> {
   try {
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
     if (!propertyId || !allowedPropertyIds.includes(propertyId)) return []
 
     const supabase = await createClient()
 
     const { data, error } = await supabase
       .from('rate_plans')
-      .select('*')
+      .select('id, property_id, name, code, description, meal_plan, cancellation_policy, is_refundable, is_default, is_active, created_at')
       .eq('property_id', propertyId)
       .order('name', { ascending: true })
 
@@ -143,16 +146,19 @@ export async function deleteRatePlan(id: string): Promise<{ success: boolean; er
 /**
  * Fetch seasonal rates
  */
-export async function getSeasonalRates(propertyId: string): Promise<SeasonalRateRecord[]> {
+export async function getSeasonalRates(
+  propertyId: string,
+  preloadedAllowedIds?: string[]
+): Promise<SeasonalRateRecord[]> {
   try {
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
     if (!propertyId || !allowedPropertyIds.includes(propertyId)) return []
 
     const supabase = await createClient()
 
     const { data, error } = await supabase
       .from('seasonal_rates')
-      .select('*')
+      .select('id, property_id, name, start_date, end_date, multiplier, is_active, created_at')
       .eq('property_id', propertyId)
       .order('start_date', { ascending: true })
 
@@ -229,16 +235,19 @@ export async function deleteSeasonalRate(id: string): Promise<{ success: boolean
 /**
  * Fetch rate promotions
  */
-export async function getRatePromotions(propertyId: string): Promise<RatePromotionRecord[]> {
+export async function getRatePromotions(
+  propertyId: string,
+  preloadedAllowedIds?: string[]
+): Promise<RatePromotionRecord[]> {
   try {
-    const allowedPropertyIds = await getTenantPropertyIds()
+    const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
     if (!propertyId || !allowedPropertyIds.includes(propertyId)) return []
 
     const supabase = await createClient()
 
     const { data, error } = await supabase
       .from('rate_promotions')
-      .select('*')
+      .select('id, property_id, code, name, discount_type, discount_value, valid_from, valid_until, max_uses, current_uses, is_active, created_at')
       .eq('property_id', propertyId)
       .order('created_at', { ascending: false })
 

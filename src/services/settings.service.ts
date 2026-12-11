@@ -86,10 +86,20 @@ export interface PropertyUserItem {
 /**
  * Fetch Property & Tenant Settings
  */
-export async function getPropertySettings(propId?: string): Promise<PropertySettingsData | null> {
+export async function getPropertySettings(
+  propId?: string,
+  preloadedAllowedIds?: string[]
+): Promise<PropertySettingsData | null> {
   try {
-    const targetPropertyId = await getActiveTenantPropertyId(propId)
+    const targetPropertyId = await getActiveTenantPropertyId(propId, preloadedAllowedIds)
     if (!targetPropertyId) return null
+
+    const propSelect = `
+      id, tenant_id, name, property_type, address, city, state, country,
+      postal_code, phone, email, website, check_in_time, check_out_time,
+      currency, timezone, logo_url, gstin, pan_number, invoice_prefix, receipt_prefix,
+      tenants(id, name, subscription_plan, subscription_status, allowed_properties_count)
+    `
 
     let properties: any[] | null = null
 
@@ -97,11 +107,11 @@ export async function getPropertySettings(propId?: string): Promise<PropertySett
       const supabase = await createClient()
       const res = await supabase
         .from('properties')
-        .select('*, tenants(*)')
+        .select(propSelect)
         .eq('id', targetPropertyId)
         .limit(1)
 
-      if (res.data && res.data.length > 0) {
+      if (!res.error && res.data && res.data.length > 0) {
         properties = res.data
       }
     } catch {}
@@ -110,7 +120,7 @@ export async function getPropertySettings(propId?: string): Promise<PropertySett
       const admin = createAdminClient()
       const adminRes = await admin
         .from('properties')
-        .select('*, tenants(*)')
+        .select(propSelect)
         .eq('id', targetPropertyId)
         .limit(1)
 
@@ -217,7 +227,7 @@ export async function updatePropertySettings(
       payload.settings = updates.settings
     }
 
-    let { error } = await supabase
+    const { error } = await supabase
       .from('properties')
       .update(payload)
       .eq('id', propertyId)
@@ -249,7 +259,7 @@ export async function getTaxRates(propertyId: string): Promise<TaxRateData[]> {
 
     const { data: taxes, error } = await supabase
       .from('tax_rates')
-      .select('*')
+      .select('id, property_id, name, rate_percentage, code, is_default, is_active, created_at')
       .eq('property_id', propertyId)
       .order('rate_percentage', { ascending: true })
 

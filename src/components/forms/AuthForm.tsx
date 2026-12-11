@@ -312,7 +312,7 @@ export default function AuthForm({ initialTab = 'signin' }: AuthFormProps) {
               <Label htmlFor="loginPassword">Password</Label>
               <Link
                 href="/forgot-password"
-                className="text-xs text-[#5e2b9d] hover:text-[#4d2282] font-medium cursor-pointer"
+                className="text-xs text-[#1868DB] hover:text-[#1355B5] font-medium cursor-pointer"
               >
                 Forgot password?
               </Link>
@@ -345,7 +345,7 @@ export default function AuthForm({ initialTab = 'signin' }: AuthFormProps) {
           <Button
             type="submit"
             disabled={loginLoading}
-            className="w-full h-10 bg-[#5e2b9d] hover:bg-[#4d2282] text-white font-medium text-sm shadow-sm transition-all rounded-md cursor-pointer"
+            className="w-full h-10 bg-[#1868DB] hover:bg-[#1355B5] text-white font-medium text-sm shadow-sm transition-all rounded-md cursor-pointer"
           >
             {loginLoading ? (
               <span className="flex items-center gap-2">
@@ -365,7 +365,7 @@ export default function AuthForm({ initialTab = 'signin' }: AuthFormProps) {
             <button
               type="button"
               onClick={() => setActiveTab('signup')}
-              className="text-[#5e2b9d] hover:underline font-medium cursor-pointer"
+              className="text-[#1868DB] hover:underline font-medium cursor-pointer"
             >
               Sign up here
             </button>
@@ -516,7 +516,7 @@ export default function AuthForm({ initialTab = 'signin' }: AuthFormProps) {
               required
               value={signupData.address}
               onChange={handleSignupChange}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#5e2b9d] focus:border-[#5e2b9d] resize-none"
+              className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#1868DB] focus:border-[#1868DB] resize-none"
               placeholder="Full street address, area / landmark"
             />
           </div>
@@ -532,7 +532,7 @@ export default function AuthForm({ initialTab = 'signin' }: AuthFormProps) {
           <Button
             type="submit"
             disabled={signupLoading}
-            className="w-full h-10 bg-[#5e2b9d] hover:bg-[#4d2282] text-white font-medium text-sm shadow-sm transition-all rounded-md cursor-pointer"
+            className="w-full h-10 bg-[#1868DB] hover:bg-[#1355B5] text-white font-medium text-sm shadow-sm transition-all rounded-md cursor-pointer"
           >
             {signupLoading ? (
               <span className="flex items-center gap-2">
@@ -552,7 +552,7 @@ export default function AuthForm({ initialTab = 'signin' }: AuthFormProps) {
             <button
               type="button"
               onClick={() => setActiveTab('signin')}
-              className="text-[#5e2b9d] hover:underline font-medium cursor-pointer"
+              className="text-[#1868DB] hover:underline font-medium cursor-pointer"
             >
               Sign in to your property
             </button>

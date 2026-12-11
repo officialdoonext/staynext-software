@@ -61,7 +61,7 @@ export function ReportsClient({ report, propertyId }: ReportsClientProps) {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-gray-200">
         <div>
-          <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+          <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
             Reports &amp; Business Intelligence
           </h1>
           <p className="text-xs text-gray-500 mt-1">
@@ -72,7 +72,7 @@ export function ReportsClient({ report, propertyId }: ReportsClientProps) {
           <Button
             size="sm"
             onClick={handleExportCSV}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
           >
             <Download className="h-4 w-4 mr-1.5" />
             Export Executive Report
@@ -92,7 +92,7 @@ export function ReportsClient({ report, propertyId }: ReportsClientProps) {
 
         <div className="bg-white p-4 rounded-md border border-gray-200 shadow-2xs">
           <span className="text-xs text-gray-500 font-medium">RevPAR (Yield Performance)</span>
-          <p className="text-2xl font-medium text-[#5e2b9d] mt-2 font-mono">
+          <p className="text-2xl font-medium text-[#1868DB] mt-2 font-mono">
             {formatCurrency(report.revPar)}
           </p>
           <p className="text-[11px] text-emerald-600 mt-0.5">Across sellable inventory</p>
@@ -151,19 +151,19 @@ export function ReportsClient({ report, propertyId }: ReportsClientProps) {
 
       {/* Report Modules Navigation Grid */}
       <div className="pt-2">
-        <h2 className="text-sm font-medium text-gray-700 mb-3 font-sora">
+        <h2 className="text-sm font-medium text-gray-700 mb-3 font-sans">
           Dedicated Audit &amp; Performance Ledgers
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <Link
             href="/reports/occupancy"
-            className="bg-white p-5 rounded-md border border-gray-200 shadow-2xs hover:border-[#5e2b9d] transition-all group flex flex-col justify-between"
+            className="bg-white p-5 rounded-md border border-gray-200 shadow-2xs hover:border-[#1868DB] transition-all group flex flex-col justify-between"
           >
             <div>
-              <div className="w-10 h-10 rounded-md bg-[#f7f2fd] text-[#5e2b9d] flex items-center justify-center mb-3">
+              <div className="w-10 h-10 rounded-md bg-[#EFF6FF] text-[#1868DB] flex items-center justify-center mb-3">
                 <Building className="h-5 w-5" />
               </div>
-              <h3 className="text-sm font-medium text-gray-900 group-hover:text-[#5e2b9d] flex items-center justify-between font-sora">
+              <h3 className="text-sm font-medium text-gray-900 group-hover:text-[#1868DB] flex items-center justify-between font-sans">
                 Occupancy Yield
                 <ArrowUpRight className="h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" />
               </h3>
@@ -171,18 +171,18 @@ export function ReportsClient({ report, propertyId }: ReportsClientProps) {
                 Room type utilization, out-of-order blocks, and sellable inventory turnover.
               </p>
             </div>
-            <span className="text-[11px] font-medium text-[#5e2b9d] mt-4 block">View Breakdown &rarr;</span>
+            <span className="text-[11px] font-medium text-[#1868DB] mt-4 block">View Breakdown &rarr;</span>
           </Link>
 
           <Link
             href="/reports/revenue"
-            className="bg-white p-5 rounded-md border border-gray-200 shadow-2xs hover:border-[#5e2b9d] transition-all group flex flex-col justify-between"
+            className="bg-white p-5 rounded-md border border-gray-200 shadow-2xs hover:border-[#1868DB] transition-all group flex flex-col justify-between"
           >
             <div>
               <div className="w-10 h-10 rounded-md bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
                 <DollarSign className="h-5 w-5" />
               </div>
-              <h3 className="text-sm font-medium text-gray-900 group-hover:text-[#5e2b9d] flex items-center justify-between font-sora">
+              <h3 className="text-sm font-medium text-gray-900 group-hover:text-[#1868DB] flex items-center justify-between font-sans">
                 Revenue Ledger
                 <ArrowUpRight className="h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" />
               </h3>
@@ -190,18 +190,18 @@ export function ReportsClient({ report, propertyId }: ReportsClientProps) {
                 Settled folios, POS incidentals, advance deposits, and payment methods.
               </p>
             </div>
-            <span className="text-[11px] font-medium text-[#5e2b9d] mt-4 block">View Breakdown &rarr;</span>
+            <span className="text-[11px] font-medium text-[#1868DB] mt-4 block">View Breakdown &rarr;</span>
           </Link>
 
           <Link
             href="/reports/financial"
-            className="bg-white p-5 rounded-md border border-gray-200 shadow-2xs hover:border-[#5e2b9d] transition-all group flex flex-col justify-between"
+            className="bg-white p-5 rounded-md border border-gray-200 shadow-2xs hover:border-[#1868DB] transition-all group flex flex-col justify-between"
           >
             <div>
               <div className="w-10 h-10 rounded-md bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
                 <PieChart className="h-5 w-5" />
               </div>
-              <h3 className="text-sm font-medium text-gray-900 group-hover:text-[#5e2b9d] flex items-center justify-between font-sora">
+              <h3 className="text-sm font-medium text-gray-900 group-hover:text-[#1868DB] flex items-center justify-between font-sans">
                 Profit &amp; Loss (P&amp;L)
                 <ArrowUpRight className="h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" />
               </h3>
@@ -209,18 +209,18 @@ export function ReportsClient({ report, propertyId }: ReportsClientProps) {
                 Gross operating profit, department expense allocations, and net margins.
               </p>
             </div>
-            <span className="text-[11px] font-medium text-[#5e2b9d] mt-4 block">View Breakdown &rarr;</span>
+            <span className="text-[11px] font-medium text-[#1868DB] mt-4 block">View Breakdown &rarr;</span>
           </Link>
 
           <Link
             href="/reports/guests"
-            className="bg-white p-5 rounded-md border border-gray-200 shadow-2xs hover:border-[#5e2b9d] transition-all group flex flex-col justify-between"
+            className="bg-white p-5 rounded-md border border-gray-200 shadow-2xs hover:border-[#1868DB] transition-all group flex flex-col justify-between"
           >
             <div>
               <div className="w-10 h-10 rounded-md bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
                 <Users className="h-5 w-5" />
               </div>
-              <h3 className="text-sm font-medium text-gray-900 group-hover:text-[#5e2b9d] flex items-center justify-between font-sora">
+              <h3 className="text-sm font-medium text-gray-900 group-hover:text-[#1868DB] flex items-center justify-between font-sans">
                 Guest Demographics
                 <ArrowUpRight className="h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" />
               </h3>
@@ -228,7 +228,7 @@ export function ReportsClient({ report, propertyId }: ReportsClientProps) {
                 VIP travelers, repeat guest ratios, and average length of stay.
               </p>
             </div>
-            <span className="text-[11px] font-medium text-[#5e2b9d] mt-4 block">View Breakdown &rarr;</span>
+            <span className="text-[11px] font-medium text-[#1868DB] mt-4 block">View Breakdown &rarr;</span>
           </Link>
         </div>
       </div>

@@ -133,7 +133,7 @@ export default function PropertiesListClient({ initialProperties, propertyStats 
             </Button>
           ) : (
             <Link href="/properties/new">
-              <Button className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 font-medium rounded-md cursor-pointer">
+              <Button className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 font-medium rounded-md cursor-pointer">
                 <Plus className="h-4 w-4 mr-1.5" />
                 Add Property
               </Button>
@@ -151,7 +151,7 @@ export default function PropertiesListClient({ initialProperties, propertyStats 
             placeholder="Search by hotel name, address or city..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
           />
         </div>
 
@@ -188,7 +188,7 @@ export default function PropertiesListClient({ initialProperties, propertyStats 
       {/* Empty State */}
       {filtered.length === 0 ? (
         <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto my-8">
-          <div className="w-12 h-12 bg-[#f7f2fd] text-[#5e2b9d] rounded-md flex items-center justify-center mx-auto mb-4">
+          <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <Building2 className="h-6 w-6" />
           </div>
           <h3 className="text-sm font-medium text-gray-900">No properties match your filter</h3>
@@ -197,7 +197,7 @@ export default function PropertiesListClient({ initialProperties, propertyStats 
           </p>
           <div className="mt-5">
             <Link href="/properties/new">
-              <Button size="sm" className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white font-medium text-xs rounded-md cursor-pointer">
+              <Button size="sm" className="bg-[#1868DB] hover:bg-[#1355B5] text-white font-medium text-xs rounded-md cursor-pointer">
                 <Plus className="h-4 w-4 mr-1.5" />
                 Register New Property
               </Button>
@@ -210,12 +210,12 @@ export default function PropertiesListClient({ initialProperties, propertyStats 
           {filtered.map((prop) => (
             <Card
               key={prop.id}
-              className="border-gray-200 rounded-md shadow-2xs hover:border-[#dfcef6] transition-all flex flex-col justify-between"
+              className="border-gray-200 rounded-md shadow-2xs hover:border-[#BFDBFE] transition-all flex flex-col justify-between"
             >
               <CardHeader className="pb-3 border-b border-gray-100">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <div className="p-2 bg-[#f7f2fd] rounded-md text-[#5e2b9d]">
+                    <div className="p-2 bg-[#EFF6FF] rounded-md text-[#1868DB]">
                       <Building2 className="h-5 w-5" />
                     </div>
                     <div>
@@ -266,7 +266,7 @@ export default function PropertiesListClient({ initialProperties, propertyStats 
                 {/* Room stats banner */}
                 <div className="grid grid-cols-2 gap-2 bg-gray-50 p-2.5 rounded-md border border-gray-100 text-xs">
                   <div className="flex items-center gap-2">
-                    <BedDouble className="h-4 w-4 text-[#5e2b9d]" />
+                    <BedDouble className="h-4 w-4 text-[#1868DB]" />
                     <div>
                       <div className="text-[10px] text-gray-400">Total Rooms</div>
                       <div className="font-medium text-gray-900">{prop.total_rooms || 0} Rooms</div>
@@ -291,7 +291,7 @@ export default function PropertiesListClient({ initialProperties, propertyStats 
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="h-7 px-2 text-xs text-gray-600 hover:text-[#5e2b9d] rounded-md cursor-pointer"
+                        className="h-7 px-2 text-xs text-gray-600 hover:text-[#1868DB] rounded-md cursor-pointer"
                       >
                         <Eye className="h-3.5 w-3.5 mr-1" />
                         Details
@@ -301,7 +301,7 @@ export default function PropertiesListClient({ initialProperties, propertyStats 
                       <Button
                         variant="outline"
                         size="sm"
-                        className="h-7 px-2 text-xs text-[#5e2b9d] hover:bg-[#f7f2fd] rounded-md cursor-pointer border-[#dfcef6]"
+                        className="h-7 px-2 text-xs text-[#1868DB] hover:bg-[#EFF6FF] rounded-md cursor-pointer border-[#BFDBFE]"
                       >
                         <Edit className="h-3.5 w-3.5 mr-1" />
                         Edit

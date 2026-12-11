@@ -71,7 +71,7 @@ export default function ComplianceAuditLogsClient({ initialLogs }: ComplianceAud
           </Link>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sora">
+              <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sans">
                 DPDP Act 2023 / 2025 Privacy &amp; Access Audit Logs
               </h1>
               <Badge variant="outline" className="text-[10px] bg-emerald-50 text-emerald-700 border-emerald-200">
@@ -116,7 +116,7 @@ export default function ComplianceAuditLogsClient({ initialLogs }: ComplianceAud
             placeholder="Search action type, staff user, resource ID, IP..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
           />
         </div>
         <div className="text-xs text-gray-500">

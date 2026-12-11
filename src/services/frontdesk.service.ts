@@ -111,8 +111,11 @@ function parseCheckOutDateTime(dateStr: string, timeStr?: string): Date {
  * Fetch the complete, real-time Front Desk Room Matrix grouped by Room Types.
  * Accurately determines whether a room is occupied based on live timestamps.
  */
-export async function getFrontDeskRoomMatrix(propertyId: string): Promise<FrontDeskMatrixResult> {
-  const allowedPropertyIds = await getTenantPropertyIds()
+export async function getFrontDeskRoomMatrix(
+  propertyId: string,
+  preloadedAllowedIds?: string[]
+): Promise<FrontDeskMatrixResult> {
+  const allowedPropertyIds = preloadedAllowedIds ?? (await getTenantPropertyIds())
   if (allowedPropertyIds.length === 0) {
     return {
       groups: [],
@@ -136,55 +139,54 @@ export async function getFrontDeskRoomMatrix(propertyId: string): Promise<FrontD
   const now = new Date()
   const today = now.toISOString().split('T')[0]
 
-  // 1. Fetch Room Types
-  const { data: roomTypesData } = await supabase
-    .from('room_types')
-    .select('id, name, base_rate, max_occupancy, bed_type')
-    .eq('property_id', targetPropertyId)
-    .order('name', { ascending: true })
-
-  // 2. Fetch Rooms with relations
-  const { data: roomsData } = await supabase
-    .from('rooms')
-    .select(`
-      id,
-      property_id,
-      room_number,
-      floor_id,
-      building_id,
-      room_type_id,
-      status,
-      is_smoking,
-      is_active,
-      notes,
-      floor:floors(id, name, floor_number),
-      building:buildings(id, name),
-      room_type:room_types(id, name, base_rate, max_occupancy, bed_type),
-      qr_code:room_qr_codes(token_hash)
-    `)
-    .eq('property_id', targetPropertyId)
-    .order('room_number', { ascending: true })
-
-  // 3. Fetch all active reservations (checked_in or confirmed)
-  const { data: reservationsData } = await supabase
-    .from('reservations')
-    .select(`
-      id,
-      reservation_number,
-      status,
-      check_in_date,
-      check_in_time,
-      check_out_date,
-      check_out_time,
-      total_amount,
-      paid_amount,
-      num_adults,
-      num_children,
-      guest:guests(id, first_name, last_name, phone, email),
-      rooms:reservation_rooms(room_id, is_active)
-    `)
-    .eq('property_id', targetPropertyId)
-    .in('status', ['checked_in', 'confirmed'])
+  // Fetch Room Types, Rooms, and Active Reservations concurrently
+  const [{ data: roomTypesData }, { data: roomsData }, { data: reservationsData }] =
+    await Promise.all([
+      supabase
+        .from('room_types')
+        .select('id, name, base_rate, max_occupancy, bed_type')
+        .eq('property_id', targetPropertyId)
+        .order('name', { ascending: true }),
+      supabase
+        .from('rooms')
+        .select(`
+          id,
+          property_id,
+          room_number,
+          floor_id,
+          building_id,
+          room_type_id,
+          status,
+          is_smoking,
+          is_active,
+          notes,
+          floor:floors(id, name, floor_number),
+          building:buildings(id, name),
+          room_type:room_types(id, name, base_rate, max_occupancy, bed_type),
+          qr_code:room_qr_codes(token_hash)
+        `)
+        .eq('property_id', targetPropertyId)
+        .order('room_number', { ascending: true }),
+      supabase
+        .from('reservations')
+        .select(`
+          id,
+          reservation_number,
+          status,
+          check_in_date,
+          check_in_time,
+          check_out_date,
+          check_out_time,
+          total_amount,
+          paid_amount,
+          num_adults,
+          num_children,
+          guest:guests(id, first_name, last_name, phone, email),
+          rooms:reservation_rooms(room_id, is_active)
+        `)
+        .eq('property_id', targetPropertyId)
+        .in('status', ['checked_in', 'confirmed']),
+    ])
 
   // Map reservations by room_id
   const checkedInByRoom = new Map<string, any>()
@@ -447,11 +449,17 @@ export async function updateFrontDeskRoomStatus(
   newStatus: 'available' | 'dirty' | 'cleaning' | 'maintenance'
 ): Promise<{ success: boolean; error?: string }> {
   try {
+    const allowedPropertyIds = await getTenantPropertyIds()
+    if (allowedPropertyIds.length === 0) {
+      return { success: false, error: 'Unauthorized property access' }
+    }
+
     const supabase = await createClient()
     const { error } = await supabase
       .from('rooms')
       .update({ status: newStatus, updated_at: new Date().toISOString() })
       .eq('id', roomId)
+      .in('property_id', allowedPropertyIds)
 
     if (error) throw error
 

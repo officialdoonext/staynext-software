@@ -272,10 +272,10 @@ export function SearchableSelect({
         aria-expanded={isOpen}
         className={cn(
           "flex h-9 w-full items-center justify-between gap-2 rounded-md border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-900 shadow-xs transition-colors",
-          "hover:border-gray-400 focus:outline-none focus:ring-1 focus:ring-[#5e2b9d] focus:border-[#5e2b9d]",
+          "hover:border-gray-400 focus:outline-none focus:ring-1 focus:ring-[#1868DB] focus:border-[#1868DB]",
           disabled && "cursor-not-allowed opacity-50 bg-gray-50",
           !disabled && "cursor-pointer",
-          isOpen && "border-[#5e2b9d] ring-1 ring-[#5e2b9d]",
+          isOpen && "border-[#1868DB] ring-1 ring-[#1868DB]",
           triggerClassName
         )}
       >
@@ -286,7 +286,7 @@ export function SearchableSelect({
               {selectedOption.icon && <span className="shrink-0">{selectedOption.icon}</span>}
               <span>{selectedOption.label}</span>
               {selectedOption.badge && (
-                <span className="text-[10px] bg-purple-50 text-[#5e2b9d] px-1.5 py-0.5 rounded font-normal">
+                <span className="text-[10px] bg-purple-50 text-[#1868DB] px-1.5 py-0.5 rounded font-normal">
                   {selectedOption.badge}
                 </span>
               )}
@@ -311,7 +311,7 @@ export function SearchableSelect({
           <ChevronDown
             className={cn(
               "h-3.5 w-3.5 text-gray-400 transition-transform duration-200",
-              isOpen && "rotate-180 text-[#5e2b9d]"
+              isOpen && "rotate-180 text-[#1868DB]"
             )}
           />
         </div>
@@ -338,7 +338,7 @@ export function SearchableSelect({
                   setHighlightedIndex(0)
                 }}
                 placeholder={searchPlaceholder}
-                className="w-full pl-8 pr-7 py-1.5 text-xs rounded-md border border-gray-200 focus:outline-none focus:border-[#5e2b9d] focus:ring-1 focus:ring-[#5e2b9d] placeholder:text-gray-400"
+                className="w-full pl-8 pr-7 py-1.5 text-xs rounded-md border border-gray-200 focus:outline-none focus:border-[#1868DB] focus:ring-1 focus:ring-[#1868DB] placeholder:text-gray-400"
               />
               {searchQuery && (
                 <button
@@ -376,9 +376,9 @@ export function SearchableSelect({
                     handleSelect(val)
                   }
                 }}
-                className="flex items-center gap-2 px-2.5 py-2 text-xs font-semibold text-[#5e2b9d] bg-[#f7f2fd] hover:bg-[#eee4fa] rounded-md transition-colors cursor-pointer border border-[#dfcef6] mb-1 select-none"
+                className="flex items-center gap-2 px-2.5 py-2 text-xs font-semibold text-[#1868DB] bg-[#EFF6FF] hover:bg-[#DBEAFE] rounded-md transition-colors cursor-pointer border border-[#BFDBFE] mb-1 select-none"
               >
-                <Plus className="h-3.5 w-3.5 text-[#5e2b9d] shrink-0" />
+                <Plus className="h-3.5 w-3.5 text-[#1868DB] shrink-0" />
                 <span className="truncate">Add &quot;{searchQuery.trim()}&quot;</span>
               </div>
             )}
@@ -399,7 +399,7 @@ export function SearchableSelect({
                       "relative flex items-center justify-between px-2.5 py-2 rounded-md transition-colors cursor-pointer select-none",
                       opt.disabled && "cursor-not-allowed opacity-40 bg-gray-50",
                       isSelected
-                        ? "bg-[#f7f2fd] text-[#5e2b9d] font-semibold"
+                        ? "bg-[#EFF6FF] text-[#1868DB] font-semibold"
                         : isHighlighted
                         ? "bg-gray-100 text-gray-900"
                         : "text-gray-700 hover:bg-gray-50"
@@ -424,7 +424,7 @@ export function SearchableSelect({
                         </span>
                       )}
                       {isSelected && (
-                        <Check className="h-3.5 w-3.5 text-[#5e2b9d] shrink-0" />
+                        <Check className="h-3.5 w-3.5 text-[#1868DB] shrink-0" />
                       )}
                     </div>
                   </div>
@@ -475,7 +475,7 @@ export function SearchableSelect({
                     }
                   }
                 }}
-                className="w-full flex items-center justify-center gap-1.5 py-1.5 px-2 text-xs font-medium text-[#5e2b9d] hover:bg-[#f7f2fd] rounded-md transition-colors cursor-pointer border border-dashed border-[#dfcef6]"
+                className="w-full flex items-center justify-center gap-1.5 py-1.5 px-2 text-xs font-medium text-[#1868DB] hover:bg-[#EFF6FF] rounded-md transition-colors cursor-pointer border border-dashed border-[#BFDBFE]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>{addNewLabel ? (addNewLabel.startsWith('+') ? addNewLabel : `+ ${addNewLabel}`) : '+ Add New Option'}</span>
@@ -491,7 +491,7 @@ export function SearchableSelect({
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="text-[#5e2b9d] hover:underline"
+                  className="text-[#1868DB] hover:underline"
                 >
                   Clear search
                 </button>

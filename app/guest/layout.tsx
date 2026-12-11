@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function GuestLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-[#fbf9fe] text-gray-900 font-sans antialiased selection:bg-[#5e2b9d] selection:text-white pb-16">
+    <div className="min-h-screen bg-[#fbf9fe] text-gray-900 font-sans antialiased selection:bg-[#1868DB] selection:text-white pb-16">
       {children}
     </div>
   )

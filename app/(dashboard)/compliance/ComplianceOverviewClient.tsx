@@ -42,7 +42,7 @@ export default function ComplianceOverviewClient({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-gray-200">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sans">
               Indian Hospitality Regulatory &amp; Statutory Compliance
             </h1>
             <Badge variant="outline" className="text-[10px] bg-purple-50 text-purple-700 border-purple-200">
@@ -63,7 +63,7 @@ export default function ComplianceOverviewClient({
             <Button
               variant="outline"
               size="sm"
-              className="text-xs h-9 cursor-pointer rounded-md border-[#dfcef6] text-[#5e2b9d] hover:bg-[#f7f2fd]"
+              className="text-xs h-9 cursor-pointer rounded-md border-[#BFDBFE] text-[#1868DB] hover:bg-[#EFF6FF]"
             >
               <ExternalLink className="h-3.5 w-3.5 mr-1.5" />
               Official FRRO Portal
@@ -72,7 +72,7 @@ export default function ComplianceOverviewClient({
           <Link href="/compliance/form-iii">
             <Button
               size="sm"
-              className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
+              className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
             >
               <FileText className="h-3.5 w-3.5 mr-1.5" />
               File Form III Report
@@ -109,7 +109,7 @@ export default function ComplianceOverviewClient({
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <Card className="border-gray-200 rounded-md shadow-2xs">
           <CardContent className="p-4">
-            <div className="flex items-center gap-2 text-[#5e2b9d]">
+            <div className="flex items-center gap-2 text-[#1868DB]">
               <Users className="h-4 w-4" />
               <span className="text-xs font-medium text-gray-600">Foreign Guests</span>
             </div>
@@ -142,7 +142,7 @@ export default function ComplianceOverviewClient({
 
         <Card className="border-gray-200 rounded-md shadow-2xs">
           <CardContent className="p-4">
-            <div className="flex items-center gap-2 text-[#5e2b9d]">
+            <div className="flex items-center gap-2 text-[#1868DB]">
               <Building className="h-4 w-4" />
               <span className="text-xs font-medium text-gray-600">Property Licenses</span>
             </div>
@@ -154,7 +154,7 @@ export default function ComplianceOverviewClient({
 
       {/* Statutory Modules Navigation Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <Card className="border-gray-200 rounded-md shadow-2xs hover:border-[#dfcef6] transition-all">
+        <Card className="border-gray-200 rounded-md shadow-2xs hover:border-[#BFDBFE] transition-all">
           <CardHeader className="pb-3 border-b border-gray-100">
             <CardTitle className="text-sm font-semibold text-gray-900 flex items-center justify-between">
               <span>Foreign Guest Register (Rule 17)</span>
@@ -168,7 +168,7 @@ export default function ComplianceOverviewClient({
             <div className="pt-2 border-t border-gray-100 flex items-center justify-between">
               <span className="text-[11px] text-gray-400">{foreignGuests.length} Active Records</span>
               <Link href="/compliance/foreign-guests">
-                <Button variant="ghost" size="sm" className="h-7 text-xs text-[#5e2b9d] hover:bg-[#f7f2fd] p-0 font-medium">
+                <Button variant="ghost" size="sm" className="h-7 text-xs text-[#1868DB] hover:bg-[#EFF6FF] p-0 font-medium">
                   View Register &rarr;
                 </Button>
               </Link>
@@ -176,7 +176,7 @@ export default function ComplianceOverviewClient({
           </CardContent>
         </Card>
 
-        <Card className="border-gray-200 rounded-md shadow-2xs hover:border-[#dfcef6] transition-all">
+        <Card className="border-gray-200 rounded-md shadow-2xs hover:border-[#BFDBFE] transition-all">
           <CardHeader className="pb-3 border-b border-gray-100">
             <CardTitle className="text-sm font-semibold text-gray-900 flex items-center justify-between">
               <span>Form III 24h Filing Console</span>
@@ -192,7 +192,7 @@ export default function ComplianceOverviewClient({
             <div className="pt-2 border-t border-gray-100 flex items-center justify-between">
               <span className="text-[11px] text-amber-700 font-medium">{pendingFormIII.length} Pending Actions</span>
               <Link href="/compliance/form-iii">
-                <Button variant="ghost" size="sm" className="h-7 text-xs text-[#5e2b9d] hover:bg-[#f7f2fd] p-0 font-medium">
+                <Button variant="ghost" size="sm" className="h-7 text-xs text-[#1868DB] hover:bg-[#EFF6FF] p-0 font-medium">
                   Open Filing Wizard &rarr;
                 </Button>
               </Link>
@@ -200,7 +200,7 @@ export default function ComplianceOverviewClient({
           </CardContent>
         </Card>
 
-        <Card className="border-gray-200 rounded-md shadow-2xs hover:border-[#dfcef6] transition-all">
+        <Card className="border-gray-200 rounded-md shadow-2xs hover:border-[#BFDBFE] transition-all">
           <CardHeader className="pb-3 border-b border-gray-100">
             <CardTitle className="text-sm font-semibold text-gray-900 flex items-center justify-between">
               <span>Local Police Guest Register</span>
@@ -216,7 +216,7 @@ export default function ComplianceOverviewClient({
             <div className="pt-2 border-t border-gray-100 flex items-center justify-between">
               <span className="text-[11px] text-gray-400">Printable A4 Logbook</span>
               <Link href="/compliance/guest-register">
-                <Button variant="ghost" size="sm" className="h-7 text-xs text-[#5e2b9d] hover:bg-[#f7f2fd] p-0 font-medium">
+                <Button variant="ghost" size="sm" className="h-7 text-xs text-[#1868DB] hover:bg-[#EFF6FF] p-0 font-medium">
                   Open Police Register &rarr;
                 </Button>
               </Link>
@@ -224,7 +224,7 @@ export default function ComplianceOverviewClient({
           </CardContent>
         </Card>
 
-        <Card className="border-gray-200 rounded-md shadow-2xs hover:border-[#dfcef6] transition-all">
+        <Card className="border-gray-200 rounded-md shadow-2xs hover:border-[#BFDBFE] transition-all">
           <CardHeader className="pb-3 border-b border-gray-100">
             <CardTitle className="text-sm font-semibold text-gray-900 flex items-center justify-between">
               <span>Property Licenses &amp; Permits</span>
@@ -240,7 +240,7 @@ export default function ComplianceOverviewClient({
             <div className="pt-2 border-t border-gray-100 flex items-center justify-between">
               <span className="text-[11px] text-gray-400">Expiry Alert Engine</span>
               <Link href="/compliance/licences">
-                <Button variant="ghost" size="sm" className="h-7 text-xs text-[#5e2b9d] hover:bg-[#f7f2fd] p-0 font-medium">
+                <Button variant="ghost" size="sm" className="h-7 text-xs text-[#1868DB] hover:bg-[#EFF6FF] p-0 font-medium">
                   Manage Licenses &rarr;
                 </Button>
               </Link>
@@ -248,7 +248,7 @@ export default function ComplianceOverviewClient({
           </CardContent>
         </Card>
 
-        <Card className="border-gray-200 rounded-md shadow-2xs hover:border-[#dfcef6] transition-all">
+        <Card className="border-gray-200 rounded-md shadow-2xs hover:border-[#BFDBFE] transition-all">
           <CardHeader className="pb-3 border-b border-gray-100">
             <CardTitle className="text-sm font-semibold text-gray-900 flex items-center justify-between">
               <span>DPDP Act 2023 / 2025 Audit Logs</span>
@@ -264,7 +264,7 @@ export default function ComplianceOverviewClient({
             <div className="pt-2 border-t border-gray-100 flex items-center justify-between">
               <span className="text-[11px] text-emerald-700 font-medium">Consents Verified</span>
               <Link href="/compliance/audit-logs">
-                <Button variant="ghost" size="sm" className="h-7 text-xs text-[#5e2b9d] hover:bg-[#f7f2fd] p-0 font-medium">
+                <Button variant="ghost" size="sm" className="h-7 text-xs text-[#1868DB] hover:bg-[#EFF6FF] p-0 font-medium">
                   View Audit Logs &rarr;
                 </Button>
               </Link>

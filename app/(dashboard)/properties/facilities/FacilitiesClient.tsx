@@ -77,14 +77,14 @@ export default function FacilitiesClient({
             onClick={() => handleToggle(fac.id, !!fac.is_available)}
             className={`border rounded-md cursor-pointer transition-all ${
               fac.is_available
-                ? 'border-[#dfcef6] bg-[#f7f2fd]/40 shadow-xs'
+                ? 'border-[#BFDBFE] bg-[#EFF6FF]/40 shadow-xs'
                 : 'border-gray-200 opacity-60 hover:opacity-100'
             }`}
           >
             <CardContent className="p-4 flex items-start justify-between gap-3">
               <div className="space-y-1">
                 <div className="text-xs font-medium text-gray-900 flex items-center gap-1.5">
-                  <Sparkles className="h-3.5 w-3.5 text-[#5e2b9d]" />
+                  <Sparkles className="h-3.5 w-3.5 text-[#1868DB]" />
                   {fac.name}
                 </div>
                 {fac.description && (

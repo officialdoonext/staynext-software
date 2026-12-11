@@ -17,6 +17,11 @@ export function initDnsResolution() {
       dns.setDefaultResultOrder('ipv4first')
     }
 
+    // In Vercel/cloud runtimes, native platform DNS is already optimal; skip external UDP override
+    if (process.env.VERCEL || process.env.NODE_ENV === 'production') {
+      return
+    }
+
     const resolver = new dns.Resolver()
     resolver.setServers(['8.8.8.8', '1.1.1.1'])
 

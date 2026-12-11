@@ -1,4 +1,5 @@
 import React from 'react'
+import { resolveAuthContext } from '@/services/tenant.service'
 import { getPropertySettings } from '@/services/settings.service'
 import { getWhatsAppConfig, getImageKitConfig } from '@/services/integration-settings.service'
 import { IntegrationsClient } from './IntegrationsClient'
@@ -7,10 +8,11 @@ export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Third-Party Integrations | StayNext' }
 
 export default async function IntegrationsSettingsPage() {
-  const property = await getPropertySettings()
-  const propertyId = property?.id || ''
+  const ctx = await resolveAuthContext()
+  const propertyId = ctx?.activePropertyId || ''
 
-  const [whatsAppConfig, imageKitConfig] = await Promise.all([
+  const [property, whatsAppConfig, imageKitConfig] = await Promise.all([
+    propertyId ? getPropertySettings(propertyId, ctx?.allowedPropertyIds) : Promise.resolve(null),
     propertyId ? getWhatsAppConfig(propertyId) : Promise.resolve({
       accessToken: '',
       phoneNumberId: '',
@@ -25,9 +27,11 @@ export default async function IntegrationsSettingsPage() {
     }),
   ])
 
+  const effectivePropertyId = property?.id || propertyId
+
   return (
     <IntegrationsClient
-      propertyId={propertyId}
+      propertyId={effectivePropertyId}
       initialWhatsAppConfig={whatsAppConfig}
       initialImageKitConfig={imageKitConfig}
     />

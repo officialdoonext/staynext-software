@@ -152,7 +152,7 @@ export default function OnboardingClient({
         <div className="px-6 py-4 border-b border-gray-100 bg-gray-50/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <h3 className="text-sm font-medium text-gray-900 flex items-center gap-2">
-              <Building2 className="h-4 w-4 text-[#5e2b9d]" />
+              <Building2 className="h-4 w-4 text-[#1868DB]" />
               Registered Property Details
             </h3>
             <p className="text-xs text-gray-500 font-normal">
@@ -186,7 +186,7 @@ export default function OnboardingClient({
         <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Property Name */}
           <div className="flex items-start gap-3 p-3.5 rounded-md bg-gray-50 border border-gray-100">
-            <div className="p-2 bg-[#f7f2fd] text-[#5e2b9d] rounded-md shrink-0">
+            <div className="p-2 bg-[#EFF6FF] text-[#1868DB] rounded-md shrink-0">
               <Building2 className="h-4 w-4" />
             </div>
             <div className="min-w-0">
@@ -208,7 +208,7 @@ export default function OnboardingClient({
 
           {/* Username */}
           <div className="flex items-start gap-3 p-3.5 rounded-md bg-gray-50 border border-gray-100">
-            <div className="p-2 bg-[#f7f2fd] text-[#5e2b9d] rounded-md shrink-0">
+            <div className="p-2 bg-[#EFF6FF] text-[#1868DB] rounded-md shrink-0">
               <User className="h-4 w-4" />
             </div>
             <div className="min-w-0">

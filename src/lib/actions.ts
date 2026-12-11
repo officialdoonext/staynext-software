@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { generateReservationNumber } from '@/lib/utils'
-import { getAuthenticatedTenantId, verifyPropertyOwnership } from '@/services/tenant.service'
+import { resolveAuthContext } from '@/services/tenant.service'
 
 export interface ActionResponse<T = any> {
   success: boolean
@@ -39,17 +39,15 @@ export async function createReservationAction(formData: FormData): Promise<Actio
 
     const resNumber = generateReservationNumber()
 
-    // 1. Resolve tenant_id for authenticated user and verify property
-    const tenantId = await getAuthenticatedTenantId()
-    if (!tenantId) {
+    // 1. Resolve tenant_id for authenticated user and verify property in one pass
+    const authContext = await resolveAuthContext(propertyId || undefined)
+    if (!authContext) {
       return { success: false, message: 'Authentication required. No tenant found.' }
     }
 
-    if (propertyId) {
-      const isOwner = await verifyPropertyOwnership(propertyId)
-      if (!isOwner) {
-        return { success: false, message: 'Unauthorized property selection.' }
-      }
+    const { tenantId, allowedPropertyIds } = authContext
+    if (propertyId && !allowedPropertyIds.includes(propertyId)) {
+      return { success: false, message: 'Unauthorized property selection.' }
     }
 
     // 2. First ensure guest exists or create guest
@@ -116,48 +114,61 @@ export async function createReservationAction(formData: FormData): Promise<Actio
       }
     }
 
-    // 3. Allocate room (either user-selected or auto-allocated available room of that category)
+    // 3. Allocate room via SQL RPC (single round trip) with batch overlap fallback
     let allocatedRoomId = roomId
 
     if (!allocatedRoomId && roomTypeId && propertyId) {
-      const { data: candidateRooms } = await supabase
-        .from('rooms')
-        .select('id')
-        .eq('property_id', propertyId)
-        .eq('room_type_id', roomTypeId)
-        .eq('is_active', true)
-        .order('room_number', { ascending: true })
+      const { data: rpcRoomId, error: rpcErr } = await supabase.rpc(
+        'allocate_first_available_room',
+        {
+          p_property_id: propertyId,
+          p_room_type_id: roomTypeId,
+          p_check_in: checkInDate,
+          p_check_out: checkOutDate,
+        }
+      )
 
-      if (candidateRooms && candidateRooms.length > 0) {
-        for (const candidate of candidateRooms) {
-          const { data: existingBookings } = await supabase
+      if (!rpcErr && rpcRoomId) {
+        allocatedRoomId = rpcRoomId as string
+      } else if (rpcErr) {
+        const { data: candidateRooms } = await supabase
+          .from('rooms')
+          .select('id')
+          .eq('property_id', propertyId)
+          .eq('room_type_id', roomTypeId)
+          .eq('is_active', true)
+          .order('room_number', { ascending: true })
+
+        if (candidateRooms && candidateRooms.length > 0) {
+          const candidateIds = candidateRooms.map((c: { id: string }) => c.id)
+          const { data: conflicts } = await supabase
             .from('reservation_rooms')
-            .select('id')
-            .eq('room_id', candidate.id)
+            .select('room_id')
+            .in('room_id', candidateIds)
             .eq('is_active', true)
             .lt('check_in_date', checkOutDate)
             .gt('check_out_date', checkInDate)
 
-          if (!existingBookings || existingBookings.length === 0) {
-            allocatedRoomId = candidate.id
-            break
-          }
+          const occupiedSet = new Set((conflicts || []).map((c: { room_id: string }) => c.room_id))
+          const available = candidateRooms.find((c: { id: string }) => !occupiedSet.has(c.id))
+          allocatedRoomId = available?.id || ''
         }
       }
     }
 
     if (allocatedRoomId && reservation) {
-      await supabase.from('reservation_rooms').insert({
-        reservation_id: reservation.id,
-        room_id: allocatedRoomId,
-        check_in_date: checkInDate,
-        check_in_time: checkInTime,
-        check_out_date: checkOutDate,
-        check_out_time: checkOutTime,
-        rate_per_night: totalAmount,
-      })
-
-      await supabase.from('rooms').update({ status: 'reserved' }).eq('id', allocatedRoomId)
+      await Promise.all([
+        supabase.from('reservation_rooms').insert({
+          reservation_id: reservation.id,
+          room_id: allocatedRoomId,
+          check_in_date: checkInDate,
+          check_in_time: checkInTime,
+          check_out_date: checkOutDate,
+          check_out_time: checkOutTime,
+          rate_per_night: totalAmount,
+        }),
+        supabase.from('rooms').update({ status: 'reserved' }).eq('id', allocatedRoomId),
+      ])
     }
 
     revalidatePath('/dashboard')
@@ -187,21 +198,20 @@ export async function checkInGuestAction(reservationId: string, roomId?: string)
   try {
     const supabase = await createClient()
 
-    // 1. Update reservation status
-    const { error: resError } = await supabase
-      .from('reservations')
-      .update({
-        status: 'checked_in',
-        checked_in_at: new Date().toISOString(),
-      })
-      .eq('id', reservationId)
+    const [{ error: resError }] = await Promise.all([
+      supabase
+        .from('reservations')
+        .update({
+          status: 'checked_in',
+          checked_in_at: new Date().toISOString(),
+        })
+        .eq('id', reservationId),
+      roomId
+        ? supabase.from('rooms').update({ status: 'occupied' }).eq('id', roomId)
+        : Promise.resolve({ error: null }),
+    ])
 
     if (resError) throw resError
-
-    // 2. Update room status to occupied
-    if (roomId) {
-      await supabase.from('rooms').update({ status: 'occupied' }).eq('id', roomId)
-    }
 
     revalidatePath('/dashboard')
     revalidatePath('/reservations')
@@ -279,6 +289,11 @@ export async function createExpenseAction(formData: FormData): Promise<ActionRes
     const paymentMethod = formData.get('paymentMethod') as string
     const expenseDate = (formData.get('expenseDate') as string) || new Date().toISOString().split('T')[0]
 
+    const authContext = await resolveAuthContext(propertyId || undefined)
+    if (!authContext || (propertyId && !authContext.allowedPropertyIds.includes(propertyId))) {
+      return { success: false, message: 'Unauthorized property access.' }
+    }
+
     const { data, error } = await supabase.from('expenses').insert({
       property_id: propertyId,
       description,
@@ -287,7 +302,7 @@ export async function createExpenseAction(formData: FormData): Promise<ActionRes
       payment_method: paymentMethod,
       expense_date: expenseDate,
       status: 'approved',
-    }).select().single()
+    }).select('id').single()
 
     if (error) throw error
 
@@ -323,6 +338,11 @@ export async function createMaintenanceAction(formData: FormData): Promise<Actio
     const priority = (formData.get('priority') as string) || 'medium'
     const category = formData.get('category') as string
 
+    const authContext = await resolveAuthContext(propertyId || undefined)
+    if (!authContext || (propertyId && !authContext.allowedPropertyIds.includes(propertyId))) {
+      return { success: false, message: 'Unauthorized property access.' }
+    }
+
     const { data, error } = await supabase.from('maintenance_requests').insert({
       property_id: propertyId,
       room_id: roomId || null,
@@ -331,7 +351,7 @@ export async function createMaintenanceAction(formData: FormData): Promise<Actio
       priority,
       category,
       status: 'open',
-    }).select().single()
+    }).select('id').single()
 
     if (error) throw error
 

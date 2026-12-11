@@ -79,7 +79,7 @@ export function RestaurantReportsClient({ orders, propertyId }: RestaurantReport
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
               F&amp;B Sales &amp; Revenue Analytics
             </h1>
             <p className="text-xs text-gray-500 mt-0.5">
@@ -110,7 +110,7 @@ export function RestaurantReportsClient({ orders, propertyId }: RestaurantReport
 
         <div className="bg-white p-4 rounded-md border border-gray-200 shadow-2xs">
           <span className="text-xs text-gray-500 font-medium">Average Check Size</span>
-          <p className="text-2xl font-medium text-[#5e2b9d] mt-2">{formatCurrency(averageCheck)}</p>
+          <p className="text-2xl font-medium text-[#1868DB] mt-2">{formatCurrency(averageCheck)}</p>
           <p className="text-[11px] text-gray-500 mt-0.5">Per guest transaction</p>
         </div>
 
@@ -129,10 +129,10 @@ export function RestaurantReportsClient({ orders, propertyId }: RestaurantReport
 
       {settledOrders.length === 0 ? (
         <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto my-8 shadow-2xs">
-          <div className="w-12 h-12 bg-[#f7f2fd] text-[#5e2b9d] rounded-md flex items-center justify-center mx-auto mb-4">
+          <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <FileBarChart className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-medium text-gray-900 font-sora">No Settled Orders</h3>
+          <h3 className="text-base font-medium text-gray-900 font-sans">No Settled Orders</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             Sales records will appear here as POS tickets are paid or billed to guest rooms.
           </p>
@@ -154,7 +154,7 @@ export function RestaurantReportsClient({ orders, propertyId }: RestaurantReport
             <TableBody>
               {settledOrders.map((o) => (
                 <TableRow key={o.id} className="hover:bg-gray-50/50">
-                  <TableCell className="font-mono text-xs font-medium text-[#5e2b9d]">
+                  <TableCell className="font-mono text-xs font-medium text-[#1868DB]">
                     #{o.id.slice(0, 8).toUpperCase()}
                   </TableCell>
                   <TableCell className="text-xs text-gray-500">{formatDateTime(o.createdAt)}</TableCell>

@@ -139,7 +139,7 @@ export function SchedulesClient({
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
               Staff Shift Schedules &amp; Roster
             </h1>
             <p className="text-xs text-gray-500 mt-0.5">
@@ -151,7 +151,7 @@ export function SchedulesClient({
           <Button
             size="sm"
             onClick={() => setIsAssignOpen(true)}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
           >
             <Plus className="h-4 w-4 mr-1.5" />
             Assign Shift
@@ -177,17 +177,17 @@ export function SchedulesClient({
             placeholder="Search staff name, shift..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
           />
         </div>
       </div>
 
       {filtered.length === 0 ? (
         <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto my-8 shadow-2xs">
-          <div className="w-12 h-12 bg-[#f7f2fd] text-[#5e2b9d] rounded-md flex items-center justify-center mx-auto mb-4">
+          <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <CalendarCheck className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-medium text-gray-900 font-sora">No Scheduled Shifts Found</h3>
+          <h3 className="text-base font-medium text-gray-900 font-sans">No Scheduled Shifts Found</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             Assign shift duties to front office receptionists, housekeeping room attendants, and chefs.
           </p>
@@ -195,7 +195,7 @@ export function SchedulesClient({
             <Button
               size="sm"
               onClick={() => setIsAssignOpen(true)}
-              className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white font-medium cursor-pointer rounded-md"
+              className="bg-[#1868DB] hover:bg-[#1355B5] text-white font-medium cursor-pointer rounded-md"
             >
               <Plus className="h-4 w-4 mr-1.5" />
               Schedule First Shift
@@ -263,7 +263,7 @@ export function SchedulesClient({
       <Dialog open={isAssignOpen} onOpenChange={setIsAssignOpen}>
         <DialogContent className="max-w-md rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Assign Shift Duty</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Assign Shift Duty</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Schedule staff member to duty roster with specific operational hours.
             </DialogDescription>
@@ -351,7 +351,7 @@ export function SchedulesClient({
                 placeholder="e.g. Front Desk Terminal 1, Floors 3 &amp; 4 turnover"
                 value={form.notes}
                 onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -369,7 +369,7 @@ export function SchedulesClient({
                 type="submit"
                 disabled={isSubmitting || employees.length === 0}
                 size="sm"
-                className="text-xs bg-[#5e2b9d] hover:bg-[#4d2282] text-white cursor-pointer rounded-md font-medium"
+                className="text-xs bg-[#1868DB] hover:bg-[#1355B5] text-white cursor-pointer rounded-md font-medium"
               >
                 {isSubmitting ? 'Assigning...' : 'Assign Shift'}
               </Button>

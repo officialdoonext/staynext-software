@@ -45,13 +45,19 @@ export async function getWhatsAppConfig(propertyId: string): Promise<WhatsAppCon
   try {
     const supabase = await createClient()
 
-    // 1. Try dedicated table first
-    const { data: row } = await supabase
-      .from('property_integrations')
-      .select('config, is_active')
-      .eq('property_id', propertyId)
-      .eq('provider', 'whatsapp')
-      .maybeSingle()
+    const [{ data: row }, { data: prop }] = await Promise.all([
+      supabase
+        .from('property_integrations')
+        .select('config, is_active')
+        .eq('property_id', propertyId)
+        .eq('provider', 'whatsapp')
+        .maybeSingle(),
+      supabase
+        .from('properties')
+        .select('settings')
+        .eq('id', propertyId)
+        .single(),
+    ])
 
     if (row && row.config) {
       return {
@@ -60,13 +66,6 @@ export async function getWhatsAppConfig(propertyId: string): Promise<WhatsAppCon
         isEnabled: row.is_active ?? row.config.isEnabled ?? false,
       }
     }
-
-    // 2. Fallback to properties.settings.integrations.whatsapp
-    const { data: prop } = await supabase
-      .from('properties')
-      .select('settings')
-      .eq('id', propertyId)
-      .single()
 
     const saved = prop?.settings?.integrations?.whatsapp
     if (saved) {
@@ -158,13 +157,19 @@ export async function getImageKitConfig(propertyId: string): Promise<ImageKitCon
   try {
     const supabase = await createClient()
 
-    // 1. Try dedicated table first
-    const { data: row } = await supabase
-      .from('property_integrations')
-      .select('config, is_active')
-      .eq('property_id', propertyId)
-      .eq('provider', 'imagekit')
-      .maybeSingle()
+    const [{ data: row }, { data: prop }] = await Promise.all([
+      supabase
+        .from('property_integrations')
+        .select('config, is_active')
+        .eq('property_id', propertyId)
+        .eq('provider', 'imagekit')
+        .maybeSingle(),
+      supabase
+        .from('properties')
+        .select('settings')
+        .eq('id', propertyId)
+        .single(),
+    ])
 
     if (row && row.config) {
       return {
@@ -173,13 +178,6 @@ export async function getImageKitConfig(propertyId: string): Promise<ImageKitCon
         isEnabled: row.is_active ?? row.config.isEnabled ?? false,
       }
     }
-
-    // 2. Fallback to properties.settings.integrations.imagekit
-    const { data: prop } = await supabase
-      .from('properties')
-      .select('settings')
-      .eq('id', propertyId)
-      .single()
 
     const saved = prop?.settings?.integrations?.imagekit
     if (saved) {

@@ -242,7 +242,7 @@ export default function ReservationsListClient({
           </Button>
 
           <Link href="/reservations/new">
-            <Button className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 font-medium rounded-md cursor-pointer">
+            <Button className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 font-medium rounded-md cursor-pointer">
               <Plus className="h-4 w-4 mr-1.5" />
               Create Reservation
             </Button>
@@ -259,7 +259,7 @@ export default function ReservationsListClient({
             placeholder="Search reservation #, guest name, phone, email..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
           />
         </div>
 
@@ -380,7 +380,7 @@ export default function ReservationsListClient({
                   <td className="px-3.5 py-3 text-gray-700">
                     <div className="font-medium">
                       {res.room_number ? (
-                        <span className="text-[#5e2b9d] font-semibold text-xs">Room {res.room_number}</span>
+                        <span className="text-[#1868DB] font-semibold text-xs">Room {res.room_number}</span>
                       ) : (
                         <span className="text-amber-600 italic text-[11px]">Unassigned</span>
                       )}
@@ -453,7 +453,7 @@ export default function ReservationsListClient({
                           variant="outline"
                           onClick={() => handleQuickCheckOut(res)}
                           disabled={actionLoading === `checkout-${res.id}`}
-                          className="h-7 px-2.5 text-xs text-[#5e2b9d] hover:bg-[#f7f2fd] border-[#dfcef6] rounded-sm cursor-pointer font-medium"
+                          className="h-7 px-2.5 text-xs text-[#1868DB] hover:bg-[#EFF6FF] border-[#BFDBFE] rounded-sm cursor-pointer font-medium"
                         >
                           <DoorClosed className="h-3 w-3 mr-1" />
                           Check Out

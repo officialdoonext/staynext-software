@@ -160,7 +160,7 @@ export function CorporateClient({ initialAccounts, propertyId }: CorporateClient
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-gray-200">
         <div>
-          <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+          <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
             Corporate Clients &amp; B2B Accounts
           </h1>
           <p className="text-xs text-gray-500 mt-1">
@@ -170,20 +170,20 @@ export function CorporateClient({ initialAccounts, propertyId }: CorporateClient
         <div className="flex items-center gap-2">
           <Link href="/corporate/contracts">
             <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium">
-              <FileText className="h-4 w-4 mr-1.5 text-[#5e2b9d]" />
+              <FileText className="h-4 w-4 mr-1.5 text-[#1868DB]" />
               Rate Contracts
             </Button>
           </Link>
           <Link href="/corporate/travel-agents">
             <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium">
-              <Users className="h-4 w-4 mr-1.5 text-[#5e2b9d]" />
+              <Users className="h-4 w-4 mr-1.5 text-[#1868DB]" />
               Travel Agents
             </Button>
           </Link>
           <Button
             size="sm"
             onClick={() => setIsAddOpen(true)}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
           >
             <Plus className="h-4 w-4 mr-1.5" />
             Add Corporate Account
@@ -214,7 +214,7 @@ export function CorporateClient({ initialAccounts, propertyId }: CorporateClient
         </div>
         <div className="bg-white p-4 rounded-md border border-gray-200 shadow-2xs">
           <span className="text-xs text-gray-500 font-medium">Active Partners</span>
-          <p className="text-2xl font-medium text-[#5e2b9d] mt-2">
+          <p className="text-2xl font-medium text-[#1868DB] mt-2">
             {accounts.filter((a) => a.isActive).length}
           </p>
           <p className="text-[11px] text-gray-500 mt-0.5">In good standing</p>
@@ -230,17 +230,17 @@ export function CorporateClient({ initialAccounts, propertyId }: CorporateClient
             placeholder="Search company, contact, email..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
           />
         </div>
       </div>
 
       {filtered.length === 0 ? (
         <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto my-8 shadow-2xs">
-          <div className="w-12 h-12 bg-[#f7f2fd] text-[#5e2b9d] rounded-md flex items-center justify-center mx-auto mb-4">
+          <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <Briefcase className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-medium text-gray-900 font-sora">No Corporate Accounts Found</h3>
+          <h3 className="text-base font-medium text-gray-900 font-sans">No Corporate Accounts Found</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             {searchTerm
               ? 'No corporate clients match your search query.'
@@ -250,7 +250,7 @@ export function CorporateClient({ initialAccounts, propertyId }: CorporateClient
             <Button
               size="sm"
               onClick={() => setIsAddOpen(true)}
-              className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white font-medium cursor-pointer rounded-md"
+              className="bg-[#1868DB] hover:bg-[#1355B5] text-white font-medium cursor-pointer rounded-md"
             >
               <Plus className="h-4 w-4 mr-1.5" />
               Register First Account
@@ -262,16 +262,16 @@ export function CorporateClient({ initialAccounts, propertyId }: CorporateClient
           {filtered.map((client) => (
             <div
               key={client.id}
-              className="bg-white border border-gray-200 rounded-md p-5 shadow-2xs hover:border-[#dfcef6] transition-all flex flex-col justify-between"
+              className="bg-white border border-gray-200 rounded-md p-5 shadow-2xs hover:border-[#BFDBFE] transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-2.5">
-                    <div className="p-2 bg-[#f7f2fd] text-[#5e2b9d] rounded-md">
+                    <div className="p-2 bg-[#EFF6FF] text-[#1868DB] rounded-md">
                       <Briefcase className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-medium text-gray-900 font-sora">{client.companyName}</h3>
+                      <h3 className="text-sm font-medium text-gray-900 font-sans">{client.companyName}</h3>
                       <p className="text-[11px] text-gray-400">
                         {client.contactPerson ? `${client.contactPerson} • ` : ''}
                         {client.email || 'No email registered'}
@@ -292,7 +292,7 @@ export function CorporateClient({ initialAccounts, propertyId }: CorporateClient
                   </div>
                   <div className="p-2 bg-gray-50 rounded-sm">
                     <p className="text-[10px] text-gray-400">Terms</p>
-                    <p className="text-xs font-medium text-[#5e2b9d] mt-0.5">{client.paymentTerms}</p>
+                    <p className="text-xs font-medium text-[#1868DB] mt-0.5">{client.paymentTerms}</p>
                   </div>
                   <div className="p-2 bg-gray-50 rounded-sm">
                     <p className="text-[10px] text-gray-400">GSTIN / Tax</p>
@@ -323,7 +323,7 @@ export function CorporateClient({ initialAccounts, propertyId }: CorporateClient
       <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
         <DialogContent className="max-w-md rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Add Corporate Client</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Add Corporate Client</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Establish contracted billing terms, corporate discounts, and credit caps.
             </DialogDescription>
@@ -338,7 +338,7 @@ export function CorporateClient({ initialAccounts, propertyId }: CorporateClient
                 value={form.companyName}
                 onChange={(e) => setForm({ ...form, companyName: e.target.value })}
                 required
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -350,7 +350,7 @@ export function CorporateClient({ initialAccounts, propertyId }: CorporateClient
                   placeholder="e.g. Priya Sharma"
                   value={form.contactPerson}
                   onChange={(e) => setForm({ ...form, contactPerson: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -361,7 +361,7 @@ export function CorporateClient({ initialAccounts, propertyId }: CorporateClient
                   placeholder="traveldesk@company.com"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
             </div>
@@ -374,7 +374,7 @@ export function CorporateClient({ initialAccounts, propertyId }: CorporateClient
                   placeholder="e.g. 50000"
                   value={form.creditLimit}
                   onChange={(e) => setForm({ ...form, creditLimit: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -387,7 +387,7 @@ export function CorporateClient({ initialAccounts, propertyId }: CorporateClient
                   placeholder="e.g. 15"
                   value={form.discountPercentage}
                   onChange={(e) => setForm({ ...form, discountPercentage: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
             </div>
@@ -416,7 +416,7 @@ export function CorporateClient({ initialAccounts, propertyId }: CorporateClient
                   placeholder="36AAACH7409R1ZZ"
                   value={form.taxId}
                   onChange={(e) => setForm({ ...form, taxId: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
             </div>
@@ -435,7 +435,7 @@ export function CorporateClient({ initialAccounts, propertyId }: CorporateClient
                 type="submit"
                 disabled={isSubmitting}
                 size="sm"
-                className="text-xs bg-[#5e2b9d] hover:bg-[#4d2282] text-white cursor-pointer rounded-md font-medium"
+                className="text-xs bg-[#1868DB] hover:bg-[#1355B5] text-white cursor-pointer rounded-md font-medium"
               >
                 {isSubmitting ? 'Saving...' : 'Create Account'}
               </Button>
@@ -448,7 +448,7 @@ export function CorporateClient({ initialAccounts, propertyId }: CorporateClient
       <Dialog open={!!deleteId} onOpenChange={(open) => !open && setDeleteId(null)}>
         <DialogContent className="max-w-sm rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Delete Corporate Account</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Delete Corporate Account</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Are you sure you want to remove this corporate partner?
             </DialogDescription>

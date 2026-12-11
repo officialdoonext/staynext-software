@@ -53,7 +53,7 @@ export default function DeparturesTable({ departures }: DeparturesTableProps) {
         <TableBody>
           {departures.map((row) => (
             <TableRow key={row.id}>
-              <TableCell className="font-mono text-xs font-medium text-[#5e2b9d]">
+              <TableCell className="font-mono text-xs font-medium text-[#1868DB]">
                 <Link href={`/reservations?id=${row.id}`} className="hover:underline cursor-pointer">
                   {row.reservation_number}
                 </Link>
@@ -121,7 +121,7 @@ export default function DeparturesTable({ departures }: DeparturesTableProps) {
                   <Button
                     size="sm"
                     variant="outline"
-                    className="h-8 px-2.5 text-xs text-[#5e2b9d] border-[#dfcef6] hover:bg-[#f7f2fd] font-medium rounded-md cursor-pointer"
+                    className="h-8 px-2.5 text-xs text-[#1868DB] border-[#BFDBFE] hover:bg-[#EFF6FF] font-medium rounded-md cursor-pointer"
                     onClick={() => handleProcessCheckout(row.reservation_number)}
                   >
                     <LogOut className="h-3.5 w-3.5 mr-1" />

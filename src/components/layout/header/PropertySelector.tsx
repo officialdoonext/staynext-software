@@ -10,7 +10,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { createClient } from '@/lib/supabase/client'
 import { getProperties } from '@/services/property.service'
 import { cn } from '@/lib/utils'
 
@@ -38,10 +37,7 @@ export default function PropertySelector() {
   useEffect(() => {
     async function loadProperties() {
       try {
-        const supabase = createClient()
-        const { data: { user } } = await supabase.auth.getUser()
-
-        // 1. Fetch properties assigned strictly to this tenant via secure server action
+        // Fetch properties assigned strictly to this tenant via secure server action
         const data = await getProperties()
 
         if (data && data.length > 0) {
@@ -55,11 +51,9 @@ export default function PropertySelector() {
           return
         }
 
-        // Fallback to user metadata property name if database has no entries
-        const propName = user?.user_metadata?.property_name || 'My Property'
         const defaultProp: Property = {
           id: 'primary',
-          name: propName,
+          name: 'My Property',
           type: 'Primary Property',
         }
         setProperties([defaultProp])
@@ -81,9 +75,9 @@ export default function PropertySelector() {
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-gray-700 bg-gray-50 border border-gray-200 rounded-md hover:bg-gray-100 hover:text-gray-900 transition-colors focus:outline-none focus:ring-1 focus:ring-[#5e2b9d] cursor-pointer"
+          className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-gray-700 bg-gray-50 border border-gray-200 rounded-md hover:bg-gray-100 hover:text-gray-900 transition-colors focus:outline-none focus:ring-1 focus:ring-[#1868DB] cursor-pointer"
         >
-          <Building2 className="h-3.5 w-3.5 text-[#5e2b9d] shrink-0" />
+          <Building2 className="h-3.5 w-3.5 text-[#1868DB] shrink-0" />
           <span className="max-w-[130px] sm:max-w-[180px] truncate text-left font-medium">
             {selected.name}
           </span>
@@ -107,7 +101,7 @@ export default function PropertySelector() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onClick={(e) => e.stopPropagation()}
                 onKeyDown={(e) => e.stopPropagation()}
-                className="w-full pl-8 pr-2 py-1 text-xs border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d] placeholder:text-gray-400"
+                className="w-full pl-8 pr-2 py-1 text-xs border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB] placeholder:text-gray-400"
               />
             </div>
           </div>
@@ -125,7 +119,7 @@ export default function PropertySelector() {
                       className={cn(
                         'text-xs font-medium',
                         selected.id === property.id
-                          ? 'text-[#5e2b9d] font-semibold'
+                          ? 'text-[#1868DB] font-semibold'
                           : 'text-gray-800'
                       )}
                     >
@@ -134,7 +128,7 @@ export default function PropertySelector() {
                     <span className="text-[10px] text-gray-400 font-normal">{property.type}</span>
                   </div>
                   {selected.id === property.id && (
-                    <Check className="h-3.5 w-3.5 text-[#5e2b9d] shrink-0" />
+                    <Check className="h-3.5 w-3.5 text-[#1868DB] shrink-0" />
                   )}
                 </DropdownMenuItem>
               ))
