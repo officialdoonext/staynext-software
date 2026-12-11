@@ -227,33 +227,33 @@ export function RestaurantClient({
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Link href="/restaurant/food-requests">
-            <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium border-[#dfcef6] text-[#5e2b9d] hover:bg-[#f7f2fd]">
+            <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium border-[#BFDBFE] text-[#1868DB] hover:bg-[#EFF6FF]">
               <UtensilsCrossed className="h-4 w-4 mr-1.5" />
               Food Requests (QR)
             </Button>
           </Link>
           <Link href="/restaurant/tables">
             <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium">
-              <LayoutGrid className="h-4 w-4 mr-1.5 text-[#5e2b9d]" />
+              <LayoutGrid className="h-4 w-4 mr-1.5 text-[#1868DB]" />
               Tables Layout
             </Button>
           </Link>
           <Link href="/restaurant/menu">
             <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium">
-              <MenuSquare className="h-4 w-4 mr-1.5 text-[#5e2b9d]" />
+              <MenuSquare className="h-4 w-4 mr-1.5 text-[#1868DB]" />
               Menu Catalog
             </Button>
           </Link>
           <Link href="/restaurant/reports">
             <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium">
-              <FileBarChart className="h-4 w-4 mr-1.5 text-[#5e2b9d]" />
+              <FileBarChart className="h-4 w-4 mr-1.5 text-[#1868DB]" />
               F&amp;B Sales
             </Button>
           </Link>
           <Button
             size="sm"
             onClick={() => setIsNewOrderOpen(true)}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
           >
             <Plus className="h-4 w-4 mr-1.5" />
             New POS Order
@@ -270,7 +270,7 @@ export function RestaurantClient({
         </div>
         <div className="bg-white p-4 rounded-md border border-gray-200 shadow-2xs">
           <span className="text-xs text-gray-500 font-medium">Table Occupancy</span>
-          <p className="text-2xl font-medium text-[#5e2b9d] mt-2">
+          <p className="text-2xl font-medium text-[#1868DB] mt-2">
             {occupancyPercent}% ({occupiedTables}/{totalTables})
           </p>
           <p className="text-[11px] text-gray-500 mt-0.5">Dining Room &amp; Patio</p>
@@ -296,7 +296,7 @@ export function RestaurantClient({
             placeholder="Search order #, table, room..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
           />
         </div>
         <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -308,7 +308,7 @@ export function RestaurantClient({
                 onClick={() => setStatusFilter(st)}
                 className={`px-2.5 py-1 text-xs rounded-md capitalize cursor-pointer transition-colors ${
                   statusFilter === st
-                    ? 'bg-[#5e2b9d] text-white font-medium'
+                    ? 'bg-[#1868DB] text-white font-medium'
                     : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                 }`}
               >
@@ -322,7 +322,7 @@ export function RestaurantClient({
       {/* Orders Table */}
       {filteredOrders.length === 0 ? (
         <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto my-8 shadow-2xs">
-          <div className="w-12 h-12 bg-[#f7f2fd] text-[#5e2b9d] rounded-md flex items-center justify-center mx-auto mb-4">
+          <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <UtensilsCrossed className="h-6 w-6" />
           </div>
           <h3 className="text-base font-medium text-gray-900 font-sora">No POS Orders Found</h3>
@@ -333,7 +333,7 @@ export function RestaurantClient({
             <Button
               size="sm"
               onClick={() => setIsNewOrderOpen(true)}
-              className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white font-medium cursor-pointer rounded-md"
+              className="bg-[#1868DB] hover:bg-[#1355B5] text-white font-medium cursor-pointer rounded-md"
             >
               <Plus className="h-4 w-4 mr-1.5" />
               Create First Order
@@ -357,7 +357,7 @@ export function RestaurantClient({
               {filteredOrders.map((ord) => (
                 <TableRow key={ord.id} className="hover:bg-gray-50/50">
                   <TableCell>
-                    <div className="font-mono text-xs font-medium text-[#5e2b9d]">
+                    <div className="font-mono text-xs font-medium text-[#1868DB]">
                       #{ord.id.slice(0, 8).toUpperCase()}
                     </div>
                     <div className="text-[11px] text-gray-400">{formatDateTime(ord.createdAt)}</div>
@@ -427,7 +427,7 @@ export function RestaurantClient({
                         <Button
                           size="sm"
                           onClick={() => setSettleOrder(ord)}
-                          className="h-7 px-2.5 text-xs bg-[#5e2b9d] hover:bg-[#4d2282] text-white cursor-pointer rounded-md font-medium"
+                          className="h-7 px-2.5 text-xs bg-[#1868DB] hover:bg-[#1355B5] text-white cursor-pointer rounded-md font-medium"
                         >
                           Settle Bill
                         </Button>
@@ -506,7 +506,7 @@ export function RestaurantClient({
                   placeholder="e.g. Less spicy, extra butter"
                   value={orderNotes}
                   onChange={(e) => setOrderNotes(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
             </div>
@@ -524,7 +524,7 @@ export function RestaurantClient({
                     <div
                       key={item.id}
                       onClick={() => handleAddToCart(item)}
-                      className="flex items-center justify-between p-2 rounded-md hover:bg-[#f7f2fd] border border-gray-100 cursor-pointer transition-colors"
+                      className="flex items-center justify-between p-2 rounded-md hover:bg-[#EFF6FF] border border-gray-100 cursor-pointer transition-colors"
                     >
                       <div>
                         <div className="text-xs font-medium text-gray-900 flex items-center gap-1.5">
@@ -539,7 +539,7 @@ export function RestaurantClient({
                           {formatCurrency(item.price)}
                         </span>
                       </div>
-                      <Plus className="h-4 w-4 text-[#5e2b9d]" />
+                      <Plus className="h-4 w-4 text-[#1868DB]" />
                     </div>
                   ))
                 )}
@@ -600,7 +600,7 @@ export function RestaurantClient({
                   </div>
                   <div className="flex justify-between font-medium text-gray-900 border-t border-gray-200 pt-1">
                     <span>Total Bill:</span>
-                    <span className="font-mono text-[#5e2b9d]">{formatCurrency(cartTotal)}</span>
+                    <span className="font-mono text-[#1868DB]">{formatCurrency(cartTotal)}</span>
                   </div>
                 </div>
               </div>
@@ -620,7 +620,7 @@ export function RestaurantClient({
                 type="submit"
                 disabled={isSubmitting || cart.length === 0}
                 size="sm"
-                className="text-xs bg-[#5e2b9d] hover:bg-[#4d2282] text-white cursor-pointer rounded-md font-medium"
+                className="text-xs bg-[#1868DB] hover:bg-[#1355B5] text-white cursor-pointer rounded-md font-medium"
               >
                 {isSubmitting ? 'Dispatching...' : 'Dispatch KOT Ticket'}
               </Button>
@@ -648,7 +648,7 @@ export function RestaurantClient({
                   onClick={() => setSettleMethod('card')}
                   className={`p-2.5 text-xs rounded-md border text-center cursor-pointer transition-colors ${
                     settleMethod === 'card'
-                      ? 'border-[#5e2b9d] bg-[#f7f2fd] text-[#5e2b9d] font-medium'
+                      ? 'border-[#1868DB] bg-[#EFF6FF] text-[#1868DB] font-medium'
                       : 'border-gray-200 text-gray-700 hover:bg-gray-50'
                   }`}
                 >
@@ -659,7 +659,7 @@ export function RestaurantClient({
                   onClick={() => setSettleMethod('cash')}
                   className={`p-2.5 text-xs rounded-md border text-center cursor-pointer transition-colors ${
                     settleMethod === 'cash'
-                      ? 'border-[#5e2b9d] bg-[#f7f2fd] text-[#5e2b9d] font-medium'
+                      ? 'border-[#1868DB] bg-[#EFF6FF] text-[#1868DB] font-medium'
                       : 'border-gray-200 text-gray-700 hover:bg-gray-50'
                   }`}
                 >
@@ -670,7 +670,7 @@ export function RestaurantClient({
                   onClick={() => setSettleMethod('room')}
                   className={`p-2.5 text-xs rounded-md border text-center cursor-pointer transition-colors ${
                     settleMethod === 'room'
-                      ? 'border-[#5e2b9d] bg-[#f7f2fd] text-[#5e2b9d] font-medium'
+                      ? 'border-[#1868DB] bg-[#EFF6FF] text-[#1868DB] font-medium'
                       : 'border-gray-200 text-gray-700 hover:bg-gray-50'
                   }`}
                 >
@@ -699,7 +699,7 @@ export function RestaurantClient({
               size="sm"
               disabled={isSubmitting}
               onClick={handleSettleSubmit}
-              className="text-xs bg-[#5e2b9d] hover:bg-[#4d2282] text-white cursor-pointer rounded-md font-medium"
+              className="text-xs bg-[#1868DB] hover:bg-[#1355B5] text-white cursor-pointer rounded-md font-medium"
             >
               {isSubmitting ? 'Settling...' : 'Confirm Settlement'}
             </Button>

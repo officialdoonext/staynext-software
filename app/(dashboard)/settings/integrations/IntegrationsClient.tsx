@@ -228,7 +228,7 @@ export function IntegrationsClient({
             <Button
               variant="outline"
               size="sm"
-              className="text-xs h-8.5 rounded-md cursor-pointer border-[#5e2b9d]/30 text-[#5e2b9d] hover:bg-[#f7f2fd]"
+              className="text-xs h-8.5 rounded-md cursor-pointer border-[#1868DB]/30 text-[#1868DB] hover:bg-[#EFF6FF]"
             >
               Configure Notification Channels &rarr;
             </Button>
@@ -255,7 +255,7 @@ export function IntegrationsClient({
               onClick={() => setSelectedSection('whatsapp')}
               className={`w-full flex items-center justify-between px-3 py-2.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                 selectedSection === 'whatsapp'
-                  ? 'bg-[#5e2b9d] text-white shadow-2xs'
+                  ? 'bg-[#1868DB] text-white shadow-2xs'
                   : 'text-gray-700 hover:bg-gray-100'
               }`}
             >
@@ -283,7 +283,7 @@ export function IntegrationsClient({
               onClick={() => setSelectedSection('media')}
               className={`w-full flex items-center justify-between px-3 py-2.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                 selectedSection === 'media'
-                  ? 'bg-[#5e2b9d] text-white shadow-2xs'
+                  ? 'bg-[#1868DB] text-white shadow-2xs'
                   : 'text-gray-700 hover:bg-gray-100'
               }`}
             >
@@ -309,7 +309,7 @@ export function IntegrationsClient({
           {/* Sidebar Info Card */}
           <div className="p-3 bg-gray-50 border-t border-gray-100 text-[11px] text-gray-500 space-y-1.5">
             <div className="font-semibold text-gray-700 flex items-center gap-1">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#5e2b9d]" />
+              <ShieldCheck className="h-3.5 w-3.5 text-[#1868DB]" />
               <span>Production Credentials</span>
             </div>
             <p className="text-[10px] leading-relaxed text-gray-500">
@@ -350,7 +350,7 @@ export function IntegrationsClient({
                     type="checkbox"
                     checked={waConfig.isEnabled}
                     onChange={(e) => setWaConfig({ ...waConfig, isEnabled: e.target.checked })}
-                    className="h-4 w-4 rounded text-[#5e2b9d] focus:ring-[#5e2b9d] cursor-pointer"
+                    className="h-4 w-4 rounded text-[#1868DB] focus:ring-[#1868DB] cursor-pointer"
                   />
                   <span className="text-xs text-gray-600 font-medium">
                     {waConfig.isEnabled ? 'Enabled' : 'Disabled'}
@@ -362,7 +362,7 @@ export function IntegrationsClient({
               <Card className="border-gray-200 shadow-2xs rounded-md">
                 <CardHeader className="pb-3 border-b border-gray-100">
                   <CardTitle className="text-xs font-semibold text-gray-900 uppercase tracking-wider flex items-center gap-1.5">
-                    <Key className="h-3.5 w-3.5 text-[#5e2b9d]" />
+                    <Key className="h-3.5 w-3.5 text-[#1868DB]" />
                     API Credentials (Meta for Developers)
                   </CardTitle>
                 </CardHeader>
@@ -378,7 +378,7 @@ export function IntegrationsClient({
                         <button
                           type="button"
                           onClick={() => setShowWaToken(!showWaToken)}
-                          className="text-[11px] text-[#5e2b9d] hover:underline flex items-center gap-1 cursor-pointer"
+                          className="text-[11px] text-[#1868DB] hover:underline flex items-center gap-1 cursor-pointer"
                         >
                           {showWaToken ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
                           {showWaToken ? 'Hide' : 'Reveal Token'}
@@ -389,7 +389,7 @@ export function IntegrationsClient({
                         placeholder="EAA..."
                         value={waConfig.accessToken}
                         onChange={(e) => setWaConfig({ ...waConfig, accessToken: e.target.value })}
-                        className="w-full px-3 py-1.5 font-mono text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                        className="w-full px-3 py-1.5 font-mono text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                         required
                       />
                       <span className="text-[10px] text-gray-400 mt-0.5 block">
@@ -408,7 +408,7 @@ export function IntegrationsClient({
                           placeholder="e.g. 104829104928104"
                           value={waConfig.phoneNumberId}
                           onChange={(e) => setWaConfig({ ...waConfig, phoneNumberId: e.target.value })}
-                          className="w-full px-3 py-1.5 font-mono text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                          className="w-full px-3 py-1.5 font-mono text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                           required
                         />
                         <span className="text-[10px] text-gray-400 mt-0.5 block">
@@ -425,7 +425,7 @@ export function IntegrationsClient({
                           placeholder="e.g. 102948192039102"
                           value={waConfig.businessAccountId}
                           onChange={(e) => setWaConfig({ ...waConfig, businessAccountId: e.target.value })}
-                          className="w-full px-3 py-1.5 font-mono text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                          className="w-full px-3 py-1.5 font-mono text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                           required
                         />
                         <span className="text-[10px] text-gray-400 mt-0.5 block">
@@ -445,7 +445,7 @@ export function IntegrationsClient({
                           placeholder="e.g. 192837465019283"
                           value={waConfig.appId || ''}
                           onChange={(e) => setWaConfig({ ...waConfig, appId: e.target.value })}
-                          className="w-full px-3 py-1.5 font-mono text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                          className="w-full px-3 py-1.5 font-mono text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                         />
                       </div>
 
@@ -458,7 +458,7 @@ export function IntegrationsClient({
                           placeholder="e.g. staynext_verify_secret"
                           value={waConfig.webhookVerifyToken || ''}
                           onChange={(e) => setWaConfig({ ...waConfig, webhookVerifyToken: e.target.value })}
-                          className="w-full px-3 py-1.5 font-mono text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                          className="w-full px-3 py-1.5 font-mono text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                         />
                       </div>
                     </div>
@@ -468,7 +468,7 @@ export function IntegrationsClient({
                         type="submit"
                         disabled={isSavingWa}
                         size="sm"
-                        className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-8.5 font-medium rounded-md cursor-pointer px-4 shadow-2xs"
+                        className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-8.5 font-medium rounded-md cursor-pointer px-4 shadow-2xs"
                       >
                         <Save className="h-3.5 w-3.5 mr-1" />
                         Save WhatsApp Credentials
@@ -502,7 +502,7 @@ export function IntegrationsClient({
                         placeholder="e.g. +919876543210"
                         value={waTestNumber}
                         onChange={(e) => setWaTestNumber(e.target.value)}
-                        className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                        className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                       />
                     </div>
 
@@ -515,7 +515,7 @@ export function IntegrationsClient({
                         placeholder="e.g. hello_world or custom_template"
                         value={waTestTemplate}
                         onChange={(e) => setWaTestTemplate(e.target.value)}
-                        className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                        className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                       />
                     </div>
                   </div>
@@ -563,7 +563,7 @@ export function IntegrationsClient({
               <div className="bg-white p-4 rounded-md border border-gray-200 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <ImageIcon className="h-5 w-5 text-[#5e2b9d]" />
+                    <ImageIcon className="h-5 w-5 text-[#1868DB]" />
                     <h2 className="text-base font-semibold text-gray-900">
                       Media CDN &amp; File Storage (ImageKit)
                     </h2>
@@ -583,7 +583,7 @@ export function IntegrationsClient({
                     onClick={() => setMediaActiveTab('imagekit')}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm font-medium transition-all cursor-pointer ${
                       mediaActiveTab === 'imagekit'
-                        ? 'bg-white text-[#5e2b9d] shadow-2xs font-semibold'
+                        ? 'bg-white text-[#1868DB] shadow-2xs font-semibold'
                         : 'text-gray-600 hover:text-gray-900'
                     }`}
                   >
@@ -596,7 +596,7 @@ export function IntegrationsClient({
                     onClick={() => setMediaActiveTab('test_upload')}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm font-medium transition-all cursor-pointer ${
                       mediaActiveTab === 'test_upload'
-                        ? 'bg-white text-[#5e2b9d] shadow-2xs font-semibold'
+                        ? 'bg-white text-[#1868DB] shadow-2xs font-semibold'
                         : 'text-gray-600 hover:text-gray-900'
                     }`}
                   >
@@ -612,7 +612,7 @@ export function IntegrationsClient({
                   <CardHeader className="pb-3 border-b border-gray-100">
                     <CardTitle className="text-xs font-semibold text-gray-900 uppercase tracking-wider flex items-center justify-between">
                       <span className="flex items-center gap-1.5">
-                        <Key className="h-3.5 w-3.5 text-[#5e2b9d]" />
+                        <Key className="h-3.5 w-3.5 text-[#1868DB]" />
                         ImageKit API Keys &amp; Endpoint
                       </span>
                       <div className="flex items-center gap-2 font-normal text-xs normal-case">
@@ -621,7 +621,7 @@ export function IntegrationsClient({
                           type="checkbox"
                           checked={ikConfig.isEnabled}
                           onChange={(e) => setIkConfig({ ...ikConfig, isEnabled: e.target.checked })}
-                          className="h-4 w-4 rounded text-[#5e2b9d] focus:ring-[#5e2b9d] cursor-pointer"
+                          className="h-4 w-4 rounded text-[#1868DB] focus:ring-[#1868DB] cursor-pointer"
                         />
                       </div>
                     </CardTitle>
@@ -639,7 +639,7 @@ export function IntegrationsClient({
                           placeholder="e.g. public_xxxxxxxxxxxxxxxxxxxxxx"
                           value={ikConfig.publicKey}
                           onChange={(e) => setIkConfig({ ...ikConfig, publicKey: e.target.value })}
-                          className="w-full px-3 py-1.5 font-mono text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                          className="w-full px-3 py-1.5 font-mono text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                           required
                         />
                       </div>
@@ -653,7 +653,7 @@ export function IntegrationsClient({
                           <button
                             type="button"
                             onClick={() => setShowIkPrivateKey(!showIkPrivateKey)}
-                            className="text-[11px] text-[#5e2b9d] hover:underline flex items-center gap-1 cursor-pointer"
+                            className="text-[11px] text-[#1868DB] hover:underline flex items-center gap-1 cursor-pointer"
                           >
                             {showIkPrivateKey ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
                             {showIkPrivateKey ? 'Hide' : 'Reveal Key'}
@@ -664,7 +664,7 @@ export function IntegrationsClient({
                           placeholder="e.g. private_xxxxxxxxxxxxxxxxxxxxxx"
                           value={ikConfig.privateKey}
                           onChange={(e) => setIkConfig({ ...ikConfig, privateKey: e.target.value })}
-                          className="w-full px-3 py-1.5 font-mono text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                          className="w-full px-3 py-1.5 font-mono text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                           required
                         />
                       </div>
@@ -679,7 +679,7 @@ export function IntegrationsClient({
                           placeholder="e.g. https://ik.imagekit.io/your_hotel_id"
                           value={ikConfig.urlEndpoint}
                           onChange={(e) => setIkConfig({ ...ikConfig, urlEndpoint: e.target.value })}
-                          className="w-full px-3 py-1.5 font-mono text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                          className="w-full px-3 py-1.5 font-mono text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                           required
                         />
                         <span className="text-[10px] text-gray-400 mt-0.5 block">
@@ -692,7 +692,7 @@ export function IntegrationsClient({
                           type="submit"
                           disabled={isSavingIk}
                           size="sm"
-                          className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-8.5 font-medium rounded-md cursor-pointer px-4 shadow-2xs"
+                          className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-8.5 font-medium rounded-md cursor-pointer px-4 shadow-2xs"
                         >
                           <Save className="h-3.5 w-3.5 mr-1" />
                           Save ImageKit Configuration
@@ -708,7 +708,7 @@ export function IntegrationsClient({
                 <Card className="border-gray-200 shadow-2xs rounded-md">
                   <CardHeader className="pb-3 border-b border-gray-100">
                     <CardTitle className="text-xs font-semibold text-gray-900 uppercase tracking-wider flex items-center gap-1.5">
-                      <UploadCloud className="h-3.5 w-3.5 text-[#5e2b9d]" />
+                      <UploadCloud className="h-3.5 w-3.5 text-[#1868DB]" />
                       Live Media Upload &amp; CDN Verification
                     </CardTitle>
                   </CardHeader>
@@ -718,7 +718,7 @@ export function IntegrationsClient({
                       Upload any image, document (PDF), audio clip, or video to verify that ImageKit returns a live, accessible CDN link.
                     </p>
 
-                    <div className="border-2 border-dashed border-gray-300 rounded-md p-6 text-center hover:border-[#5e2b9d] transition-colors bg-gray-50/50">
+                    <div className="border-2 border-dashed border-gray-300 rounded-md p-6 text-center hover:border-[#1868DB] transition-colors bg-gray-50/50">
                       <input
                         type="file"
                         id="mediaFileInput"
@@ -727,7 +727,7 @@ export function IntegrationsClient({
                         className="hidden"
                       />
                       <label htmlFor="mediaFileInput" className="cursor-pointer block space-y-2">
-                        <UploadCloud className="h-8 w-8 mx-auto text-[#5e2b9d]" />
+                        <UploadCloud className="h-8 w-8 mx-auto text-[#1868DB]" />
                         <div className="text-xs font-medium text-gray-800">
                           {uploadFile ? uploadFile.name : 'Click to select a file (Image, PDF, Audio, Video)'}
                         </div>
@@ -745,7 +745,7 @@ export function IntegrationsClient({
                         onClick={handleExecuteUpload}
                         disabled={!uploadFile || isUploading}
                         size="sm"
-                        className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-8 font-medium rounded-md cursor-pointer px-4 shadow-2xs"
+                        className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-8 font-medium rounded-md cursor-pointer px-4 shadow-2xs"
                       >
                         <UploadCloud className="h-3.5 w-3.5 mr-1" />
                         {isUploading ? 'Uploading to ImageKit...' : 'Upload to ImageKit'}
@@ -784,7 +784,7 @@ export function IntegrationsClient({
                             href={uploadResult.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[11px] text-[#5e2b9d] font-medium hover:underline inline-flex items-center gap-1"
+                            className="text-[11px] text-[#1868DB] font-medium hover:underline inline-flex items-center gap-1"
                           >
                             Open File in ImageKit CDN <ExternalLink className="h-3 w-3" />
                           </a>

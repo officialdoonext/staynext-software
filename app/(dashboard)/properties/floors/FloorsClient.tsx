@@ -97,7 +97,7 @@ export default function FloorsClient({
           <Button
             size="sm"
             onClick={() => setShowAdd(!showAdd)}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-8 rounded-md cursor-pointer"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-8 rounded-md cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5 mr-1.5" />
             {showAdd ? 'Close' : 'Add Floor'}
@@ -106,7 +106,7 @@ export default function FloorsClient({
       </div>
 
       {showAdd && (
-        <Card className="border-[#dfcef6] bg-[#f7f2fd]/40 rounded-md p-4">
+        <Card className="border-[#BFDBFE] bg-[#EFF6FF]/40 rounded-md p-4">
           <form onSubmit={handleCreate} className="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">Floor Number *</label>
@@ -115,7 +115,7 @@ export default function FloorsClient({
                 value={floorNumber}
                 onChange={(e) => setFloorNumber(e.target.value === '' ? '' : Number(e.target.value))}
                 placeholder="e.g. 1"
-                className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 required
               />
             </div>
@@ -126,7 +126,7 @@ export default function FloorsClient({
                 value={floorName}
                 onChange={(e) => setFloorName(e.target.value)}
                 placeholder={floorNumber ? `Floor ${floorNumber}` : 'Floor name'}
-                className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
             <div>
@@ -142,7 +142,7 @@ export default function FloorsClient({
                 addNewLabel="Add Building Block"
               />
             </div>
-            <Button type="submit" size="sm" className="bg-[#5e2b9d] text-white text-xs h-8 rounded-md cursor-pointer">
+            <Button type="submit" size="sm" className="bg-[#1868DB] text-white text-xs h-8 rounded-md cursor-pointer">
               Save Floor
             </Button>
           </form>

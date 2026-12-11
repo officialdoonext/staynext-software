@@ -261,7 +261,7 @@ export default function BulkUploadRoomsModal({
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 bg-gray-50/70">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-md bg-[#5e2b9d]/10 flex items-center justify-center text-[#5e2b9d]">
+            <div className="w-9 h-9 rounded-md bg-[#1868DB]/10 flex items-center justify-center text-[#1868DB]">
               <FileSpreadsheet className="h-5 w-5" />
             </div>
             <div>
@@ -298,7 +298,7 @@ export default function BulkUploadRoomsModal({
                 </div>
                 <div className="bg-white/80 p-2 rounded border border-emerald-200">
                   <span className="text-gray-500 block text-[10px]">New Room Types:</span>
-                  <span className="font-bold text-base text-[#5e2b9d]">{resultReport.createdRoomTypesCount}</span>
+                  <span className="font-bold text-base text-[#1868DB]">{resultReport.createdRoomTypesCount}</span>
                 </div>
                 <div className="bg-white/80 p-2 rounded border border-emerald-200">
                   <span className="text-gray-500 block text-[10px]">New Buildings/Wings:</span>
@@ -357,7 +357,7 @@ export default function BulkUploadRoomsModal({
                   className="h-8 px-2.5 text-xs rounded-md cursor-pointer border-gray-200 text-gray-700 hover:bg-white"
                   title="Download pre-formatted sample CSV file"
                 >
-                  <Download className="h-3.5 w-3.5 mr-1.5 text-[#5e2b9d]" />
+                  <Download className="h-3.5 w-3.5 mr-1.5 text-[#1868DB]" />
                   Download Sample CSV
                 </Button>
 
@@ -365,7 +365,7 @@ export default function BulkUploadRoomsModal({
                   variant="outline"
                   size="sm"
                   onClick={handleLoadSample}
-                  className="h-8 px-2.5 text-xs rounded-md cursor-pointer border-[#dfcef6] text-[#5e2b9d] hover:bg-[#f7f2fd] font-medium"
+                  className="h-8 px-2.5 text-xs rounded-md cursor-pointer border-[#BFDBFE] text-[#1868DB] hover:bg-[#EFF6FF] font-medium"
                   title="Populate 7 sample rooms with 1-click"
                 >
                   <Sparkles className="h-3.5 w-3.5 mr-1.5" />
@@ -384,7 +384,7 @@ export default function BulkUploadRoomsModal({
                   onClick={() => setActiveTab('paste')}
                   className={`pb-2 px-3 text-xs font-medium cursor-pointer border-b-2 transition-colors ${
                     activeTab === 'paste'
-                      ? 'border-[#5e2b9d] text-[#5e2b9d]'
+                      ? 'border-[#1868DB] text-[#1868DB]'
                       : 'border-transparent text-gray-500 hover:text-gray-800'
                   }`}
                 >
@@ -395,7 +395,7 @@ export default function BulkUploadRoomsModal({
                   onClick={() => setActiveTab('file')}
                   className={`pb-2 px-3 text-xs font-medium cursor-pointer border-b-2 transition-colors ${
                     activeTab === 'file'
-                      ? 'border-[#5e2b9d] text-[#5e2b9d]'
+                      ? 'border-[#1868DB] text-[#1868DB]'
                       : 'border-transparent text-gray-500 hover:text-gray-800'
                   }`}
                 >
@@ -413,7 +413,7 @@ export default function BulkUploadRoomsModal({
                       setErrorMsg('')
                     }}
                     placeholder={`room_number,room_type,building,floor,base_rate,max_occupancy,bed_type,status\n101,Deluxe King,Main Wing,1,2500,2,King Bed,available\n102,Executive Suite,Tower Block,2,4500,3,King Bed,available`}
-                    className="w-full font-mono text-xs p-3 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d] bg-gray-50/50"
+                    className="w-full font-mono text-xs p-3 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB] bg-gray-50/50"
                   />
                   <div className="flex justify-between items-center text-[11px] text-gray-400 mt-1">
                     <span>Columns: room_number, room_type, building, floor, base_rate, max_occupancy, bed_type, status</span>
@@ -428,7 +428,7 @@ export default function BulkUploadRoomsModal({
                   </div>
                 </div>
               ) : (
-                <div className="border-2 border-dashed border-gray-200 rounded-md p-6 text-center hover:border-[#5e2b9d] transition-colors bg-gray-50/40">
+                <div className="border-2 border-dashed border-gray-200 rounded-md p-6 text-center hover:border-[#1868DB] transition-colors bg-gray-50/40">
                   <Upload className="h-8 w-8 text-gray-400 mx-auto mb-2" />
                   <p className="text-xs font-medium text-gray-700">
                     Click to select or drag and drop your CSV file here
@@ -448,7 +448,7 @@ export default function BulkUploadRoomsModal({
                     />
                   </label>
                   {fileName && (
-                    <div className="mt-2 text-xs font-medium text-[#5e2b9d]">
+                    <div className="mt-2 text-xs font-medium text-[#1868DB]">
                       Loaded: {fileName} ({parsedRows.length} rooms detected)
                     </div>
                   )}
@@ -471,7 +471,7 @@ export default function BulkUploadRoomsModal({
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <div className="p-2.5 bg-gray-50 rounded-md border border-gray-200 flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
-                    <DoorOpen className="h-4 w-4 text-[#5e2b9d]" />
+                    <DoorOpen className="h-4 w-4 text-[#1868DB]" />
                     <span className="text-gray-600 font-medium">Rooms:</span>
                   </div>
                   <span className="font-bold text-gray-900 text-sm">{analysis.totalRooms}</span>
@@ -479,13 +479,13 @@ export default function BulkUploadRoomsModal({
 
                 <div className="p-2.5 bg-purple-50/60 rounded-md border border-purple-100 flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
-                    <Sparkles className="h-4 w-4 text-[#5e2b9d]" />
+                    <Sparkles className="h-4 w-4 text-[#1868DB]" />
                     <span className="text-gray-600 font-medium">Room Types:</span>
                   </div>
                   <div className="text-right">
                     <span className="font-bold text-gray-900 text-sm">{analysis.uniqueTypesCount}</span>
                     {analysis.newTypes.length > 0 && (
-                      <span className="text-[10px] text-[#5e2b9d] block font-medium">
+                      <span className="text-[10px] text-[#1868DB] block font-medium">
                         +{analysis.newTypes.length} new
                       </span>
                     )}
@@ -518,8 +518,8 @@ export default function BulkUploadRoomsModal({
 
               {/* Informational notices on auto-created entities */}
               {analysis.newTypes.length > 0 && (
-                <div className="p-2.5 bg-[#f7f2fd] border border-[#dfcef6] rounded-md text-[11px] text-[#4d2282] flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-[#5e2b9d] shrink-0" />
+                <div className="p-2.5 bg-[#EFF6FF] border border-[#BFDBFE] rounded-md text-[11px] text-[#1355B5] flex items-center gap-2">
+                  <Sparkles className="h-4 w-4 text-[#1868DB] shrink-0" />
                   <span>
                     <strong>Auto-generate Room Types:</strong> The following new categories will be created automatically: <strong>{analysis.newTypes.join(', ')}</strong>.
                   </span>
@@ -591,7 +591,7 @@ export default function BulkUploadRoomsModal({
                               <div className="flex items-center gap-1.5">
                                 <span>{r.room_type}</span>
                                 {isNewType && (
-                                  <span className="text-[9px] bg-purple-100 text-[#5e2b9d] px-1 py-0.2 rounded font-medium">
+                                  <span className="text-[9px] bg-purple-100 text-[#1868DB] px-1 py-0.2 rounded font-medium">
                                     New Type
                                   </span>
                                 )}
@@ -649,7 +649,7 @@ export default function BulkUploadRoomsModal({
               size="sm"
               disabled={isSubmitting || parsedRows.length === 0 || analysis.validRoomsToCreate === 0}
               onClick={handleConfirmUpload}
-              className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs rounded-md cursor-pointer font-medium px-4 h-9 shadow-2xs"
+              className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs rounded-md cursor-pointer font-medium px-4 h-9 shadow-2xs"
             >
               {isSubmitting ? (
                 <>

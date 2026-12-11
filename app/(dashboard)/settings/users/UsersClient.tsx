@@ -146,7 +146,7 @@ export function UsersClient({
         <Button
           size="sm"
           onClick={() => setIsAddOpen(true)}
-          className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 font-medium px-4 cursor-pointer rounded-md"
+          className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 font-medium px-4 cursor-pointer rounded-md"
         >
           <Plus className="h-4 w-4 mr-1.5" />
           Invite Staff Member
@@ -186,7 +186,7 @@ export function UsersClient({
       {/* Staff Table */}
       {filteredUsers.length === 0 ? (
         <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto my-8 shadow-2xs">
-          <div className="w-12 h-12 bg-[#f7f2fd] text-[#5e2b9d] rounded-md flex items-center justify-center mx-auto mb-4">
+          <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <UsersIcon className="h-6 w-6" />
           </div>
           <h3 className="text-base font-medium text-gray-900">No Staff Users Found</h3>
@@ -196,7 +196,7 @@ export function UsersClient({
           <Button
             size="sm"
             onClick={() => setIsAddOpen(true)}
-            className="mt-4 bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-8 cursor-pointer rounded-md font-medium"
+            className="mt-4 bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-8 cursor-pointer rounded-md font-medium"
           >
             <Plus className="h-3.5 w-3.5 mr-1" />
             Invite Staff Member
@@ -222,7 +222,7 @@ export function UsersClient({
                     <div>{u.fullName}</div>
                     <div className="text-[11px] text-gray-400 font-normal">{u.email || '-'}</div>
                   </TableCell>
-                  <TableCell className="text-xs font-medium text-[#5e2b9d]">
+                  <TableCell className="text-xs font-medium text-[#1868DB]">
                     {roleDisplayMap[u.role] || u.role}
                   </TableCell>
                   <TableCell className="text-xs text-gray-600">
@@ -343,7 +343,7 @@ export function UsersClient({
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs rounded-md font-medium cursor-pointer"
+                className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs rounded-md font-medium cursor-pointer"
               >
                 {isSubmitting ? 'Inviting...' : 'Confirm & Onboard'}
               </Button>

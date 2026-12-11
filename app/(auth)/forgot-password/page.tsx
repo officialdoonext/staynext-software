@@ -10,7 +10,7 @@ export default function ForgotPasswordPage() {
     <div className="bg-white border border-gray-200 rounded-md shadow-sm p-8">
       <div className="text-center mb-8">
         <div className="flex justify-center mb-4">
-          <div className="w-10 h-10 bg-[#5e2b9d] rounded-md flex items-center justify-center">
+          <div className="w-10 h-10 bg-[#1868DB] rounded-md flex items-center justify-center">
             <Building2 className="h-6 w-6 text-white" />
           </div>
         </div>
@@ -20,7 +20,7 @@ export default function ForgotPasswordPage() {
       <ForgotPasswordForm />
       <div className="mt-6 text-center text-sm text-gray-500">
         Remember your password?{" "}
-        <Link href="/login" className="text-[#5e2b9d] hover:text-[#4d2282] font-medium cursor-pointer">
+        <Link href="/login" className="text-[#1868DB] hover:text-[#1355B5] font-medium cursor-pointer">
           Sign in
         </Link>
       </div>

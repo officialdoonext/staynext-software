@@ -803,11 +803,11 @@ export default function FrontDeskClient({
               onClick={() => setViewMode('matrix')}
               className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-sm transition-all cursor-pointer ${
                 viewMode === 'matrix'
-                  ? 'bg-white text-[#5e2b9d] shadow-2xs font-semibold'
+                  ? 'bg-white text-[#1868DB] shadow-2xs font-semibold'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
             >
-              <LayoutGrid className="h-3.5 w-3.5 text-[#5e2b9d]" />
+              <LayoutGrid className="h-3.5 w-3.5 text-[#1868DB]" />
               Room Matrix
             </button>
             <button
@@ -815,7 +815,7 @@ export default function FrontDeskClient({
               onClick={() => setViewMode('queues')}
               className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-sm transition-all cursor-pointer ${
                 viewMode === 'queues'
-                  ? 'bg-white text-[#5e2b9d] shadow-2xs font-semibold'
+                  ? 'bg-white text-[#1868DB] shadow-2xs font-semibold'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
             >
@@ -828,7 +828,7 @@ export default function FrontDeskClient({
           <Link href="/reservations/new?type=walkin">
             <Button
               size="sm"
-              className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-8.5 font-medium rounded-md cursor-pointer shadow-2xs"
+              className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-8.5 font-medium rounded-md cursor-pointer shadow-2xs"
             >
               <Plus className="h-3.5 w-3.5 mr-1" />
               Walk-in Check-in
@@ -844,7 +844,7 @@ export default function FrontDeskClient({
           onClick={() => setStatusFilter('all')}
           className={`p-3 rounded-md border cursor-pointer transition-all ${
             statusFilter === 'all'
-              ? 'border-[#5e2b9d] bg-[#f7f2fd]/60 ring-1 ring-[#5e2b9d]/30'
+              ? 'border-[#1868DB] bg-[#EFF6FF]/60 ring-1 ring-[#1868DB]/30'
               : 'border-gray-200 bg-white hover:border-gray-300'
           }`}
         >
@@ -970,7 +970,7 @@ export default function FrontDeskClient({
                 placeholder="Search room number, room category, or in-house guest name..."
                 value={matrixSearch}
                 onChange={(e) => setMatrixSearch(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -1027,7 +1027,7 @@ export default function FrontDeskClient({
                     className="p-3.5 bg-gray-50/70 hover:bg-gray-50 border-b border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 cursor-pointer select-none transition-colors"
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className="h-8 w-8 rounded-md bg-[#5e2b9d]/10 text-[#5e2b9d] flex items-center justify-center font-bold">
+                      <div className="h-8 w-8 rounded-md bg-[#1868DB]/10 text-[#1868DB] flex items-center justify-center font-bold">
                         <BedDouble className="h-4 w-4" />
                       </div>
                       <div>
@@ -1317,7 +1317,7 @@ export default function FrontDeskClient({
                                             room.base_rate
                                           )
                                         }
-                                        className="h-7 text-[10px] font-medium bg-[#5e2b9d] hover:bg-[#4d2282] text-white rounded-sm cursor-pointer"
+                                        className="h-7 text-[10px] font-medium bg-[#1868DB] hover:bg-[#1355B5] text-white rounded-sm cursor-pointer"
                                       >
                                         <CalendarPlus className="h-3 w-3 mr-0.5" /> Extend
                                       </Button>
@@ -1433,7 +1433,7 @@ export default function FrontDeskClient({
                 placeholder="Search by reg #, guest name, phone, room, or origin..."
                 value={queueSearchTerm}
                 onChange={(e) => setQueueSearchTerm(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -1442,7 +1442,7 @@ export default function FrontDeskClient({
                 type="button"
                 onClick={() => setActiveTab('arrivals')}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
-                  activeTab === 'arrivals' ? 'bg-[#5e2b9d] text-white' : 'bg-gray-100 text-gray-600'
+                  activeTab === 'arrivals' ? 'bg-[#1868DB] text-white' : 'bg-gray-100 text-gray-600'
                 }`}
               >
                 Arrivals ({arrivals.length})
@@ -1451,7 +1451,7 @@ export default function FrontDeskClient({
                 type="button"
                 onClick={() => setActiveTab('departures')}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
-                  activeTab === 'departures' ? 'bg-[#5e2b9d] text-white' : 'bg-gray-100 text-gray-600'
+                  activeTab === 'departures' ? 'bg-[#1868DB] text-white' : 'bg-gray-100 text-gray-600'
                 }`}
               >
                 Departures ({departures.length})
@@ -1460,7 +1460,7 @@ export default function FrontDeskClient({
                 type="button"
                 onClick={() => setActiveTab('in_house')}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
-                  activeTab === 'in_house' ? 'bg-[#5e2b9d] text-white' : 'bg-gray-100 text-gray-600'
+                  activeTab === 'in_house' ? 'bg-[#1868DB] text-white' : 'bg-gray-100 text-gray-600'
                 }`}
               >
                 In-House ({inHouse.length})
@@ -1501,7 +1501,7 @@ export default function FrontDeskClient({
                       <td className="px-3.5 py-3">
                         <span className="font-semibold text-gray-900 block">{item.resNumber}</span>
                         <span className="text-[10px] text-gray-400 block">{item.roomType}</span>
-                        <span className="text-[9px] text-[#5e2b9d] font-mono">
+                        <span className="text-[9px] text-[#1868DB] font-mono">
                           Reg: {item.guestRegNumber}
                         </span>
                       </td>
@@ -1543,7 +1543,7 @@ export default function FrontDeskClient({
                       {/* 3. Room & Key Card */}
                       <td className="px-3.5 py-3">
                         {item.roomNumber && item.roomNumber !== 'Unallocated' ? (
-                          <span className="font-semibold text-[#5e2b9d] text-xs block">
+                          <span className="font-semibold text-[#1868DB] text-xs block">
                             Room {item.roomNumber}
                           </span>
                         ) : (
@@ -1702,7 +1702,7 @@ export default function FrontDeskClient({
                                   item.balance
                                 )
                               }
-                              className="h-7 px-2.5 text-xs text-[#5e2b9d] hover:bg-[#f7f2fd] border-[#dfcef6] rounded-sm cursor-pointer font-medium"
+                              className="h-7 px-2.5 text-xs text-[#1868DB] hover:bg-[#EFF6FF] border-[#BFDBFE] rounded-sm cursor-pointer font-medium"
                             >
                               <DoorClosed className="h-3 w-3 mr-1" />
                               Check Out
@@ -1778,7 +1778,7 @@ export default function FrontDeskClient({
                   placeholder="e.g. CARD-101, KEY-A"
                   value={assignedKeyCard}
                   onChange={(e) => setAssignedKeyCard(e.target.value)}
-                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
             </div>
@@ -1817,7 +1817,7 @@ export default function FrontDeskClient({
                   Extend Stay: {extendStayItem.guestName}
                 </h3>
                 {extendStayItem.roomNumber && (
-                  <p className="text-[10px] text-[#5e2b9d] font-medium mt-0.5">
+                  <p className="text-[10px] text-[#1868DB] font-medium mt-0.5">
                     Room {extendStayItem.roomNumber}
                   </p>
                 )}
@@ -1872,7 +1872,7 @@ export default function FrontDeskClient({
                   placeholder={extendStayItem?.baseRate ? String(extendStayItem.baseRate) : '0.00'}
                   value={extraStayCharges}
                   onChange={(e) => setExtraStayCharges(e.target.value === '' ? '' : Number(e.target.value))}
-                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
                 <span className="text-[10px] text-gray-400 mt-0.5 block">
                   Added to reservation folio automatically.
@@ -1893,7 +1893,7 @@ export default function FrontDeskClient({
                 size="sm"
                 onClick={handleConfirmExtendStay}
                 disabled={actionLoading === 'extend-stay'}
-                className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-8 rounded-md cursor-pointer font-medium"
+                className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-8 rounded-md cursor-pointer font-medium"
               >
                 Confirm Extension
               </Button>
@@ -2032,7 +2032,7 @@ export default function FrontDeskClient({
                 size="sm"
                 onClick={handleConfirmChangeRoom}
                 disabled={actionLoading === 'change-room'}
-                className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-8 rounded-md cursor-pointer font-medium"
+                className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-8 rounded-md cursor-pointer font-medium"
               >
                 Reassign Room
               </Button>
@@ -2078,7 +2078,7 @@ export default function FrontDeskClient({
                   value={collectAmount}
                   max={paymentGuest.balance}
                   onChange={(e) => setCollectAmount(e.target.value === '' ? '' : Number(e.target.value))}
-                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d] font-semibold text-emerald-700"
+                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB] font-semibold text-emerald-700"
                 />
               </div>
 
@@ -2108,7 +2108,7 @@ export default function FrontDeskClient({
                   placeholder="UPI Ref # / UTR / Auth Code"
                   value={collectRef}
                   onChange={(e) => setCollectRef(e.target.value)}
-                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
             </div>
@@ -2152,7 +2152,7 @@ export default function FrontDeskClient({
                 <Button
                   size="sm"
                   onClick={() => window.print()}
-                  className="bg-[#5e2b9d] text-white text-xs h-8 rounded-sm cursor-pointer"
+                  className="bg-[#1868DB] text-white text-xs h-8 rounded-sm cursor-pointer"
                 >
                   <Printer className="h-3 w-3 mr-1" /> Print
                 </Button>

@@ -158,7 +158,7 @@ export default function MaintenanceForm({
         <Card className="border-gray-200 rounded-md shadow-2xs">
           <CardHeader className="pb-3 border-b border-gray-100">
             <CardTitle className="text-sm font-medium text-gray-900 flex items-center gap-2">
-              <Wrench className="h-4 w-4 text-[#5e2b9d]" />
+              <Wrench className="h-4 w-4 text-[#1868DB]" />
               Work Order Specifications
             </CardTitle>
           </CardHeader>
@@ -215,7 +215,7 @@ export default function MaintenanceForm({
                   value={formData.estimated_cost}
                   onChange={handleChange}
                   placeholder="0.00"
-                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -229,7 +229,7 @@ export default function MaintenanceForm({
                   value={formData.title}
                   onChange={handleChange}
                   placeholder="e.g. Master bathroom faucet dripping continuously"
-                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   required
                 />
               </div>
@@ -244,7 +244,7 @@ export default function MaintenanceForm({
                   onChange={handleChange}
                   rows={3}
                   placeholder="Provide complete breakdown of the malfunction, technician notes, or parts required..."
-                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   required
                 />
               </div>
@@ -262,7 +262,7 @@ export default function MaintenanceForm({
           <Button
             type="submit"
             disabled={loading}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white font-medium text-xs h-9 rounded-md cursor-pointer"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white font-medium text-xs h-9 rounded-md cursor-pointer"
           >
             {loading ? (
               <>

@@ -255,20 +255,20 @@ export function InventoryClient({
         <div className="flex items-center gap-2">
           <Link href="/inventory/suppliers">
             <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium">
-              <Building2 className="h-4 w-4 mr-1.5 text-[#5e2b9d]" />
+              <Building2 className="h-4 w-4 mr-1.5 text-[#1868DB]" />
               Suppliers Directory
             </Button>
           </Link>
           <Link href="/inventory/purchase-orders">
             <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium">
-              <FileText className="h-4 w-4 mr-1.5 text-[#5e2b9d]" />
+              <FileText className="h-4 w-4 mr-1.5 text-[#1868DB]" />
               Purchase Orders
             </Button>
           </Link>
           <Button
             size="sm"
             onClick={() => setIsAddItemOpen(true)}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
           >
             <Plus className="h-4 w-4 mr-1.5" />
             Add SKU Item
@@ -304,7 +304,7 @@ export function InventoryClient({
         </div>
         <div className="bg-white p-4 rounded-md border border-gray-200 shadow-2xs">
           <span className="text-xs text-gray-500 font-medium">Registered Vendors</span>
-          <p className="text-2xl font-medium text-[#5e2b9d] mt-2">{suppliers.length}</p>
+          <p className="text-2xl font-medium text-[#1868DB] mt-2">{suppliers.length}</p>
           <p className="text-[11px] text-gray-500 mt-0.5">Approved supply partners</p>
         </div>
       </div>
@@ -318,7 +318,7 @@ export function InventoryClient({
             placeholder="Search SKU, item name, category..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
           />
         </div>
         <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -338,7 +338,7 @@ export function InventoryClient({
 
       {filteredItems.length === 0 ? (
         <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto my-8 shadow-2xs">
-          <div className="w-12 h-12 bg-[#f7f2fd] text-[#5e2b9d] rounded-md flex items-center justify-center mx-auto mb-4">
+          <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <Boxes className="h-6 w-6" />
           </div>
           <h3 className="text-base font-medium text-gray-900 font-sora">No Items Found</h3>
@@ -366,7 +366,7 @@ export function InventoryClient({
             <TableBody>
               {filteredItems.map((item) => (
                 <TableRow key={item.id} className="hover:bg-gray-50/50">
-                  <TableCell className="font-mono text-xs font-medium text-[#5e2b9d]">
+                  <TableCell className="font-mono text-xs font-medium text-[#1868DB]">
                     {item.sku}
                   </TableCell>
                   <TableCell className="text-xs font-medium text-gray-900">
@@ -417,7 +417,7 @@ export function InventoryClient({
                             notes: 'Restock shipment received',
                           })
                         }}
-                        className="h-7 px-2 text-xs border-gray-200 text-gray-700 hover:bg-[#f7f2fd] hover:text-[#5e2b9d] cursor-pointer rounded-md"
+                        className="h-7 px-2 text-xs border-gray-200 text-gray-700 hover:bg-[#EFF6FF] hover:text-[#1868DB] cursor-pointer rounded-md"
                       >
                         <SlidersHorizontal className="h-3 w-3 mr-1" />
                         Adjust
@@ -459,7 +459,7 @@ export function InventoryClient({
                   value={itemForm.name}
                   onChange={(e) => setItemForm({ ...itemForm, name: e.target.value })}
                   required
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -470,7 +470,7 @@ export function InventoryClient({
                   placeholder="e.g. LIN-Q-01"
                   value={itemForm.sku}
                   onChange={(e) => setItemForm({ ...itemForm, sku: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
             </div>
@@ -512,7 +512,7 @@ export function InventoryClient({
                   placeholder="pcs, kg, ltr, box"
                   value={itemForm.unit}
                   onChange={(e) => setItemForm({ ...itemForm, unit: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -524,7 +524,7 @@ export function InventoryClient({
                   placeholder="0.00"
                   value={itemForm.unitPrice}
                   onChange={(e) => setItemForm({ ...itemForm, unitPrice: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -536,7 +536,7 @@ export function InventoryClient({
                   value={itemForm.currentStock}
                   onChange={(e) => setItemForm({ ...itemForm, currentStock: e.target.value })}
                   placeholder="0"
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
             </div>
@@ -551,7 +551,7 @@ export function InventoryClient({
                 value={itemForm.minimumStock}
                 onChange={(e) => setItemForm({ ...itemForm, minimumStock: e.target.value })}
                 placeholder="e.g. 10"
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -569,7 +569,7 @@ export function InventoryClient({
                 type="submit"
                 disabled={isSubmitting}
                 size="sm"
-                className="text-xs bg-[#5e2b9d] hover:bg-[#4d2282] text-white cursor-pointer rounded-md font-medium"
+                className="text-xs bg-[#1868DB] hover:bg-[#1355B5] text-white cursor-pointer rounded-md font-medium"
               >
                 {isSubmitting ? 'Saving...' : 'Add Item'}
               </Button>
@@ -619,7 +619,7 @@ export function InventoryClient({
                   onClick={() => setAdjustForm({ ...adjustForm, transactionType: 'adjustment' })}
                   className={`p-2 text-xs rounded-md border text-center cursor-pointer ${
                     adjustForm.transactionType === 'adjustment'
-                      ? 'border-[#5e2b9d] bg-[#f7f2fd] text-[#5e2b9d] font-medium'
+                      ? 'border-[#1868DB] bg-[#EFF6FF] text-[#1868DB] font-medium'
                       : 'border-gray-200 text-gray-700'
                   }`}
                 >
@@ -637,7 +637,7 @@ export function InventoryClient({
                 onChange={(e) => setAdjustForm({ ...adjustForm, quantity: e.target.value as any })}
                 placeholder="1"
                 required
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -648,7 +648,7 @@ export function InventoryClient({
                 placeholder="e.g. Delivery intake, damaged goods, room restocking"
                 value={adjustForm.notes}
                 onChange={(e) => setAdjustForm({ ...adjustForm, notes: e.target.value })}
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -666,7 +666,7 @@ export function InventoryClient({
                 type="submit"
                 disabled={isSubmitting}
                 size="sm"
-                className="text-xs bg-[#5e2b9d] hover:bg-[#4d2282] text-white cursor-pointer rounded-md font-medium"
+                className="text-xs bg-[#1868DB] hover:bg-[#1355B5] text-white cursor-pointer rounded-md font-medium"
               >
                 {isSubmitting ? 'Adjusting...' : 'Update Stock'}
               </Button>

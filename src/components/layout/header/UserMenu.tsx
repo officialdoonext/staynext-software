@@ -59,7 +59,7 @@ export default function UserMenu({ user }: UserMenuProps) {
           type="button"
           className="flex items-center gap-2.5 p-1 rounded-md hover:bg-gray-100 transition-colors focus:outline-none cursor-pointer"
         >
-          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-[#5e2b9d] text-white font-medium text-xs shadow-xs">
+          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-[#1868DB] text-white font-medium text-xs shadow-xs">
             {initials}
           </div>
           <div className="hidden sm:flex flex-col text-left">

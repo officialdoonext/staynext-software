@@ -83,7 +83,7 @@ export default function RevenueChart({ data }: RevenueChartProps) {
         <Line
           type="monotone"
           dataKey="revenue"
-          stroke="#5e2b9d"
+          stroke="#1868DB"
           strokeWidth={2}
           dot={false}
           activeDot={{ r: 4, strokeWidth: 0 }}

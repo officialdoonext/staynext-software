@@ -188,7 +188,7 @@ export function ContractsClient({
           <Button
             size="sm"
             onClick={() => setIsAddOpen(true)}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
           >
             <Plus className="h-4 w-4 mr-1.5" />
             New Contract
@@ -214,14 +214,14 @@ export function ContractsClient({
             placeholder="Search contract #, company..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
           />
         </div>
       </div>
 
       {filtered.length === 0 ? (
         <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto my-8 shadow-2xs">
-          <div className="w-12 h-12 bg-[#f7f2fd] text-[#5e2b9d] rounded-md flex items-center justify-center mx-auto mb-4">
+          <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <FileText className="h-6 w-6" />
           </div>
           <h3 className="text-base font-medium text-gray-900 font-sora">No Contracts Found</h3>
@@ -232,7 +232,7 @@ export function ContractsClient({
             <Button
               size="sm"
               onClick={() => setIsAddOpen(true)}
-              className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white font-medium cursor-pointer rounded-md"
+              className="bg-[#1868DB] hover:bg-[#1355B5] text-white font-medium cursor-pointer rounded-md"
             >
               <Plus className="h-4 w-4 mr-1.5" />
               Contract First Agreement
@@ -257,7 +257,7 @@ export function ContractsClient({
             <TableBody>
               {filtered.map((c) => (
                 <TableRow key={c.id} className="hover:bg-gray-50/50">
-                  <TableCell className="font-mono text-xs font-medium text-[#5e2b9d]">
+                  <TableCell className="font-mono text-xs font-medium text-[#1868DB]">
                     {c.contractNumber}
                   </TableCell>
                   <TableCell className="text-xs font-medium text-gray-900">{c.companyName}</TableCell>
@@ -348,7 +348,7 @@ export function ContractsClient({
                   placeholder="e.g. 15"
                   value={form.roomRateDiscountPercent}
                   onChange={(e) => setForm({ ...form, roomRateDiscountPercent: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -374,7 +374,7 @@ export function ContractsClient({
                   type="checkbox"
                   checked={form.complimentaryBreakfast}
                   onChange={(e) => setForm({ ...form, complimentaryBreakfast: e.target.checked })}
-                  className="rounded text-[#5e2b9d]"
+                  className="rounded text-[#1868DB]"
                 />
                 <span>Include Complimentary Daily Buffet Breakfast</span>
               </label>
@@ -394,7 +394,7 @@ export function ContractsClient({
                 type="submit"
                 disabled={isSubmitting || accounts.length === 0}
                 size="sm"
-                className="text-xs bg-[#5e2b9d] hover:bg-[#4d2282] text-white cursor-pointer rounded-md font-medium"
+                className="text-xs bg-[#1868DB] hover:bg-[#1355B5] text-white cursor-pointer rounded-md font-medium"
               >
                 {isSubmitting ? 'Contracting...' : 'Sign & Contract'}
               </Button>

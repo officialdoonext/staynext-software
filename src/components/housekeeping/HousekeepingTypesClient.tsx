@@ -182,7 +182,7 @@ export default function HousekeepingTypesClient({
       case 'low':
         return 'bg-blue-50 text-blue-700 border-blue-200'
       default:
-        return 'bg-purple-50 text-[#5e2b9d] border-[#dfcef6]'
+        return 'bg-purple-50 text-[#1868DB] border-[#BFDBFE]'
     }
   }
 
@@ -205,7 +205,7 @@ export default function HousekeepingTypesClient({
               <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sora">
                 Housekeeping Types
               </h1>
-              <Badge variant="outline" className="text-[10px] bg-purple-50 text-[#5e2b9d] border-[#dfcef6]">
+              <Badge variant="outline" className="text-[10px] bg-purple-50 text-[#1868DB] border-[#BFDBFE]">
                 QR &amp; Staff Routines
               </Badge>
             </div>
@@ -235,16 +235,16 @@ export default function HousekeepingTypesClient({
             size="sm"
             onClick={handleLoadSamples}
             disabled={sampleLoading || isPending}
-            className="bg-[#f7f2fd] text-[#5e2b9d] hover:bg-[#eee4fa] border border-[#dfcef6] text-xs h-9 font-medium rounded-md cursor-pointer transition-all"
+            className="bg-[#EFF6FF] text-[#1868DB] hover:bg-[#DBEAFE] border border-[#BFDBFE] text-xs h-9 font-medium rounded-md cursor-pointer transition-all"
           >
-            <Sparkles className={`h-4 w-4 mr-1.5 ${sampleLoading ? 'animate-spin' : 'text-[#5e2b9d]'}`} />
+            <Sparkles className={`h-4 w-4 mr-1.5 ${sampleLoading ? 'animate-spin' : 'text-[#1868DB]'}`} />
             {sampleLoading ? 'Generating 8 Types...' : 'Load 8 Sample Types'}
           </Button>
 
           <Button
             size="sm"
             onClick={() => setShowAddForm((prev) => !prev)}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 font-medium rounded-md cursor-pointer"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 font-medium rounded-md cursor-pointer"
           >
             <Plus className="h-4 w-4 mr-1.5" />
             {showAddForm ? 'Hide Form' : 'Add New Type'}
@@ -254,10 +254,10 @@ export default function HousekeepingTypesClient({
 
       {/* 1. ADD NEW TYPE FORM */}
       {showAddForm && (
-        <Card className="border border-[#dfcef6] bg-gradient-to-br from-white to-[#faf7fe] shadow-2xs rounded-md overflow-hidden">
-          <CardHeader className="py-3 px-4 bg-[#f7f2fd]/60 border-b border-[#dfcef6] flex flex-row items-center justify-between">
-            <CardTitle className="text-xs font-semibold text-[#5e2b9d] flex items-center gap-2 font-sora">
-              <Sparkles className="h-4 w-4 text-[#5e2b9d]" />
+        <Card className="border border-[#BFDBFE] bg-gradient-to-br from-white to-[#faf7fe] shadow-2xs rounded-md overflow-hidden">
+          <CardHeader className="py-3 px-4 bg-[#EFF6FF]/60 border-b border-[#BFDBFE] flex flex-row items-center justify-between">
+            <CardTitle className="text-xs font-semibold text-[#1868DB] flex items-center gap-2 font-sora">
+              <Sparkles className="h-4 w-4 text-[#1868DB]" />
               Create Housekeeping Type
             </CardTitle>
             <span className="text-[11px] text-gray-400">
@@ -278,7 +278,7 @@ export default function HousekeepingTypesClient({
                     placeholder="e.g. Deep Cleaning &amp; Steaming"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
 
@@ -295,7 +295,7 @@ export default function HousekeepingTypesClient({
                     value={formData.estimated_minutes}
                     onChange={(e) => setFormData({ ...formData, estimated_minutes: e.target.value as any })}
                     placeholder="e.g. 30"
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
 
@@ -327,7 +327,7 @@ export default function HousekeepingTypesClient({
                   placeholder="e.g. Surface vacuuming, 400-TC linen change, bathroom sanitization, fresh towels replenishment."
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -338,7 +338,7 @@ export default function HousekeepingTypesClient({
                     type="checkbox"
                     checked={formData.is_active}
                     onChange={(e) => setFormData({ ...formData, is_active: e.target.checked })}
-                    className="rounded text-[#5e2b9d] focus:ring-[#5e2b9d] cursor-pointer"
+                    className="rounded text-[#1868DB] focus:ring-[#1868DB] cursor-pointer"
                   />
                   <span>Publish to Room QR code immediately</span>
                 </label>
@@ -365,7 +365,7 @@ export default function HousekeepingTypesClient({
                     type="submit"
                     size="sm"
                     disabled={formSubmitting}
-                    className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-8 font-medium rounded-md cursor-pointer"
+                    className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-8 font-medium rounded-md cursor-pointer"
                   >
                     {formSubmitting ? 'Saving Type...' : 'Save Housekeeping Type'}
                   </Button>
@@ -386,7 +386,7 @@ export default function HousekeepingTypesClient({
               placeholder="Search types by name..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+              className="w-full pl-8 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
             />
           </div>
           <Button
@@ -427,7 +427,7 @@ export default function HousekeepingTypesClient({
         </div>
       ) : typesList.length === 0 ? (
         <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto shadow-2xs">
-          <Sparkles className="h-8 w-8 text-[#5e2b9d] mx-auto mb-3 opacity-60" />
+          <Sparkles className="h-8 w-8 text-[#1868DB] mx-auto mb-3 opacity-60" />
           <h3 className="text-sm font-semibold text-gray-900 font-sora">No Housekeeping Types Found</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             {searchQuery
@@ -439,7 +439,7 @@ export default function HousekeepingTypesClient({
               size="sm"
               onClick={handleLoadSamples}
               disabled={sampleLoading}
-              className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-8 rounded-md cursor-pointer font-medium"
+              className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-8 rounded-md cursor-pointer font-medium"
             >
               <Sparkles className="h-3.5 w-3.5 mr-1.5" />
               Load 8 Standard Types Now
@@ -454,14 +454,14 @@ export default function HousekeepingTypesClient({
               <Card
                 key={type.id}
                 className={`border rounded-md shadow-2xs transition-all bg-white flex flex-col justify-between ${
-                  type.is_active ? 'border-gray-200 hover:border-[#dfcef6]' : 'border-gray-200 opacity-60 bg-gray-50/50'
+                  type.is_active ? 'border-gray-200 hover:border-[#BFDBFE]' : 'border-gray-200 opacity-60 bg-gray-50/50'
                 }`}
               >
                 <CardContent className="p-4 space-y-3">
                   {/* Card Header */}
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-md bg-[#f7f2fd] text-[#5e2b9d] flex items-center justify-center shrink-0">
+                      <div className="w-7 h-7 rounded-md bg-[#EFF6FF] text-[#1868DB] flex items-center justify-center shrink-0">
                         <Sparkles className="h-4 w-4" />
                       </div>
                       <div>
@@ -576,7 +576,7 @@ export default function HousekeepingTypesClient({
                   onClick={() => fetchPage(pNum)}
                   className={`text-xs h-8 w-8 p-0 rounded-md cursor-pointer font-medium ${
                     pNum === currentPage
-                      ? 'bg-[#5e2b9d] text-white hover:bg-[#4d2282]'
+                      ? 'bg-[#1868DB] text-white hover:bg-[#1355B5]'
                       : 'text-gray-600'
                   }`}
                 >

@@ -82,7 +82,7 @@ export default function GuestTrackingClient({
       {/* Header */}
       <div className="flex items-center justify-between pb-3 border-b border-gray-200">
         <div>
-          <span className="text-xs font-semibold text-[#5e2b9d] uppercase tracking-wider block">
+          <span className="text-xs font-semibold text-[#1868DB] uppercase tracking-wider block">
             {hotelName}
           </span>
           <h1 className="text-sm font-semibold text-gray-900">
@@ -94,7 +94,7 @@ export default function GuestTrackingClient({
         {hotelPhone && (
           <a
             href={`tel:${hotelPhone}`}
-            className="p-2 bg-white border border-gray-200 rounded-md text-gray-700 hover:text-[#5e2b9d] cursor-pointer"
+            className="p-2 bg-white border border-gray-200 rounded-md text-gray-700 hover:text-[#1868DB] cursor-pointer"
             title="Call Front Desk"
           >
             <PhoneCall className="h-4 w-4" />
@@ -103,10 +103,10 @@ export default function GuestTrackingClient({
       </div>
 
       {/* Live Timeline Tracker */}
-      <Card className="border-[#dfcef6] bg-white rounded-md shadow-2xs overflow-hidden">
-        <CardHeader className="pb-3 border-b border-gray-100 bg-[#f7f2fd]/40">
+      <Card className="border-[#BFDBFE] bg-white rounded-md shadow-2xs overflow-hidden">
+        <CardHeader className="pb-3 border-b border-gray-100 bg-[#EFF6FF]/40">
           <CardTitle className="text-xs font-semibold text-gray-900 flex items-center justify-between">
-            <span className="flex items-center gap-1.5 text-[#5e2b9d]">
+            <span className="flex items-center gap-1.5 text-[#1868DB]">
               <Clock className="h-4 w-4" />
               Live Status Timeline
             </span>
@@ -126,7 +126,7 @@ export default function GuestTrackingClient({
                   <div
                     className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 z-10 transition-colors ${
                       isPast
-                        ? 'bg-[#5e2b9d] text-white shadow-xs'
+                        ? 'bg-[#1868DB] text-white shadow-xs'
                         : 'bg-white border-2 border-gray-200 text-gray-400'
                     }`}
                   >
@@ -136,7 +136,7 @@ export default function GuestTrackingClient({
                     <span
                       className={`text-xs block ${
                         isCurrent
-                          ? 'font-bold text-[#5e2b9d]'
+                          ? 'font-bold text-[#1868DB]'
                           : isPast
                           ? 'font-medium text-gray-900'
                           : 'text-gray-400'
@@ -193,7 +193,7 @@ export default function GuestTrackingClient({
               </div>
               <div className="flex justify-between font-semibold text-xs text-gray-900 pt-1 border-t border-gray-100">
                 <span>Total:</span>
-                <span className="text-[#5e2b9d]">{formatCurrency(orderData.total_amount)}</span>
+                <span className="text-[#1868DB]">{formatCurrency(orderData.total_amount)}</span>
               </div>
             </div>
           </CardContent>

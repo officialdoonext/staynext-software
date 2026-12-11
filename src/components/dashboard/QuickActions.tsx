@@ -27,7 +27,7 @@ export default function QuickActions() {
     <div className="flex items-center gap-2">
       {/* Primary Action Button */}
       <Link href="/reservations/new">
-        <Button className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white shadow-sm h-9 text-xs font-medium cursor-pointer rounded-md">
+        <Button className="bg-[#1868DB] hover:bg-[#1355B5] text-white shadow-sm h-9 text-xs font-medium cursor-pointer rounded-md">
           <CalendarPlus className="h-4 w-4 mr-1.5" />
           <span>New Reservation</span>
         </Button>
@@ -51,13 +51,13 @@ export default function QuickActions() {
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
             <Link href="/front-desk" className="flex items-center gap-2 cursor-pointer">
-              <DoorClosed className="h-4 w-4 text-[#7e3ec2]" />
+              <DoorClosed className="h-4 w-4 text-[#2E7CF0]" />
               <span className="text-xs font-medium">Process Check-out</span>
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
             <Link href="/guests/new" className="flex items-center gap-2 cursor-pointer">
-              <UserPlus className="h-4 w-4 text-[#5e2b9d]" />
+              <UserPlus className="h-4 w-4 text-[#1868DB]" />
               <span className="text-xs font-medium">Register New Guest</span>
             </Link>
           </DropdownMenuItem>
@@ -65,7 +65,7 @@ export default function QuickActions() {
           <DropdownMenuLabel className="font-medium">Billing &amp; Maintenance</DropdownMenuLabel>
           <DropdownMenuItem asChild>
             <Link href="/billing" className="flex items-center gap-2 cursor-pointer">
-              <Receipt className="h-4 w-4 text-[#5e2b9d]" />
+              <Receipt className="h-4 w-4 text-[#1868DB]" />
               <span className="text-xs font-medium">Generate Folio</span>
             </Link>
           </DropdownMenuItem>

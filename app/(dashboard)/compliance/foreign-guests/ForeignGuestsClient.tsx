@@ -116,7 +116,7 @@ export default function ForeignGuestsClient({ initialGuests }: ForeignGuestsClie
           <Link href="/compliance/form-iii">
             <Button
               size="sm"
-              className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
+              className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
             >
               <FileText className="h-4 w-4 mr-1.5" />
               File Form III (24h)
@@ -134,7 +134,7 @@ export default function ForeignGuestsClient({ initialGuests }: ForeignGuestsClie
             placeholder="Search guest name, passport #, country, room..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
           />
         </div>
 
@@ -147,7 +147,7 @@ export default function ForeignGuestsClient({ initialGuests }: ForeignGuestsClie
                 onClick={() => setStatusFilter(st)}
                 className={`px-2.5 py-1 text-xs rounded-md capitalize cursor-pointer transition-colors ${
                   statusFilter === st
-                    ? 'bg-[#5e2b9d] text-white font-medium'
+                    ? 'bg-[#1868DB] text-white font-medium'
                     : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                 }`}
               >
@@ -258,7 +258,7 @@ export default function ForeignGuestsClient({ initialGuests }: ForeignGuestsClie
                       <Button
                         variant="outline"
                         size="sm"
-                        className="h-7 px-2 text-xs text-[#5e2b9d] hover:bg-[#f7f2fd] border-[#dfcef6] rounded-sm cursor-pointer"
+                        className="h-7 px-2 text-xs text-[#1868DB] hover:bg-[#EFF6FF] border-[#BFDBFE] rounded-sm cursor-pointer"
                       >
                         {g.form_iii_status === 'Pending' ? 'File Now' : 'View Slip'}
                       </Button>

@@ -166,7 +166,7 @@ export function PaymentsClient({ initialPayments, propertyId }: PaymentsClientPr
               })
               setIsRecordOpen(true)
             }}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
           >
             <Plus className="h-4 w-4 mr-1.5" />
             Record Payment
@@ -192,7 +192,7 @@ export function PaymentsClient({ initialPayments, propertyId }: PaymentsClientPr
         </div>
         <div className="bg-white p-4 rounded-md border border-gray-200 shadow-2xs">
           <span className="text-xs font-medium text-gray-600">UPI / QR Collections</span>
-          <p className="text-2xl font-medium text-[#5e2b9d] mt-2">{formatCurrency(upiTotal)}</p>
+          <p className="text-2xl font-medium text-[#1868DB] mt-2">{formatCurrency(upiTotal)}</p>
           <p className="text-[11px] text-purple-700 mt-0.5">Instant Bank Transfer</p>
         </div>
         <div className="bg-white p-4 rounded-md border border-gray-200 shadow-2xs">
@@ -216,7 +216,7 @@ export function PaymentsClient({ initialPayments, propertyId }: PaymentsClientPr
             placeholder="Search ref ID, guest, folio..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
           />
         </div>
         <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -228,7 +228,7 @@ export function PaymentsClient({ initialPayments, propertyId }: PaymentsClientPr
                 onClick={() => setMethodFilter(m)}
                 className={`px-2.5 py-1 text-xs rounded-md uppercase cursor-pointer transition-colors ${
                   methodFilter === m
-                    ? 'bg-[#5e2b9d] text-white font-medium'
+                    ? 'bg-[#1868DB] text-white font-medium'
                     : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                 }`}
               >
@@ -241,7 +241,7 @@ export function PaymentsClient({ initialPayments, propertyId }: PaymentsClientPr
 
       {filtered.length === 0 ? (
         <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto my-8 shadow-2xs">
-          <div className="w-12 h-12 bg-[#f7f2fd] text-[#5e2b9d] rounded-md flex items-center justify-center mx-auto mb-4">
+          <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <CreditCard className="h-6 w-6" />
           </div>
           <h3 className="text-base font-medium text-gray-900 font-sora">No Payment Records Found</h3>
@@ -265,7 +265,7 @@ export function PaymentsClient({ initialPayments, propertyId }: PaymentsClientPr
             <TableBody>
               {filtered.map((pay) => (
                 <TableRow key={pay.id} className="hover:bg-gray-50/50">
-                  <TableCell className="font-mono text-xs font-medium text-[#5e2b9d]">
+                  <TableCell className="font-mono text-xs font-medium text-[#1868DB]">
                     {pay.paymentReference || pay.id.slice(0, 8)}
                   </TableCell>
                   <TableCell className="text-xs text-gray-500">{formatDate(pay.createdAt)}</TableCell>
@@ -317,7 +317,7 @@ export function PaymentsClient({ initialPayments, propertyId }: PaymentsClientPr
                 value={form.amount}
                 onChange={(e) => setForm({ ...form, amount: e.target.value })}
                 required
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -346,7 +346,7 @@ export function PaymentsClient({ initialPayments, propertyId }: PaymentsClientPr
                   type="text"
                   value={form.reference}
                   onChange={(e) => setForm({ ...form, reference: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
             </div>
@@ -358,7 +358,7 @@ export function PaymentsClient({ initialPayments, propertyId }: PaymentsClientPr
                 placeholder="Front desk deposit remarks..."
                 value={form.notes}
                 onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -376,7 +376,7 @@ export function PaymentsClient({ initialPayments, propertyId }: PaymentsClientPr
                 type="submit"
                 disabled={isLoading}
                 size="sm"
-                className="text-xs bg-[#5e2b9d] hover:bg-[#4d2282] text-white cursor-pointer rounded-md font-medium"
+                className="text-xs bg-[#1868DB] hover:bg-[#1355B5] text-white cursor-pointer rounded-md font-medium"
               >
                 {isLoading ? 'Saving...' : 'Record Payment'}
               </Button>

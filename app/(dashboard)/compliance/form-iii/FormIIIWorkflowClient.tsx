@@ -156,7 +156,7 @@ export default function FormIIIWorkflowClient({
             <Button
               variant="outline"
               size="sm"
-              className="text-xs h-9 cursor-pointer rounded-md border-[#dfcef6] text-[#5e2b9d] hover:bg-[#f7f2fd]"
+              className="text-xs h-9 cursor-pointer rounded-md border-[#BFDBFE] text-[#1868DB] hover:bg-[#EFF6FF]"
             >
               <ExternalLink className="h-3.5 w-3.5 mr-1.5" />
               Open Official FRRO Portal
@@ -188,7 +188,7 @@ export default function FormIIIWorkflowClient({
               onClick={() => setReportType('Arrival')}
               className={`py-1.5 text-xs rounded-md font-medium cursor-pointer transition-colors ${
                 reportType === 'Arrival'
-                  ? 'bg-[#5e2b9d] text-white'
+                  ? 'bg-[#1868DB] text-white'
                   : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
               }`}
             >
@@ -199,7 +199,7 @@ export default function FormIIIWorkflowClient({
               onClick={() => setReportType('Departure')}
               className={`py-1.5 text-xs rounded-md font-medium cursor-pointer transition-colors ${
                 reportType === 'Departure'
-                  ? 'bg-[#5e2b9d] text-white'
+                  ? 'bg-[#1868DB] text-white'
                   : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
               }`}
             >
@@ -214,10 +214,10 @@ export default function FormIIIWorkflowClient({
           {/* Official Form III Printable / Verified Manifest Sheet */}
           <div className="md:col-span-2 space-y-4">
             <Card className="border-gray-200 rounded-md shadow-2xs bg-white">
-              <CardHeader className="pb-3 border-b border-gray-100 bg-[#f7f2fd]/40">
+              <CardHeader className="pb-3 border-b border-gray-100 bg-[#EFF6FF]/40">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] font-semibold tracking-wider uppercase text-[#5e2b9d] block">
+                    <span className="text-[10px] font-semibold tracking-wider uppercase text-[#1868DB] block">
                       Government of India &bull; Ministry of Home Affairs
                     </span>
                     <CardTitle className="text-sm font-bold text-gray-900 mt-0.5">
@@ -240,7 +240,7 @@ export default function FormIIIWorkflowClient({
                 {/* 1. Guest Information */}
                 <div>
                   <h4 className="font-semibold text-gray-900 pb-1 border-b border-gray-100 flex items-center gap-1.5">
-                    <User className="h-3.5 w-3.5 text-[#5e2b9d]" />
+                    <User className="h-3.5 w-3.5 text-[#1868DB]" />
                     1. Foreign Guest Profile
                   </h4>
                   <div className="grid grid-cols-2 gap-3 pt-2">
@@ -266,7 +266,7 @@ export default function FormIIIWorkflowClient({
                 {/* 2. Passport & Visa Information */}
                 <div>
                   <h4 className="font-semibold text-gray-900 pb-1 border-b border-gray-100 flex items-center gap-1.5">
-                    <ShieldCheck className="h-3.5 w-3.5 text-[#5e2b9d]" />
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#1868DB]" />
                     2. Passport &amp; Immigration Credentials
                   </h4>
                   <div className="grid grid-cols-2 gap-3 pt-2">
@@ -298,7 +298,7 @@ export default function FormIIIWorkflowClient({
                 {/* 3. Travel Route */}
                 <div>
                   <h4 className="font-semibold text-gray-900 pb-1 border-b border-gray-100 flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5 text-[#5e2b9d]" />
+                    <Clock className="h-3.5 w-3.5 text-[#1868DB]" />
                     3. Travel Route &amp; Purpose
                   </h4>
                   <div className="grid grid-cols-2 gap-3 pt-2">
@@ -324,7 +324,7 @@ export default function FormIIIWorkflowClient({
                 {/* 4. Addresses */}
                 <div>
                   <h4 className="font-semibold text-gray-900 pb-1 border-b border-gray-100 flex items-center gap-1.5">
-                    <Building className="h-3.5 w-3.5 text-[#5e2b9d]" />
+                    <Building className="h-3.5 w-3.5 text-[#1868DB]" />
                     4. Residential Addresses
                   </h4>
                   <div className="space-y-2 pt-2">
@@ -344,10 +344,10 @@ export default function FormIIIWorkflowClient({
 
           {/* Submission & Action Panel */}
           <div className="space-y-5">
-            <Card className="border-[#dfcef6] bg-[#f7f2fd]/30 rounded-md shadow-2xs">
-              <CardHeader className="pb-3 border-b border-[#eee4fa]">
+            <Card className="border-[#BFDBFE] bg-[#EFF6FF]/30 rounded-md shadow-2xs">
+              <CardHeader className="pb-3 border-b border-[#DBEAFE]">
                 <CardTitle className="text-xs font-semibold text-gray-900 flex items-center gap-1.5">
-                  <Download className="h-4 w-4 text-[#5e2b9d]" />
+                  <Download className="h-4 w-4 text-[#1868DB]" />
                   Step 1: Download FRRO Manifest Payload
                 </CardTitle>
               </CardHeader>
@@ -358,13 +358,13 @@ export default function FormIIIWorkflowClient({
                 <Button
                   onClick={handleDownloadJSON}
                   size="sm"
-                  className="w-full bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
+                  className="w-full bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
                 >
                   <Download className="h-3.5 w-3.5 mr-1.5" />
                   Download Form III JSON
                 </Button>
                 <div className="text-[10px] text-gray-400">
-                  Upload this file or manually verify on <a href="https://indianfrro.gov.in/frro/FormC/" target="_blank" rel="noopener noreferrer" className="text-[#5e2b9d] underline">indianfrro.gov.in</a>
+                  Upload this file or manually verify on <a href="https://indianfrro.gov.in/frro/FormC/" target="_blank" rel="noopener noreferrer" className="text-[#1868DB] underline">indianfrro.gov.in</a>
                 </div>
               </CardContent>
             </Card>
@@ -398,7 +398,7 @@ export default function FormIIIWorkflowClient({
                       value={refNumberInput}
                       onChange={(e) => setRefNumberInput(e.target.value)}
                       placeholder="e.g. FRRO/HYD/2026/89421"
-                      className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d] font-mono"
+                      className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB] font-mono"
                       required
                     />
                   </div>

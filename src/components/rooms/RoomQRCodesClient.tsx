@@ -204,7 +204,7 @@ export default function RoomQRCodesClient({
               size="sm"
               onClick={triggerBulkPrint}
               disabled={activeQRs === 0}
-              className="text-xs h-9 rounded-md cursor-pointer border-[#dfcef6] text-[#5e2b9d] hover:bg-[#f7f2fd]"
+              className="text-xs h-9 rounded-md cursor-pointer border-[#BFDBFE] text-[#1868DB] hover:bg-[#EFF6FF]"
             >
               <Printer className="h-3.5 w-3.5 mr-1.5" />
               Print Stickers Sheet
@@ -214,7 +214,7 @@ export default function RoomQRCodesClient({
               size="sm"
               onClick={handleBulkGenerate}
               disabled={loadingAction === 'bulk-gen'}
-              className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 font-medium rounded-md cursor-pointer"
+              className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 font-medium rounded-md cursor-pointer"
             >
               {loadingAction === 'bulk-gen' ? (
                 <>
@@ -257,10 +257,10 @@ export default function RoomQRCodesClient({
               <div className="text-xl font-medium text-red-600 mt-0.5">{revokedQRs}</div>
             </CardContent>
           </Card>
-          <Card className="border-gray-200 rounded-md shadow-2xs bg-[#f7f2fd]/30 border-[#dfcef6]">
+          <Card className="border-gray-200 rounded-md shadow-2xs bg-[#EFF6FF]/30 border-[#BFDBFE]">
             <CardContent className="pt-3.5">
-              <div className="text-[10px] text-[#5e2b9d] font-medium">Total Guest Scans</div>
-              <div className="text-xl font-medium text-[#5e2b9d] mt-0.5">{totalScans}</div>
+              <div className="text-[10px] text-[#1868DB] font-medium">Total Guest Scans</div>
+              <div className="text-xl font-medium text-[#1868DB] mt-0.5">{totalScans}</div>
             </CardContent>
           </Card>
         </div>
@@ -274,7 +274,7 @@ export default function RoomQRCodesClient({
               placeholder="Search room number or category..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+              className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
             />
           </div>
 
@@ -367,7 +367,7 @@ export default function RoomQRCodesClient({
                       <button
                         type="button"
                         onClick={() => setPreviewItem(item)}
-                        className="p-1 border border-gray-200 rounded-sm hover:border-[#5e2b9d] transition-all bg-white cursor-pointer"
+                        className="p-1 border border-gray-200 rounded-sm hover:border-[#1868DB] transition-all bg-white cursor-pointer"
                         title="Click to zoom preview"
                       >
                         <img
@@ -388,7 +388,7 @@ export default function RoomQRCodesClient({
                             variant="ghost"
                             size="sm"
                             onClick={() => triggerPrintSingle(item)}
-                            className="h-7 px-2 text-xs text-gray-700 hover:text-[#5e2b9d] rounded-sm cursor-pointer"
+                            className="h-7 px-2 text-xs text-gray-700 hover:text-[#1868DB] rounded-sm cursor-pointer"
                             title="Print Sticker"
                           >
                             <Printer className="h-3.5 w-3.5 mr-1" />
@@ -409,7 +409,7 @@ export default function RoomQRCodesClient({
                             href={item.guest_url}
                             target="_blank"
                             rel="noreferrer"
-                            className="h-7 px-2 flex items-center text-xs text-[#5e2b9d] hover:bg-[#f7f2fd] rounded-sm cursor-pointer border border-[#dfcef6]"
+                            className="h-7 px-2 flex items-center text-xs text-[#1868DB] hover:bg-[#EFF6FF] rounded-sm cursor-pointer border border-[#BFDBFE]"
                             title="Open Mobile Guest Application"
                           >
                             <ExternalLink className="h-3 w-3 mr-1" />
@@ -421,7 +421,7 @@ export default function RoomQRCodesClient({
                             size="sm"
                             onClick={() => handleGenerate(item.room_id)}
                             disabled={loadingAction === `gen-${item.room_id}`}
-                            className="h-7 w-7 p-0 text-gray-400 hover:text-[#5e2b9d] rounded-sm cursor-pointer"
+                            className="h-7 w-7 p-0 text-gray-400 hover:text-[#1868DB] rounded-sm cursor-pointer"
                             title="Regenerate QR"
                           >
                             <RefreshCw className={`h-3 w-3 ${loadingAction === `gen-${item.room_id}` ? 'animate-spin' : ''}`} />
@@ -444,7 +444,7 @@ export default function RoomQRCodesClient({
                           size="sm"
                           onClick={() => handleGenerate(item.room_id)}
                           disabled={loadingAction === `gen-${item.room_id}`}
-                          className="bg-[#5e2b9d] text-white text-xs h-7 px-2.5 rounded-sm cursor-pointer font-medium"
+                          className="bg-[#1868DB] text-white text-xs h-7 px-2.5 rounded-sm cursor-pointer font-medium"
                         >
                           {loadingAction === `gen-${item.room_id}` ? (
                             <Loader2 className="h-3 w-3 animate-spin mr-1" />
@@ -521,7 +521,7 @@ export default function RoomQRCodesClient({
               <Button
                 size="sm"
                 onClick={() => triggerPrintSingle(previewItem)}
-                className="bg-[#5e2b9d] text-white text-xs h-8 rounded-md cursor-pointer font-medium"
+                className="bg-[#1868DB] text-white text-xs h-8 rounded-md cursor-pointer font-medium"
               >
                 <Printer className="h-3 w-3 mr-1" />
                 Print Sticker
@@ -557,7 +557,7 @@ export default function RoomQRCodesClient({
                       Welcome to
                     </div>
                     <div className="text-base font-bold text-gray-900">{initialProp.name}</div>
-                    <div className="inline-block bg-[#5e2b9d] text-white text-xs font-semibold px-3 py-0.5 rounded-full mt-1">
+                    <div className="inline-block bg-[#1868DB] text-white text-xs font-semibold px-3 py-0.5 rounded-full mt-1">
                       ROOM {item.room_number}
                     </div>
                   </div>
@@ -594,7 +594,7 @@ export default function RoomQRCodesClient({
               {selectedTemplate === 'wall_sticker' && (
                 <>
                   <div className="flex items-center justify-between w-full pb-2 border-b border-gray-200">
-                    <span className="text-xs font-bold text-[#5e2b9d]">{initialProp.name}</span>
+                    <span className="text-xs font-bold text-[#1868DB]">{initialProp.name}</span>
                     <span className="text-xs font-bold text-gray-900">ROOM {item.room_number}</span>
                   </div>
 
@@ -621,7 +621,7 @@ export default function RoomQRCodesClient({
               {/* Template: Keycard Holder */}
               {selectedTemplate === 'keycard' && (
                 <>
-                  <div className="text-xs font-bold text-[#5e2b9d]">{initialProp.name}</div>
+                  <div className="text-xs font-bold text-[#1868DB]">{initialProp.name}</div>
                   <div className="text-sm font-bold text-gray-900 my-1">Room {item.room_number}</div>
                   {item.qr_code_data_url ? (
                     <img

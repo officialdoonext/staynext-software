@@ -101,7 +101,7 @@ export function EmployeeForm({ departments, propertyId }: EmployeeFormProps) {
         <Card className="border-gray-200 shadow-2xs rounded-md">
           <CardHeader className="pb-3 border-b border-gray-100">
             <CardTitle className="text-sm font-medium text-gray-900 flex items-center gap-2 font-sora">
-              <UserPlus className="h-4 w-4 text-[#5e2b9d]" />
+              <UserPlus className="h-4 w-4 text-[#1868DB]" />
               Staff Profile Details
             </CardTitle>
           </CardHeader>
@@ -115,7 +115,7 @@ export function EmployeeForm({ departments, propertyId }: EmployeeFormProps) {
                   value={form.firstName}
                   onChange={(e) => setForm({ ...form, firstName: e.target.value })}
                   required
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -127,7 +127,7 @@ export function EmployeeForm({ departments, propertyId }: EmployeeFormProps) {
                   value={form.lastName}
                   onChange={(e) => setForm({ ...form, lastName: e.target.value })}
                   required
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -138,7 +138,7 @@ export function EmployeeForm({ departments, propertyId }: EmployeeFormProps) {
                   placeholder="r.verma@hotel.com"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -149,7 +149,7 @@ export function EmployeeForm({ departments, propertyId }: EmployeeFormProps) {
                   placeholder="+91 98765 43210"
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -194,7 +194,7 @@ export function EmployeeForm({ departments, propertyId }: EmployeeFormProps) {
                   placeholder="e.g. 3500.00"
                   value={form.salary}
                   onChange={(e) => setForm({ ...form, salary: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
             </div>
@@ -212,7 +212,7 @@ export function EmployeeForm({ departments, propertyId }: EmployeeFormProps) {
             type="submit"
             disabled={isSubmitting}
             size="sm"
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs font-medium cursor-pointer rounded-md"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs font-medium cursor-pointer rounded-md"
           >
             <Save className="h-4 w-4 mr-1.5" />
             {isSubmitting ? 'Onboarding...' : 'Save & Onboard'}

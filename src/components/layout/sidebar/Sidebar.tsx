@@ -159,14 +159,14 @@ export default function Sidebar({ isOpen, mobileOpen, onMobileClose, onToggle }:
       {/* Brand Header */}
       <div className="flex h-16 items-center justify-between px-4 border-b border-gray-200 bg-white">
         <Link href="/dashboard" className="flex items-center gap-3 cursor-pointer">
-          <div className="flex h-9 w-9 items-center justify-center rounded-md bg-[#5e2b9d] text-white shadow-sm">
+          <div className="flex h-9 w-9 items-center justify-center rounded-md bg-[#1868DB] text-white shadow-sm">
             <Hotel className="h-5 w-5" />
           </div>
           <div className="flex flex-col">
             <span className="text-base font-semibold tracking-tight text-gray-900 leading-none">
               STAYNEXT
             </span>
-            <span className="text-[10px] font-medium uppercase tracking-wider text-[#5e2b9d] mt-0.5">
+            <span className="text-[10px] font-medium uppercase tracking-wider text-[#1868DB] mt-0.5">
               Hotel &amp; Resort SaaS
             </span>
           </div>
@@ -229,12 +229,12 @@ export default function Sidebar({ isOpen, mobileOpen, onMobileClose, onToggle }:
                         className={cn(
                           "w-full flex items-center justify-between px-3 py-2 text-sm font-medium rounded-md transition-colors cursor-pointer",
                           isActive
-                            ? "bg-[#f7f2fd] text-[#5e2b9d]"
+                            ? "bg-[#EFF6FF] text-[#1868DB]"
                             : "text-gray-700 hover:bg-gray-100 hover:text-gray-900"
                         )}
                       >
                         <div className="flex items-center gap-3">
-                          <Icon className={cn("h-4 w-4 shrink-0", isActive ? "text-[#5e2b9d]" : "text-gray-500")} />
+                          <Icon className={cn("h-4 w-4 shrink-0", isActive ? "text-[#1868DB]" : "text-gray-500")} />
                           <span>{item.title}</span>
                         </div>
                         {isExpanded ? (
@@ -255,7 +255,7 @@ export default function Sidebar({ isOpen, mobileOpen, onMobileClose, onToggle }:
                                 className={cn(
                                   "block px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer",
                                   isSubActive
-                                    ? "bg-[#f7f2fd] text-[#5e2b9d] font-semibold"
+                                    ? "bg-[#EFF6FF] text-[#1868DB] font-semibold"
                                     : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
                                 )}
                               >
@@ -276,11 +276,11 @@ export default function Sidebar({ isOpen, mobileOpen, onMobileClose, onToggle }:
                     className={cn(
                       "flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors cursor-pointer",
                       isActive
-                        ? "bg-[#f7f2fd] text-[#5e2b9d] border-l-2 border-[#5e2b9d]"
+                        ? "bg-[#EFF6FF] text-[#1868DB] border-l-2 border-[#1868DB]"
                         : "text-gray-700 hover:bg-gray-100 hover:text-gray-900"
                     )}
                   >
-                    <Icon className={cn("h-4 w-4 shrink-0", isActive ? "text-[#5e2b9d]" : "text-gray-500")} />
+                    <Icon className={cn("h-4 w-4 shrink-0", isActive ? "text-[#1868DB]" : "text-gray-500")} />
                     <span>{item.title}</span>
                   </Link>
                 )
@@ -307,7 +307,7 @@ export default function Sidebar({ isOpen, mobileOpen, onMobileClose, onToggle }:
       {/* Brand Header (Icon Only) */}
       <div className="flex h-16 w-full items-center justify-center border-b border-gray-200 bg-white relative">
         <Link href="/dashboard" className="cursor-pointer" title="STAYNEXT Dashboard">
-          <div className="flex h-9 w-9 items-center justify-center rounded-md bg-[#5e2b9d] text-white shadow-sm hover:scale-105 transition-transform">
+          <div className="flex h-9 w-9 items-center justify-center rounded-md bg-[#1868DB] text-white shadow-sm hover:scale-105 transition-transform">
             <Hotel className="h-5 w-5" />
           </div>
         </Link>
@@ -318,7 +318,7 @@ export default function Sidebar({ isOpen, mobileOpen, onMobileClose, onToggle }:
         <button
           type="button"
           onClick={onToggle}
-          className="my-2 p-1.5 text-gray-400 hover:text-[#5e2b9d] hover:bg-[#f7f2fd] rounded-md transition-colors cursor-pointer"
+          className="my-2 p-1.5 text-gray-400 hover:text-[#1868DB] hover:bg-[#EFF6FF] rounded-md transition-colors cursor-pointer"
           title="Expand sidebar"
           aria-label="Expand sidebar"
         >
@@ -355,14 +355,14 @@ export default function Sidebar({ isOpen, mobileOpen, onMobileClose, onToggle }:
                       className={cn(
                         "flex h-10 w-10 items-center justify-center rounded-lg transition-all cursor-pointer relative",
                         isActive || isHovered
-                          ? "bg-[#f7f2fd] text-[#5e2b9d] shadow-xs font-semibold ring-1 ring-[#5e2b9d]/30"
+                          ? "bg-[#EFF6FF] text-[#1868DB] shadow-xs font-semibold ring-1 ring-[#1868DB]/30"
                           : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
                       )}
                       aria-label={item.title}
                     >
-                      <Icon className={cn("h-5 w-5 shrink-0", (isActive || isHovered) ? "text-[#5e2b9d]" : "text-gray-600")} />
+                      <Icon className={cn("h-5 w-5 shrink-0", (isActive || isHovered) ? "text-[#1868DB]" : "text-gray-600")} />
                       {isActive && (
-                        <span className="absolute -left-2 top-2 bottom-2 w-1 bg-[#5e2b9d] rounded-r-full" />
+                        <span className="absolute -left-2 top-2 bottom-2 w-1 bg-[#1868DB] rounded-r-full" />
                       )}
                     </Link>
                   </div>
@@ -414,7 +414,7 @@ export default function Sidebar({ isOpen, mobileOpen, onMobileClose, onToggle }:
           {/* Flyout Header */}
           <div className="px-3 py-1.5 border-b border-gray-100 mb-1 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="p-1 rounded bg-[#f7f2fd] text-[#5e2b9d]">
+              <div className="p-1 rounded bg-[#EFF6FF] text-[#1868DB]">
                 {React.createElement(iconMap[activeFlyout.item.icon || 'LayoutDashboard'] || LayoutDashboard, {
                   className: "h-4 w-4"
                 })}
@@ -441,13 +441,13 @@ export default function Sidebar({ isOpen, mobileOpen, onMobileClose, onToggle }:
                     className={cn(
                       "flex items-center justify-between px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer",
                       isSubActive
-                        ? "bg-[#f7f2fd] text-[#5e2b9d] font-semibold"
+                        ? "bg-[#EFF6FF] text-[#1868DB] font-semibold"
                         : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
                     )}
                   >
                     <span>{sub.title}</span>
                     {isSubActive && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#5e2b9d]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#1868DB]" />
                     )}
                   </Link>
                 )
@@ -457,7 +457,7 @@ export default function Sidebar({ isOpen, mobileOpen, onMobileClose, onToggle }:
             <Link
               href={activeFlyout.item.href || '#'}
               onClick={() => setHoveredFlyout(null)}
-              className="flex items-center justify-between px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-[#f7f2fd] hover:text-[#5e2b9d] rounded-md transition-colors mt-1"
+              className="flex items-center justify-between px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-[#EFF6FF] hover:text-[#1868DB] rounded-md transition-colors mt-1"
             >
               <span>Open {activeFlyout.item.title}</span>
               <ExternalLink className="h-3 w-3 opacity-50" />

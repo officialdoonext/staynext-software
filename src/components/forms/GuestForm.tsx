@@ -184,7 +184,7 @@ export default function GuestForm() {
         <Card className="border-gray-200 rounded-md shadow-2xs">
           <CardHeader className="pb-3 border-b border-gray-100">
             <CardTitle className="text-sm font-medium text-gray-900 flex items-center gap-2">
-              <User className="h-4 w-4 text-[#5e2b9d]" />
+              <User className="h-4 w-4 text-[#1868DB]" />
               Personal &amp; Identity Documentation
             </CardTitle>
           </CardHeader>
@@ -209,7 +209,7 @@ export default function GuestForm() {
                   value={formData.first_name}
                   onChange={handleChange}
                   placeholder="Rahul"
-                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   required
                 />
               </div>
@@ -222,7 +222,7 @@ export default function GuestForm() {
                   value={formData.last_name}
                   onChange={handleChange}
                   placeholder="Sharma"
-                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   required
                 />
               </div>
@@ -255,7 +255,7 @@ export default function GuestForm() {
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="+91 98765 43210"
-                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -267,7 +267,7 @@ export default function GuestForm() {
                   value={formData.whatsapp_number}
                   onChange={handleChange}
                   placeholder="+91 98765 43210"
-                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -279,7 +279,7 @@ export default function GuestForm() {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="rahul.sharma@example.com"
-                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -301,7 +301,7 @@ export default function GuestForm() {
                   name="nationality"
                   value={formData.nationality}
                   onChange={handleChange}
-                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -324,7 +324,7 @@ export default function GuestForm() {
                   value={formData.id_number}
                   onChange={handleChange}
                   placeholder="XXXX-XXXX-XXXX"
-                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -337,7 +337,7 @@ export default function GuestForm() {
                   value={formData.address}
                   onChange={handleChange}
                   placeholder="Flat / House #, Street Name, Area"
-                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -349,7 +349,7 @@ export default function GuestForm() {
                   value={formData.city}
                   onChange={handleChange}
                   placeholder="Mumbai"
-                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -362,7 +362,7 @@ export default function GuestForm() {
                     value={formData.state}
                     onChange={handleChange}
                     placeholder="Maharashtra"
-                    className="w-full px-2.5 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-2.5 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                   <input
                     type="text"
@@ -370,7 +370,7 @@ export default function GuestForm() {
                     value={formData.pincode}
                     onChange={handleChange}
                     placeholder="400001"
-                    className="w-full px-2.5 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-2.5 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
               </div>
@@ -384,7 +384,7 @@ export default function GuestForm() {
                   value={formData.company_name}
                   onChange={handleChange}
                   placeholder="e.g. Tata Consultancy Services"
-                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -396,7 +396,7 @@ export default function GuestForm() {
                   value={formData.company_gstin}
                   onChange={handleChange}
                   placeholder="e.g. 27AAAAA0000A1Z5"
-                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d] uppercase"
+                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB] uppercase"
                 />
               </div>
 
@@ -429,7 +429,7 @@ export default function GuestForm() {
                     name="is_vip"
                     checked={formData.is_vip}
                     onChange={handleChange}
-                    className="h-4 w-4 rounded border-gray-300 text-[#5e2b9d] focus:ring-[#5e2b9d] cursor-pointer"
+                    className="h-4 w-4 rounded border-gray-300 text-[#1868DB] focus:ring-[#1868DB] cursor-pointer"
                   />
                   <span className="font-medium text-amber-700 flex items-center gap-1">
                     <Crown className="h-3.5 w-3.5" />
@@ -461,7 +461,7 @@ export default function GuestForm() {
                   onChange={handleChange}
                   rows={2}
                   placeholder="e.g. Vegetarian diet, high floor room, feather-free pillows."
-                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
             </div>
@@ -478,7 +478,7 @@ export default function GuestForm() {
           <Button
             type="submit"
             disabled={loading}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white font-medium text-xs h-9 rounded-md cursor-pointer"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white font-medium text-xs h-9 rounded-md cursor-pointer"
           >
             {loading ? (
               <>

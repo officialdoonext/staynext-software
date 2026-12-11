@@ -84,13 +84,13 @@ export function BookingEngineClient({ property, channelsCount }: BookingEngineCl
         <div className="flex items-center gap-2">
           <Link href="/booking-engine/channels">
             <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium">
-              <Radio className="h-4 w-4 mr-1.5 text-[#5e2b9d]" />
+              <Radio className="h-4 w-4 mr-1.5 text-[#1868DB]" />
               OTA Channels ({channelsCount})
             </Button>
           </Link>
           <Link href="/booking-engine/promotions">
             <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium">
-              <Tag className="h-4 w-4 mr-1.5 text-[#5e2b9d]" />
+              <Tag className="h-4 w-4 mr-1.5 text-[#1868DB]" />
               Direct Perks &amp; Banners
             </Button>
           </Link>
@@ -138,7 +138,7 @@ export function BookingEngineClient({ property, channelsCount }: BookingEngineCl
               <Button
                 size="sm"
                 onClick={handleCopyEmbed}
-                className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs shrink-0 cursor-pointer rounded-md font-medium"
+                className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs shrink-0 cursor-pointer rounded-md font-medium"
               >
                 <Copy className="h-4 w-4 mr-1.5" />
                 {embedCodeCopied ? 'Copied!' : 'Copy Code'}
@@ -162,7 +162,7 @@ export function BookingEngineClient({ property, channelsCount }: BookingEngineCl
       <Card className="border-gray-200 shadow-2xs rounded-md">
         <CardHeader className="pb-3 border-b border-gray-100">
           <CardTitle className="text-base font-medium font-sora text-gray-900 flex items-center gap-2">
-            <Sliders className="h-4 w-4 text-[#5e2b9d]" />
+            <Sliders className="h-4 w-4 text-[#1868DB]" />
             Direct Booking Rules &amp; Policies
           </CardTitle>
         </CardHeader>
@@ -193,7 +193,7 @@ export function BookingEngineClient({ property, channelsCount }: BookingEngineCl
                 placeholder="e.g. 20"
                 value={minDeposit}
                 onChange={(e) => setMinDeposit(e.target.value)}
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -205,7 +205,7 @@ export function BookingEngineClient({ property, channelsCount }: BookingEngineCl
                 placeholder="e.g. 48"
                 value={cancelHours}
                 onChange={(e) => setCancelHours(e.target.value)}
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
           </div>
@@ -215,7 +215,7 @@ export function BookingEngineClient({ property, channelsCount }: BookingEngineCl
               size="sm"
               disabled={isSaving}
               onClick={handleSavePolicies}
-              className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs font-medium cursor-pointer rounded-md"
+              className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs font-medium cursor-pointer rounded-md"
             >
               <Save className="h-4 w-4 mr-1.5" />
               {isSaving ? 'Updating...' : 'Save Policies'}

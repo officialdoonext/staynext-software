@@ -123,7 +123,7 @@ export default function StatutoryGuestRegisterClient({ initialRecords }: Statuto
           <Button
             size="sm"
             onClick={handlePrint}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
           >
             <Printer className="h-4 w-4 mr-1.5" />
             Print Statutory Register
@@ -153,7 +153,7 @@ export default function StatutoryGuestRegisterClient({ initialRecords }: Statuto
             placeholder="Search by serial #, guest name, mobile, Aadhaar, room..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
           />
         </div>
 

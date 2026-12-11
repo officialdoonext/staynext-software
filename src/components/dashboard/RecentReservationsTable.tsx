@@ -46,7 +46,7 @@ export default function RecentReservationsTable({ reservations }: RecentReservat
         <TableBody>
           {reservations.map((row) => (
             <TableRow key={row.id}>
-              <TableCell className="font-mono text-xs font-medium text-[#5e2b9d]">
+              <TableCell className="font-mono text-xs font-medium text-[#1868DB]">
                 <Link href={`/reservations?id=${row.id}`} className="hover:underline cursor-pointer">
                   {row.reservation_number}
                 </Link>

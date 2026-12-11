@@ -47,7 +47,7 @@ export default function SearchModal({ open, onOpenChange }: SearchModalProps) {
                   onClick={() => onOpenChange(false)}
                   className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-100 text-xs text-gray-700 cursor-pointer"
                 >
-                  <Calendar className="h-4 w-4 text-[#5e2b9d]" />
+                  <Calendar className="h-4 w-4 text-[#1868DB]" />
                   <span>All Reservations</span>
                 </Link>
                 <Link
@@ -55,7 +55,7 @@ export default function SearchModal({ open, onOpenChange }: SearchModalProps) {
                   onClick={() => onOpenChange(false)}
                   className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-100 text-xs text-gray-700 cursor-pointer"
                 >
-                  <DoorClosed className="h-4 w-4 text-[#5e2b9d]" />
+                  <DoorClosed className="h-4 w-4 text-[#1868DB]" />
                   <span>Front Desk Check-in</span>
                 </Link>
                 <Link
@@ -63,7 +63,7 @@ export default function SearchModal({ open, onOpenChange }: SearchModalProps) {
                   onClick={() => onOpenChange(false)}
                   className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-100 text-xs text-gray-700 cursor-pointer"
                 >
-                  <Users className="h-4 w-4 text-[#5e2b9d]" />
+                  <Users className="h-4 w-4 text-[#1868DB]" />
                   <span>Guest Directory</span>
                 </Link>
                 <Link
@@ -71,7 +71,7 @@ export default function SearchModal({ open, onOpenChange }: SearchModalProps) {
                   onClick={() => onOpenChange(false)}
                   className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-100 text-xs text-gray-700 cursor-pointer"
                 >
-                  <Receipt className="h-4 w-4 text-[#5e2b9d]" />
+                  <Receipt className="h-4 w-4 text-[#1868DB]" />
                   <span>Guest Folios &amp; Invoices</span>
                 </Link>
               </div>
@@ -85,52 +85,52 @@ export default function SearchModal({ open, onOpenChange }: SearchModalProps) {
                 <Link
                   href={`/reservations?search=${encodeURIComponent(query)}`}
                   onClick={() => onOpenChange(false)}
-                  className="flex items-center justify-between p-2.5 rounded-md hover:bg-[#f7f2fd]/60 transition-colors group cursor-pointer"
+                  className="flex items-center justify-between p-2.5 rounded-md hover:bg-[#EFF6FF]/60 transition-colors group cursor-pointer"
                 >
                   <div className="flex items-center gap-3">
-                    <Calendar className="h-4 w-4 text-[#5e2b9d]" />
+                    <Calendar className="h-4 w-4 text-[#1868DB]" />
                     <div>
-                      <p className="text-sm font-medium text-gray-900 group-hover:text-[#5e2b9d]">
+                      <p className="text-sm font-medium text-gray-900 group-hover:text-[#1868DB]">
                         Search reservations for &quot;{query}&quot;
                       </p>
                       <p className="text-xs text-gray-500">Search by Reservation ID or Stay Dates</p>
                     </div>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-gray-400 group-hover:text-[#5e2b9d]" />
+                  <ArrowRight className="h-4 w-4 text-gray-400 group-hover:text-[#1868DB]" />
                 </Link>
 
                 <Link
                   href={`/guests?search=${encodeURIComponent(query)}`}
                   onClick={() => onOpenChange(false)}
-                  className="flex items-center justify-between p-2.5 rounded-md hover:bg-[#f7f2fd]/60 transition-colors group cursor-pointer"
+                  className="flex items-center justify-between p-2.5 rounded-md hover:bg-[#EFF6FF]/60 transition-colors group cursor-pointer"
                 >
                   <div className="flex items-center gap-3">
-                    <Users className="h-4 w-4 text-[#5e2b9d]" />
+                    <Users className="h-4 w-4 text-[#1868DB]" />
                     <div>
-                      <p className="text-sm font-medium text-gray-900 group-hover:text-[#5e2b9d]">
+                      <p className="text-sm font-medium text-gray-900 group-hover:text-[#1868DB]">
                         Search guests for &quot;{query}&quot;
                       </p>
                       <p className="text-xs text-gray-500">Search by Name, Email, or Phone</p>
                     </div>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-gray-400 group-hover:text-[#5e2b9d]" />
+                  <ArrowRight className="h-4 w-4 text-gray-400 group-hover:text-[#1868DB]" />
                 </Link>
 
                 <Link
                   href={`/billing?search=${encodeURIComponent(query)}`}
                   onClick={() => onOpenChange(false)}
-                  className="flex items-center justify-between p-2.5 rounded-md hover:bg-[#f7f2fd]/60 transition-colors group cursor-pointer"
+                  className="flex items-center justify-between p-2.5 rounded-md hover:bg-[#EFF6FF]/60 transition-colors group cursor-pointer"
                 >
                   <div className="flex items-center gap-3">
-                    <FileText className="h-4 w-4 text-[#5e2b9d]" />
+                    <FileText className="h-4 w-4 text-[#1868DB]" />
                     <div>
-                      <p className="text-sm font-medium text-gray-900 group-hover:text-[#5e2b9d]">
+                      <p className="text-sm font-medium text-gray-900 group-hover:text-[#1868DB]">
                         Search invoices &amp; folios for &quot;{query}&quot;
                       </p>
                       <p className="text-xs text-gray-500">Search by Invoice Number or Folio ID</p>
                     </div>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-gray-400 group-hover:text-[#5e2b9d]" />
+                  <ArrowRight className="h-4 w-4 text-gray-400 group-hover:text-[#1868DB]" />
                 </Link>
               </div>
             </div>

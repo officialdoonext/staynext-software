@@ -12,7 +12,7 @@ export default function RegisterPage() {
     <div className="bg-white border border-gray-200 rounded-md shadow-sm p-6 sm:p-8 max-w-md w-full mx-auto">
       <div className="text-center mb-6">
         <div className="flex justify-center mb-3">
-          <div className="w-12 h-12 bg-[#5e2b9d] rounded-md flex items-center justify-center shadow-md shadow-[#5e2b9d]/10">
+          <div className="w-12 h-12 bg-[#1868DB] rounded-md flex items-center justify-center shadow-md shadow-[#1868DB]/10">
             <Building2 className="h-6 w-6 text-white" />
           </div>
         </div>

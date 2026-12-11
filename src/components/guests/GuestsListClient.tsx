@@ -143,7 +143,7 @@ export default function GuestsListClient({ initialGuests }: GuestsListClientProp
           </Button>
 
           <Link href="/guests/new">
-            <Button size="sm" className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 font-medium rounded-md cursor-pointer">
+            <Button size="sm" className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 font-medium rounded-md cursor-pointer">
               <Plus className="h-4 w-4 mr-1.5" />
               Add Guest Profile
             </Button>
@@ -160,7 +160,7 @@ export default function GuestsListClient({ initialGuests }: GuestsListClientProp
             placeholder="Search by name, GST code, mobile, Aadhaar / Passport #, company..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
           />
         </div>
 

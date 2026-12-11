@@ -154,7 +154,7 @@ export function PromotionsClient({ initialPromotions, propertyId }: PromotionsCl
         <Button
           size="sm"
           onClick={() => setIsAddOpen(true)}
-          className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
+          className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
         >
           <Plus className="h-4 w-4 mr-1.5" />
           Create Promo Code
@@ -170,14 +170,14 @@ export function PromotionsClient({ initialPromotions, propertyId }: PromotionsCl
             placeholder="Search coupon code, campaign..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
           />
         </div>
       </div>
 
       {filtered.length === 0 ? (
         <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto my-8 shadow-2xs">
-          <div className="w-12 h-12 bg-[#f7f2fd] text-[#5e2b9d] rounded-md flex items-center justify-center mx-auto mb-4">
+          <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <Percent className="h-6 w-6" />
           </div>
           <h3 className="text-base font-medium text-gray-900 font-sora">No Active Promotions</h3>
@@ -188,7 +188,7 @@ export function PromotionsClient({ initialPromotions, propertyId }: PromotionsCl
             <Button
               size="sm"
               onClick={() => setIsAddOpen(true)}
-              className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white font-medium cursor-pointer rounded-md"
+              className="bg-[#1868DB] hover:bg-[#1355B5] text-white font-medium cursor-pointer rounded-md"
             >
               <Plus className="h-4 w-4 mr-1.5" />
               Create First Coupon
@@ -204,7 +204,7 @@ export function PromotionsClient({ initialPromotions, propertyId }: PromotionsCl
             >
               <div>
                 <div className="flex items-start justify-between">
-                  <Badge variant="outline" className="font-mono text-xs text-[#5e2b9d] bg-[#f7f2fd] rounded-sm font-medium">
+                  <Badge variant="outline" className="font-mono text-xs text-[#1868DB] bg-[#EFF6FF] rounded-sm font-medium">
                     {promo.code}
                   </Badge>
                   <Button
@@ -271,7 +271,7 @@ export function PromotionsClient({ initialPromotions, propertyId }: PromotionsCl
                   value={form.code}
                   onChange={(e) => setForm({ ...form, code: e.target.value.toUpperCase() })}
                   required
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d] uppercase font-mono"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB] uppercase font-mono"
                 />
               </div>
 
@@ -283,7 +283,7 @@ export function PromotionsClient({ initialPromotions, propertyId }: PromotionsCl
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   required
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
             </div>
@@ -313,7 +313,7 @@ export function PromotionsClient({ initialPromotions, propertyId }: PromotionsCl
                   value={form.discountValue}
                   onChange={(e) => setForm({ ...form, discountValue: e.target.value })}
                   required
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
             </div>
@@ -346,7 +346,7 @@ export function PromotionsClient({ initialPromotions, propertyId }: PromotionsCl
                   placeholder="0.00"
                   value={form.minBookingAmount}
                   onChange={(e) => setForm({ ...form, minBookingAmount: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -357,7 +357,7 @@ export function PromotionsClient({ initialPromotions, propertyId }: PromotionsCl
                   placeholder="e.g. 100"
                   value={form.usageLimit}
                   onChange={(e) => setForm({ ...form, usageLimit: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
             </div>
@@ -376,7 +376,7 @@ export function PromotionsClient({ initialPromotions, propertyId }: PromotionsCl
                 type="submit"
                 disabled={isSubmitting}
                 size="sm"
-                className="text-xs bg-[#5e2b9d] hover:bg-[#4d2282] text-white cursor-pointer rounded-md font-medium"
+                className="text-xs bg-[#1868DB] hover:bg-[#1355B5] text-white cursor-pointer rounded-md font-medium"
               >
                 {isSubmitting ? 'Saving...' : 'Create Promo Code'}
               </Button>

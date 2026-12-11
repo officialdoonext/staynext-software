@@ -184,7 +184,7 @@ export default function RoomBlockingClient({
           <Button
             onClick={openAddForm}
             size="sm"
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 font-medium rounded-md cursor-pointer"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 font-medium rounded-md cursor-pointer"
           >
             <Plus className="h-4 w-4 mr-1.5" />
             {showAddForm ? 'Close Form' : 'Block a Room'}
@@ -194,10 +194,10 @@ export default function RoomBlockingClient({
 
       {/* Add Block Form */}
       {showAddForm && (
-        <Card className="border-[#dfcef6] bg-[#f7f2fd]/30 rounded-md shadow-sm">
-          <CardHeader className="pb-3 border-b border-[#eee4fa]">
+        <Card className="border-[#BFDBFE] bg-[#EFF6FF]/30 rounded-md shadow-sm">
+          <CardHeader className="pb-3 border-b border-[#DBEAFE]">
             <CardTitle className="text-sm font-medium text-gray-900 flex items-center justify-between">
-              <span className="flex items-center gap-2 text-[#5e2b9d]">
+              <span className="flex items-center gap-2 text-[#1868DB]">
                 <Ban className="h-4 w-4" />
                 Apply Room Inventory Block
               </span>
@@ -266,7 +266,7 @@ export default function RoomBlockingClient({
                     value={formData.maintenance_ticket_number}
                     onChange={(e) => setFormData({ ...formData, maintenance_ticket_number: e.target.value })}
                     placeholder="e.g. WO-1042"
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
 
@@ -277,7 +277,7 @@ export default function RoomBlockingClient({
                     value={formData.approved_by}
                     onChange={(e) => setFormData({ ...formData, approved_by: e.target.value })}
                     placeholder="e.g. General Manager"
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
 
@@ -288,7 +288,7 @@ export default function RoomBlockingClient({
                     value={formData.reason}
                     onChange={(e) => setFormData({ ...formData, reason: e.target.value })}
                     placeholder="e.g. AC compressor failure, bathroom plumbing leak"
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                     required
                   />
                 </div>
@@ -300,7 +300,7 @@ export default function RoomBlockingClient({
                     value={formData.blocked_by}
                     onChange={(e) => setFormData({ ...formData, blocked_by: e.target.value })}
                     placeholder="e.g. Duty Manager"
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
 
@@ -329,7 +329,7 @@ export default function RoomBlockingClient({
                     value={formData.notes}
                     onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                     placeholder="External vendor contact or technician notes"
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
               </div>
@@ -348,7 +348,7 @@ export default function RoomBlockingClient({
                   type="submit"
                   disabled={loading}
                   size="sm"
-                  className="bg-[#5e2b9d] text-white text-xs h-8 rounded-md cursor-pointer font-medium"
+                  className="bg-[#1868DB] text-white text-xs h-8 rounded-md cursor-pointer font-medium"
                 >
                   <Save className="h-3.5 w-3.5 mr-1" />
                   Lock Inventory Block

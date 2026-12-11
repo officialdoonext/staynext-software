@@ -621,7 +621,7 @@ export default function ReservationForm({
           <div>
             <h1 className="text-xl font-medium tracking-tight text-gray-900 flex items-center gap-2">
               <span>Room Registration &amp; Guest Check-in</span>
-              <Badge className="bg-[#5e2b9d] text-white text-[10px] font-medium rounded">
+              <Badge className="bg-[#1868DB] text-white text-[10px] font-medium rounded">
                 Form F &amp; FRRO Ready
               </Badge>
             </h1>
@@ -646,7 +646,7 @@ export default function ReservationForm({
             </div>
           )}
 
-          <div className="flex items-center gap-2 bg-[#f7f2fd] border border-[#dfcef6] px-3 py-1 rounded-md text-xs text-[#5e2b9d]">
+          <div className="flex items-center gap-2 bg-[#EFF6FF] border border-[#BFDBFE] px-3 py-1 rounded-md text-xs text-[#1868DB]">
             <span className="font-semibold">New Reservation</span>
             <span className="text-gray-400">|</span>
             <span className="font-mono text-[11px]">Auto-Generated ID</span>
@@ -686,7 +686,7 @@ export default function ReservationForm({
                 onClick={() => setActiveTab(tab.key)}
                 className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded text-xs font-medium cursor-pointer transition-all ${
                   isActive
-                    ? 'bg-[#5e2b9d] text-white shadow-2xs'
+                    ? 'bg-[#1868DB] text-white shadow-2xs'
                     : isCompleted
                     ? 'bg-gray-50 text-gray-700 hover:bg-gray-100'
                     : 'text-gray-400 hover:text-gray-700 hover:bg-gray-50'
@@ -695,7 +695,7 @@ export default function ReservationForm({
                 <span
                   className={`w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-semibold ${
                     isActive
-                      ? 'bg-white text-[#5e2b9d]'
+                      ? 'bg-white text-[#1868DB]'
                       : isCompleted
                       ? 'bg-emerald-100 text-emerald-700'
                       : 'bg-gray-200 text-gray-600'
@@ -772,7 +772,7 @@ export default function ReservationForm({
                         value={formData.first_name}
                         onChange={handleChange}
                         placeholder="e.g. Ramesh"
-                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                       />
                     </div>
 
@@ -784,7 +784,7 @@ export default function ReservationForm({
                         value={formData.last_name}
                         onChange={handleChange}
                         placeholder="e.g. Kumar"
-                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                       />
                     </div>
                   </div>
@@ -807,7 +807,7 @@ export default function ReservationForm({
                         value={formData.age}
                         onChange={handleChange}
                         placeholder="Auto-calculated"
-                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                       />
                     </div>
 
@@ -836,7 +836,7 @@ export default function ReservationForm({
                           value={formData.phone}
                           onChange={handleChange}
                           placeholder="9876543210"
-                          className="w-full px-3 py-2 bg-white border border-gray-200 rounded-r-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                          className="w-full px-3 py-2 bg-white border border-gray-200 rounded-r-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                         />
                       </div>
                     </div>
@@ -849,7 +849,7 @@ export default function ReservationForm({
                         value={formData.alternate_phone}
                         onChange={handleChange}
                         placeholder="Optional secondary number"
-                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                       />
                     </div>
                   </div>
@@ -863,7 +863,7 @@ export default function ReservationForm({
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="guest@example.com"
-                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                       />
                     </div>
 
@@ -875,7 +875,7 @@ export default function ReservationForm({
                         value={formData.occupation}
                         onChange={handleChange}
                         placeholder="e.g. Software Consultant"
-                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                       />
                     </div>
 
@@ -887,7 +887,7 @@ export default function ReservationForm({
                         value={formData.company_name}
                         onChange={handleChange}
                         placeholder="e.g. Doonext Tech Pvt Ltd"
-                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                       />
                     </div>
                   </div>
@@ -929,7 +929,7 @@ export default function ReservationForm({
                         value={formData.id_number}
                         onChange={handleChange}
                         placeholder="e.g. XXXX-XXXX-1234 or DL/Passport #"
-                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d] uppercase"
+                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB] uppercase"
                       />
                     </div>
 
@@ -958,7 +958,7 @@ export default function ReservationForm({
                             setFormData((prev) => ({ ...prev, id_document_name: file.name }))
                           }
                         }}
-                        className="w-full text-[11px] file:mr-2 file:py-1.5 file:px-2.5 file:rounded file:border-0 file:text-xs file:font-medium file:bg-[#f7f2fd] file:text-[#5e2b9d] hover:file:bg-[#dfcef6] cursor-pointer"
+                        className="w-full text-[11px] file:mr-2 file:py-1.5 file:px-2.5 file:rounded file:border-0 file:text-xs file:font-medium file:bg-[#EFF6FF] file:text-[#1868DB] hover:file:bg-[#BFDBFE] cursor-pointer"
                       />
                       {formData.id_document_name && (
                         <span className="text-[10px] text-emerald-600 block mt-1">Attached: {formData.id_document_name}</span>
@@ -988,7 +988,7 @@ export default function ReservationForm({
                   <div className="pt-4 border-t border-gray-200">
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
-                        <Globe className="h-4 w-4 text-[#5e2b9d]" />
+                        <Globe className="h-4 w-4 text-[#1868DB]" />
                         <span className="font-semibold text-gray-900 text-xs">
                           Foreign National / Form III (earlier Form C) Reporting
                         </span>
@@ -999,7 +999,7 @@ export default function ReservationForm({
                           name="is_foreign_guest"
                           checked={formData.is_foreign_guest}
                           onChange={handleChange}
-                          className="rounded border-gray-300 text-[#5e2b9d] focus:ring-[#5e2b9d] h-4 w-4 cursor-pointer"
+                          className="rounded border-gray-300 text-[#1868DB] focus:ring-[#1868DB] h-4 w-4 cursor-pointer"
                         />
                         <span>Is Foreign National / OCI Holder</span>
                       </label>
@@ -1020,7 +1020,7 @@ export default function ReservationForm({
                               value={formData.passport_number}
                               onChange={handleChange}
                               placeholder="e.g. A12345678"
-                              className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d] uppercase"
+                              className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB] uppercase"
                             />
                           </div>
 
@@ -1043,7 +1043,7 @@ export default function ReservationForm({
                               value={formData.passport_issue_place}
                               onChange={handleChange}
                               placeholder="City / Authority"
-                              className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                              className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                             />
                           </div>
                         </div>
@@ -1076,7 +1076,7 @@ export default function ReservationForm({
                               value={formData.visa_number}
                               onChange={handleChange}
                               placeholder="e.g. V98765432"
-                              className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d] uppercase"
+                              className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB] uppercase"
                             />
                           </div>
 
@@ -1110,7 +1110,7 @@ export default function ReservationForm({
                               value={formData.permanent_address_abroad}
                               onChange={handleChange}
                               placeholder="Home country address..."
-                              className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                              className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                             />
                           </div>
 
@@ -1122,7 +1122,7 @@ export default function ReservationForm({
                               value={formData.address_in_india}
                               onChange={handleChange}
                               placeholder="Local reference or hotel address..."
-                              className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                              className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                             />
                           </div>
                         </div>
@@ -1184,7 +1184,7 @@ export default function ReservationForm({
                       {/* Check-In */}
                       <div className="space-y-2">
                         <label className="block text-gray-900 font-semibold text-xs flex items-center gap-1.5">
-                          <Clock className="h-3.5 w-3.5 text-[#5e2b9d]" />
+                          <Clock className="h-3.5 w-3.5 text-[#1868DB]" />
                           <span>Check-in Date &amp; Timing *</span>
                         </label>
                         <div className="grid grid-cols-2 gap-2">
@@ -1204,7 +1204,7 @@ export default function ReservationForm({
                       {/* Check-Out */}
                       <div className="space-y-2">
                         <label className="block text-gray-900 font-semibold text-xs flex items-center gap-1.5">
-                          <Clock className="h-3.5 w-3.5 text-[#5e2b9d]" />
+                          <Clock className="h-3.5 w-3.5 text-[#1868DB]" />
                           <span>Check-out Date &amp; Timing *</span>
                         </label>
                         <div className="grid grid-cols-2 gap-2">
@@ -1225,7 +1225,7 @@ export default function ReservationForm({
 
                     <div className="pt-2 border-t border-gray-200 flex items-center justify-between text-xs">
                       <span className="text-gray-600">Calculated Stay Duration:</span>
-                      <span className="font-bold text-[#5e2b9d] bg-[#f7f2fd] px-3 py-1 rounded">
+                      <span className="font-bold text-[#1868DB] bg-[#EFF6FF] px-3 py-1 rounded">
                         {nights} Night{nights > 1 ? 's' : ''} Stay ({formatDate(formData.check_in_date)} {formatTimeString(formData.check_in_time)} &rarr; {formatDate(formData.check_out_date)} {formatTimeString(formData.check_out_time)})
                       </span>
                     </div>
@@ -1243,7 +1243,7 @@ export default function ReservationForm({
                         value={formData.num_adults}
                         onChange={handleChange}
                         placeholder="e.g. 2"
-                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                       />
                     </div>
 
@@ -1257,7 +1257,7 @@ export default function ReservationForm({
                         value={formData.num_children}
                         onChange={handleChange}
                         placeholder="e.g. 0"
-                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                       />
                     </div>
                   </div>
@@ -1270,7 +1270,7 @@ export default function ReservationForm({
                       value={formData.special_requests}
                       onChange={handleChange}
                       placeholder="e.g. Quiet room away from elevator, extra pillows, airport pickup request..."
-                      className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                      className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                     />
                   </div>
 
@@ -1287,7 +1287,7 @@ export default function ReservationForm({
                         name="immediate_check_in"
                         checked={formData.immediate_check_in}
                         onChange={handleChange}
-                        className="rounded border-gray-300 text-[#5e2b9d] focus:ring-[#5e2b9d] h-4 w-4 cursor-pointer"
+                        className="rounded border-gray-300 text-[#1868DB] focus:ring-[#1868DB] h-4 w-4 cursor-pointer"
                       />
                     </label>
                   </div>
@@ -1336,7 +1336,7 @@ export default function ReservationForm({
                         type="text"
                         readOnly
                         value={selectedRoom?.room_type_name || currentRoomType?.name || 'Standard Room'}
-                        className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-md font-semibold text-[#5e2b9d] focus:outline-none"
+                        className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-md font-semibold text-[#1868DB] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -1384,7 +1384,7 @@ export default function ReservationForm({
                         value={formData.room_tariff}
                         onChange={handleChange}
                         placeholder="0.00"
-                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d] font-semibold text-gray-900"
+                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB] font-semibold text-gray-900"
                       />
                       <span className="text-[10px] text-gray-400 block mt-1">
                         Auto-filled from rate plan. Editable for special discounts or seasonal adjustments.
@@ -1399,7 +1399,7 @@ export default function ReservationForm({
                           name="extra_bed"
                           checked={formData.extra_bed}
                           onChange={handleChange}
-                          className="rounded border-gray-300 text-[#5e2b9d] focus:ring-[#5e2b9d] h-4 w-4 cursor-pointer"
+                          className="rounded border-gray-300 text-[#1868DB] focus:ring-[#1868DB] h-4 w-4 cursor-pointer"
                         />
                       </div>
 
@@ -1412,7 +1412,7 @@ export default function ReservationForm({
                             value={formData.extra_bed_charges}
                             onChange={handleChange}
                             placeholder="0.00"
-                            className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                            className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                           />
                         </div>
                       )}
@@ -1451,7 +1451,7 @@ export default function ReservationForm({
 
                     <div>
                       <span className="text-gray-500 block text-[10px]">Grand Total (Inc. GST):</span>
-                      <span className="font-bold text-[#5e2b9d] text-sm">
+                      <span className="font-bold text-[#1868DB] text-sm">
                         {formatCurrency(totalAmount)}
                       </span>
                     </div>
@@ -1468,7 +1468,7 @@ export default function ReservationForm({
                         value={formData.food_charges}
                         onChange={handleChange}
                         placeholder="0.00"
-                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                       />
                     </div>
 
@@ -1481,7 +1481,7 @@ export default function ReservationForm({
                         value={formData.other_charges}
                         onChange={handleChange}
                         placeholder="0.00"
-                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                       />
                     </div>
 
@@ -1494,7 +1494,7 @@ export default function ReservationForm({
                         value={formData.discount_amount}
                         onChange={handleChange}
                         placeholder="0.00"
-                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                       />
                     </div>
                   </div>
@@ -1525,7 +1525,7 @@ export default function ReservationForm({
                     <div className="grid grid-cols-3 gap-2 pt-1 text-[11px] text-gray-700">
                       <div>CGST ({gstRate / 2}%): <strong>{formatCurrency(cgstAmount)}</strong></div>
                       <div>SGST ({gstRate / 2}%): <strong>{formatCurrency(sgstAmount)}</strong></div>
-                      <div>Total Tax: <strong className="text-[#5e2b9d]">{formatCurrency(taxAmount)}</strong></div>
+                      <div>Total Tax: <strong className="text-[#1868DB]">{formatCurrency(taxAmount)}</strong></div>
                     </div>
                   </div>
 
@@ -1551,7 +1551,7 @@ export default function ReservationForm({
                         value={formData.paid_amount}
                         onChange={handleChange}
                         placeholder="0.00"
-                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d] font-semibold text-emerald-700"
+                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB] font-semibold text-emerald-700"
                       />
                     </div>
 
@@ -1563,7 +1563,7 @@ export default function ReservationForm({
                         value={formData.transaction_reference}
                         onChange={handleChange}
                         placeholder="e.g. UPI Ref # or Card Last 4"
-                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                       />
                     </div>
                   </div>
@@ -1603,7 +1603,7 @@ export default function ReservationForm({
                       type="button"
                       size="sm"
                       onClick={handleAddAccompanyingGuest}
-                      className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-8 rounded-md cursor-pointer font-medium"
+                      className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-8 rounded-md cursor-pointer font-medium"
                     >
                       <Plus className="h-3.5 w-3.5 mr-1" />
                       Add Accompanying Guest
@@ -1641,7 +1641,7 @@ export default function ReservationForm({
                                 value={guest.name}
                                 onChange={(e) => handleUpdateAccompanyingGuest(idx, 'name', e.target.value)}
                                 placeholder="Guest Name"
-                                className="w-full px-2.5 py-1.5 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                                className="w-full px-2.5 py-1.5 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                               />
                             </div>
 
@@ -1652,7 +1652,7 @@ export default function ReservationForm({
                                 value={guest.age}
                                 onChange={(e) => handleUpdateAccompanyingGuest(idx, 'age', e.target.value)}
                                 placeholder="Age"
-                                className="w-full px-2.5 py-1.5 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                                className="w-full px-2.5 py-1.5 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                               />
                             </div>
 
@@ -1685,7 +1685,7 @@ export default function ReservationForm({
                                 value={guest.phone}
                                 onChange={(e) => handleUpdateAccompanyingGuest(idx, 'phone', e.target.value)}
                                 placeholder="Optional Phone"
-                                className="w-full px-2.5 py-1.5 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                                className="w-full px-2.5 py-1.5 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                               />
                             </div>
 
@@ -1707,7 +1707,7 @@ export default function ReservationForm({
                                 value={guest.id_number}
                                 onChange={(e) => handleUpdateAccompanyingGuest(idx, 'id_number', e.target.value)}
                                 placeholder="ID Document #"
-                                className="w-full px-2.5 py-1.5 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d] uppercase"
+                                className="w-full px-2.5 py-1.5 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB] uppercase"
                               />
                             </div>
                           </div>
@@ -1732,7 +1732,7 @@ export default function ReservationForm({
                         value={formData.key_card_number}
                         onChange={handleChange}
                         placeholder="e.g. CARD-102"
-                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                       />
                     </div>
 
@@ -1743,7 +1743,7 @@ export default function ReservationForm({
                         name="checkin_handled_by"
                         value={formData.checkin_handled_by}
                         onChange={handleChange}
-                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                       />
                     </div>
                   </div>
@@ -1752,7 +1752,7 @@ export default function ReservationForm({
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
                       <label className="block text-gray-700 font-medium text-xs flex items-center gap-1.5">
-                        <PenTool className="h-3.5 w-3.5 text-[#5e2b9d]" />
+                        <PenTool className="h-3.5 w-3.5 text-[#1868DB]" />
                         <span>Digital Guest Signature (Registration Card Agreement)</span>
                       </label>
                       <button
@@ -1797,7 +1797,7 @@ export default function ReservationForm({
                         <span className="font-bold text-gray-900 text-xs">Guest Registration Summary Card</span>
                         <span className="text-[10px] text-gray-500 block">Form F Hotel Register Extract</span>
                       </div>
-                      <Badge className="bg-[#5e2b9d] text-white text-[10px]">
+                      <Badge className="bg-[#1868DB] text-white text-[10px]">
                         {formData.immediate_check_in ? 'Checked In' : 'Confirmed'}
                       </Badge>
                     </div>
@@ -1813,7 +1813,7 @@ export default function ReservationForm({
                       </div>
                       <div>
                         <span className="text-gray-500 block text-[10px]">Allocated Room:</span>
-                        <strong className="text-[#5e2b9d]">{selectedRoom ? `Room ${selectedRoom.room_number}` : 'Pending Room'}</strong>
+                        <strong className="text-[#1868DB]">{selectedRoom ? `Room ${selectedRoom.room_number}` : 'Pending Room'}</strong>
                       </div>
                       <div>
                         <span className="text-gray-500 block text-[10px]">Category:</span>
@@ -1865,7 +1865,7 @@ export default function ReservationForm({
                       type="button"
                       size="sm"
                       onClick={handleNextTab}
-                      className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs rounded-md cursor-pointer font-medium px-4 h-9"
+                      className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs rounded-md cursor-pointer font-medium px-4 h-9"
                     >
                       <span>Continue to {TABS[currentTabIdx + 1].label}</span>
                       <ChevronRight className="h-4 w-4 ml-1" />
@@ -1876,7 +1876,7 @@ export default function ReservationForm({
                       size="sm"
                       disabled={loading}
                       onClick={() => handleSubmit()}
-                      className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs rounded-md cursor-pointer font-medium px-5 h-9 shadow-2xs"
+                      className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs rounded-md cursor-pointer font-medium px-5 h-9 shadow-2xs"
                     >
                       {loading ? (
                         <>
@@ -1900,7 +1900,7 @@ export default function ReservationForm({
         {/* Right Sidebar: Real-time Stay & Folio Summary (4 Cols) */}
         <div className="lg:col-span-4 space-y-4 sticky top-6">
           <Card className="rounded-md border-gray-200 shadow-2xs overflow-hidden">
-            <CardHeader className="py-3 px-4 bg-gradient-to-r from-[#5e2b9d] to-[#7134bc] text-white">
+            <CardHeader className="py-3 px-4 bg-gradient-to-r from-[#1868DB] to-[#7134bc] text-white">
               <CardTitle className="text-xs font-semibold flex items-center justify-between">
                 <span>Guest Folio Summary</span>
                 <span className="font-mono text-[10px] opacity-90">Auto-Generated</span>
@@ -1910,7 +1910,7 @@ export default function ReservationForm({
             <CardContent className="p-4 space-y-3 text-xs">
               {/* Primary Guest Snapshot */}
               <div className="flex items-center gap-2.5 pb-2 border-b border-gray-100">
-                <div className="w-8 h-8 rounded-full bg-[#f7f2fd] text-[#5e2b9d] flex items-center justify-center font-bold text-xs shrink-0">
+                <div className="w-8 h-8 rounded-full bg-[#EFF6FF] text-[#1868DB] flex items-center justify-center font-bold text-xs shrink-0">
                   {formData.first_name ? formData.first_name[0].toUpperCase() : 'G'}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -1927,7 +1927,7 @@ export default function ReservationForm({
               <div className="p-2.5 bg-gray-50 rounded-md border border-gray-100 space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="text-gray-500 text-[11px]">Allocated Room:</span>
-                  <span className="font-semibold text-[#5e2b9d]">
+                  <span className="font-semibold text-[#1868DB]">
                     {selectedRoom ? `Room ${selectedRoom.room_number}` : 'Unassigned'}
                   </span>
                 </div>
@@ -1965,7 +1965,7 @@ export default function ReservationForm({
                     {formatDate(formData.check_out_date)} ({formatTimeString(formData.check_out_time)})
                   </span>
                 </div>
-                <div className="flex justify-between font-semibold text-[#5e2b9d] pt-0.5">
+                <div className="flex justify-between font-semibold text-[#1868DB] pt-0.5">
                   <span>Stay Duration:</span>
                   <span>{nights} Night{nights > 1 ? 's' : ''}</span>
                 </div>
@@ -2021,7 +2021,7 @@ export default function ReservationForm({
                   type="button"
                   disabled={loading}
                   onClick={() => handleSubmit()}
-                  className="w-full bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 font-medium rounded-md cursor-pointer shadow-2xs"
+                  className="w-full bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 font-medium rounded-md cursor-pointer shadow-2xs"
                 >
                   {loading ? (
                     <Loader2 className="h-4 w-4 animate-spin" />

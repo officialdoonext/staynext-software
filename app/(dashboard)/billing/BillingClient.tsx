@@ -291,13 +291,13 @@ export function BillingClient({
         <div className="flex items-center gap-2">
           <Link href="/billing/invoices">
             <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium">
-              <FileText className="h-4 w-4 mr-1.5 text-[#5e2b9d]" />
+              <FileText className="h-4 w-4 mr-1.5 text-[#1868DB]" />
               Tax Invoices
             </Button>
           </Link>
           <Link href="/billing/payments">
             <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium">
-              <CreditCard className="h-4 w-4 mr-1.5 text-[#5e2b9d]" />
+              <CreditCard className="h-4 w-4 mr-1.5 text-[#1868DB]" />
               Payment Records
             </Button>
           </Link>
@@ -316,7 +316,7 @@ export function BillingClient({
       {/* Metrics */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div className="bg-white p-4 rounded-md border border-gray-200 shadow-2xs">
-          <div className="flex items-center gap-2 text-[#5e2b9d]">
+          <div className="flex items-center gap-2 text-[#1868DB]">
             <Receipt className="h-5 w-5" />
             <span className="text-xs font-medium text-gray-600">Total Posted Charges</span>
           </div>
@@ -343,11 +343,11 @@ export function BillingClient({
         </div>
 
         <div className="bg-white p-4 rounded-md border border-gray-200 shadow-2xs">
-          <div className="flex items-center gap-2 text-[#5e2b9d]">
+          <div className="flex items-center gap-2 text-[#1868DB]">
             <Layers className="h-5 w-5" />
             <span className="text-xs font-medium text-gray-600">Settlement Ratio</span>
           </div>
-          <p className="text-2xl font-medium text-[#5e2b9d] mt-2">
+          <p className="text-2xl font-medium text-[#1868DB] mt-2">
             {totalCharges > 0
               ? `${Math.round(((totalCharges - totalBalance) / totalCharges) * 100)}%`
               : '100%'}
@@ -360,7 +360,7 @@ export function BillingClient({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="bg-white p-4 rounded-md border border-purple-100 shadow-2xs">
           <h3 className="text-xs font-semibold text-gray-900 mb-2 flex items-center justify-between">
-            <span className="flex items-center gap-1.5 text-[#5e2b9d]">
+            <span className="flex items-center gap-1.5 text-[#1868DB]">
               <Receipt className="h-4 w-4" />
               GST Tax Ledger Summary (Rule 46)
             </span>
@@ -431,7 +431,7 @@ export function BillingClient({
             placeholder="Search folio, guest, room..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
           />
         </div>
         <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -443,7 +443,7 @@ export function BillingClient({
                 onClick={() => setStatusFilter(status)}
                 className={`px-2.5 py-1 text-xs rounded-md capitalize cursor-pointer transition-colors ${
                   statusFilter === status
-                    ? 'bg-[#5e2b9d] text-white font-medium'
+                    ? 'bg-[#1868DB] text-white font-medium'
                     : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                 }`}
               >
@@ -457,7 +457,7 @@ export function BillingClient({
       {/* Folios Table */}
       {filteredFolios.length === 0 ? (
         <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto my-6 shadow-2xs">
-          <div className="w-12 h-12 bg-[#f7f2fd] text-[#5e2b9d] rounded-md flex items-center justify-center mx-auto mb-4">
+          <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <Receipt className="h-6 w-6" />
           </div>
           <h3 className="text-base font-medium text-gray-900 font-sora">No Folios Found</h3>
@@ -484,7 +484,7 @@ export function BillingClient({
             <TableBody>
               {filteredFolios.map((folio) => (
                 <TableRow key={folio.id} className="hover:bg-gray-50/50">
-                  <TableCell className="font-mono text-xs font-medium text-[#5e2b9d]">
+                  <TableCell className="font-mono text-xs font-medium text-[#1868DB]">
                     {folio.folioNumber}
                   </TableCell>
                   <TableCell>
@@ -529,7 +529,7 @@ export function BillingClient({
                         size="sm"
                         onClick={() => handleOpenDetail(folio)}
                         title="View Folio Statement"
-                        className="h-7 px-2 text-xs text-gray-600 hover:text-[#5e2b9d] cursor-pointer"
+                        className="h-7 px-2 text-xs text-gray-600 hover:text-[#1868DB] cursor-pointer"
                       >
                         <Eye className="h-3.5 w-3.5 mr-1" />
                         Items
@@ -538,7 +538,7 @@ export function BillingClient({
                         variant="outline"
                         size="sm"
                         onClick={() => handleOpenAddCharge(folio)}
-                        className="h-7 px-2 text-xs border-gray-200 text-gray-700 hover:bg-[#f7f2fd] hover:text-[#5e2b9d] cursor-pointer rounded-md"
+                        className="h-7 px-2 text-xs border-gray-200 text-gray-700 hover:bg-[#EFF6FF] hover:text-[#1868DB] cursor-pointer rounded-md"
                       >
                         <Plus className="h-3 w-3 mr-1" />
                         Charge
@@ -546,7 +546,7 @@ export function BillingClient({
                       <Button
                         size="sm"
                         onClick={() => handleOpenPayment(folio)}
-                        className="h-7 px-2 text-xs bg-[#5e2b9d] hover:bg-[#4d2282] text-white cursor-pointer rounded-md font-medium"
+                        className="h-7 px-2 text-xs bg-[#1868DB] hover:bg-[#1355B5] text-white cursor-pointer rounded-md font-medium"
                       >
                         <CreditCard className="h-3 w-3 mr-1" />
                         Pay
@@ -558,7 +558,7 @@ export function BillingClient({
                         title="Generate Tax Invoice"
                         className="h-7 px-2 text-xs text-gray-700 hover:bg-gray-100 cursor-pointer rounded-md"
                       >
-                        <FileText className="h-3 w-3 mr-1 text-[#5e2b9d]" />
+                        <FileText className="h-3 w-3 mr-1 text-[#1868DB]" />
                         Invoice
                       </Button>
                     </div>
@@ -688,7 +688,7 @@ export function BillingClient({
                   setIsViewOpen(false)
                   if (selectedFolio) handleOpenPayment(selectedFolio)
                 }}
-                className="text-xs bg-[#5e2b9d] hover:bg-[#4d2282] text-white cursor-pointer rounded-md font-medium"
+                className="text-xs bg-[#1868DB] hover:bg-[#1355B5] text-white cursor-pointer rounded-md font-medium"
               >
                 <CreditCard className="h-3.5 w-3.5 mr-1" />
                 Record Payment
@@ -725,7 +725,7 @@ export function BillingClient({
                 value={chargeForm.description}
                 onChange={(e) => setChargeForm({ ...chargeForm, description: e.target.value })}
                 required
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -766,7 +766,7 @@ export function BillingClient({
                       quantity: e.target.value === '' ? ('' as any) : parseInt(e.target.value) || ('' as any),
                     })
                   }
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
             </div>
@@ -786,7 +786,7 @@ export function BillingClient({
                   })
                 }
                 required
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
               <span className="text-[11px] text-gray-400 mt-1 block">
                 Total to post: {formatCurrency((Number(chargeForm.quantity) || 1) * (Number(chargeForm.unitPrice) || 0))}
@@ -807,7 +807,7 @@ export function BillingClient({
                 type="submit"
                 disabled={isLoading}
                 size="sm"
-                className="text-xs bg-[#5e2b9d] hover:bg-[#4d2282] text-white cursor-pointer rounded-md font-medium"
+                className="text-xs bg-[#1868DB] hover:bg-[#1355B5] text-white cursor-pointer rounded-md font-medium"
               >
                 {isLoading ? 'Posting...' : 'Post Charge'}
               </Button>
@@ -842,7 +842,7 @@ export function BillingClient({
                   })
                 }
                 required
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -870,7 +870,7 @@ export function BillingClient({
                   type="text"
                   value={paymentForm.reference}
                   onChange={(e) => setPaymentForm({ ...paymentForm, reference: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
             </div>
@@ -882,7 +882,7 @@ export function BillingClient({
                 placeholder="Front desk remarks..."
                 value={paymentForm.notes}
                 onChange={(e) => setPaymentForm({ ...paymentForm, notes: e.target.value })}
-                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -900,7 +900,7 @@ export function BillingClient({
                 type="submit"
                 disabled={isLoading}
                 size="sm"
-                className="text-xs bg-[#5e2b9d] hover:bg-[#4d2282] text-white cursor-pointer rounded-md font-medium"
+                className="text-xs bg-[#1868DB] hover:bg-[#1355B5] text-white cursor-pointer rounded-md font-medium"
               >
                 {isLoading ? 'Processing...' : 'Confirm Payment'}
               </Button>

@@ -265,7 +265,7 @@ export default function RoomTypesClient({
           <Button
             size="sm"
             onClick={openCreateModal}
-            className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 font-medium rounded-md cursor-pointer"
+            className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 font-medium rounded-md cursor-pointer"
           >
             <Plus className="h-4 w-4 mr-1.5" />
             Add Room Category
@@ -275,8 +275,8 @@ export default function RoomTypesClient({
 
       {/* Modal / Form Panel */}
       {showAddModal && (
-        <Card className="border-[#dfcef6] bg-[#f7f2fd]/30 rounded-md shadow-sm">
-          <CardHeader className="pb-3 border-b border-[#eee4fa]">
+        <Card className="border-[#BFDBFE] bg-[#EFF6FF]/30 rounded-md shadow-sm">
+          <CardHeader className="pb-3 border-b border-[#DBEAFE]">
             <CardTitle className="text-sm font-medium text-gray-900 flex items-center justify-between">
               <span>{editingType ? `Edit Category: ${editingType.name}` : 'Create New Room Category'}</span>
               <button
@@ -311,7 +311,7 @@ export default function RoomTypesClient({
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="e.g. Deluxe Lakeview Room"
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                     required
                   />
                 </div>
@@ -323,7 +323,7 @@ export default function RoomTypesClient({
                     value={formData.code}
                     onChange={(e) => setFormData({ ...formData, code: e.target.value })}
                     placeholder="DLX"
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
 
@@ -334,7 +334,7 @@ export default function RoomTypesClient({
                     value={formData.base_rate}
                     onChange={(e) => setFormData({ ...formData, base_rate: e.target.value as any })}
                     placeholder="0.00"
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                     required
                   />
                 </div>
@@ -346,7 +346,7 @@ export default function RoomTypesClient({
                     value={formData.base_occupancy}
                     onChange={(e) => setFormData({ ...formData, base_occupancy: e.target.value as any })}
                     placeholder="e.g. 2"
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
 
@@ -357,7 +357,7 @@ export default function RoomTypesClient({
                     value={formData.max_occupancy}
                     onChange={(e) => setFormData({ ...formData, max_occupancy: e.target.value as any })}
                     placeholder="e.g. 3"
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
 
@@ -400,7 +400,7 @@ export default function RoomTypesClient({
                     value={formData.extra_adult_rate}
                     onChange={(e) => setFormData({ ...formData, extra_adult_rate: e.target.value as any })}
                     placeholder="0.00"
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
 
@@ -411,7 +411,7 @@ export default function RoomTypesClient({
                     value={formData.extra_child_rate}
                     onChange={(e) => setFormData({ ...formData, extra_child_rate: e.target.value as any })}
                     placeholder="0.00"
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
 
@@ -434,7 +434,7 @@ export default function RoomTypesClient({
                     value={formData.bed_type}
                     onChange={(e) => setFormData({ ...formData, bed_type: e.target.value })}
                     placeholder="1 King Bed or 2 Twin Beds"
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
 
@@ -445,7 +445,7 @@ export default function RoomTypesClient({
                     value={formData.size_sqft}
                     onChange={(e) => setFormData({ ...formData, size_sqft: e.target.value as any })}
                     placeholder="e.g. 320"
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
 
@@ -456,7 +456,7 @@ export default function RoomTypesClient({
                     value={formData.amenities}
                     onChange={(e) => setFormData({ ...formData, amenities: e.target.value })}
                     placeholder="High-speed WiFi, AC, Smart TV, Rain Shower, Balcony"
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
               </div>
@@ -475,7 +475,7 @@ export default function RoomTypesClient({
                   type="submit"
                   disabled={loading}
                   size="sm"
-                  className="bg-[#5e2b9d] text-white text-xs h-8 rounded-md cursor-pointer font-medium"
+                  className="bg-[#1868DB] text-white text-xs h-8 rounded-md cursor-pointer font-medium"
                 >
                   <Save className="h-3.5 w-3.5 mr-1" />
                   {editingType ? 'Save Changes' : 'Create Category'}
@@ -491,7 +491,7 @@ export default function RoomTypesClient({
         {types.map((type) => (
           <Card
             key={type.id}
-            className="border-gray-200 rounded-md shadow-2xs hover:border-[#dfcef6] transition-all flex flex-col justify-between"
+            className="border-gray-200 rounded-md shadow-2xs hover:border-[#BFDBFE] transition-all flex flex-col justify-between"
           >
             <CardHeader className="pb-3 border-b border-gray-100">
               <div className="flex items-start justify-between gap-2">
@@ -568,7 +568,7 @@ export default function RoomTypesClient({
                   variant="outline"
                   size="sm"
                   onClick={() => openEditModal(type)}
-                  className="h-7 px-2.5 text-xs text-gray-700 hover:text-[#5e2b9d] rounded-sm cursor-pointer border-gray-200"
+                  className="h-7 px-2.5 text-xs text-gray-700 hover:text-[#1868DB] rounded-sm cursor-pointer border-gray-200"
                 >
                   <Edit2 className="h-3 w-3 mr-1" />
                   Edit

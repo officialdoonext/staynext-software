@@ -349,7 +349,7 @@ export default function GuestPortalClient({
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gray-200 px-4 py-3 shadow-2xs">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-md bg-[#5e2b9d] text-white flex items-center justify-center font-bold text-xs shadow-xs">
+            <div className="w-8 h-8 rounded-md bg-[#1868DB] text-white flex items-center justify-center font-bold text-xs shadow-xs">
               {property.name.substring(0, 1)}
             </div>
             <div>
@@ -357,7 +357,7 @@ export default function GuestPortalClient({
                 {property.name}
               </h1>
               <div className="flex items-center gap-1.5 text-[10px] text-gray-500 mt-0.5">
-                <span className="font-semibold text-[#5e2b9d]">ROOM {room.room_number}</span>
+                <span className="font-semibold text-[#1868DB]">ROOM {room.room_number}</span>
                 <span>•</span>
                 <span>{room.room_type_name}</span>
                 {guestName && (
@@ -374,7 +374,7 @@ export default function GuestPortalClient({
             {property.phone && (
               <a
                 href={`tel:${property.phone}`}
-                className="p-1.5 text-gray-600 hover:text-[#5e2b9d] rounded-md border border-gray-200 cursor-pointer"
+                className="p-1.5 text-gray-600 hover:text-[#1868DB] rounded-md border border-gray-200 cursor-pointer"
                 title="Call Front Desk"
               >
                 <PhoneCall className="h-4 w-4" />
@@ -385,7 +385,7 @@ export default function GuestPortalClient({
               <button
                 type="button"
                 onClick={() => setIsCartOpen(true)}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 bg-[#5e2b9d] text-white rounded-md text-xs font-medium cursor-pointer shadow-xs"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 bg-[#1868DB] text-white rounded-md text-xs font-medium cursor-pointer shadow-xs"
               >
                 <ShoppingBag className="h-3.5 w-3.5" />
                 <span>{cartTotalItems}</span>
@@ -414,7 +414,7 @@ export default function GuestPortalClient({
                 {notification.trackingToken && (
                   <Link
                     href={`/guest/track/${notification.trackingToken}`}
-                    className="inline-flex items-center gap-1 font-medium text-[#5e2b9d] underline text-[11px] mt-1 cursor-pointer"
+                    className="inline-flex items-center gap-1 font-medium text-[#1868DB] underline text-[11px] mt-1 cursor-pointer"
                   >
                     Track Live Status &rarr;
                   </Link>
@@ -451,7 +451,7 @@ export default function GuestPortalClient({
               }}
               className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-medium rounded-md transition-all cursor-pointer whitespace-nowrap ${
                 isActive
-                  ? 'bg-[#5e2b9d] text-white shadow-2xs'
+                  ? 'bg-[#1868DB] text-white shadow-2xs'
                   : 'bg-gray-100/80 text-gray-700 hover:bg-gray-200/80'
               }`}
             >
@@ -465,15 +465,15 @@ export default function GuestPortalClient({
       {/* 3. MAIN CONTENT BODY */}
       <main className="p-4 space-y-4 flex-1">
         {/* Category Description Banner */}
-        <div className="bg-[#f7f2fd]/60 border border-[#dfcef6] rounded-md p-3 text-xs flex items-center justify-between">
+        <div className="bg-[#EFF6FF]/60 border border-[#BFDBFE] rounded-md p-3 text-xs flex items-center justify-between">
           <div>
-            <span className="font-semibold text-[#5e2b9d] block">{activeCategory?.name || 'Guest Services'}</span>
+            <span className="font-semibold text-[#1868DB] block">{activeCategory?.name || 'Guest Services'}</span>
             <span className="text-[11px] text-gray-500 mt-0.5 block">{activeCategory?.description || 'Instant in-room service'}</span>
           </div>
           {recentActivities.length > 0 && (
             <Link
               href={`/guest/track/${recentActivities[0].tracking_token}`}
-              className="text-[10px] bg-white border border-[#dfcef6] text-[#5e2b9d] font-semibold px-2.5 py-1 rounded-full cursor-pointer hover:bg-[#eee4fa] shrink-0"
+              className="text-[10px] bg-white border border-[#BFDBFE] text-[#1868DB] font-semibold px-2.5 py-1 rounded-full cursor-pointer hover:bg-[#DBEAFE] shrink-0"
             >
               Track Active ({recentActivities.length})
             </Link>
@@ -482,7 +482,7 @@ export default function GuestPortalClient({
 
         {/* Custom Request Shortcut for Housekeeping & Maintenance */}
         {activeCategorySlug !== 'food-beverage' && (
-          <div className="bg-white border border-[#dfcef6] rounded-md p-3.5 shadow-2xs flex items-center justify-between gap-3">
+          <div className="bg-white border border-[#BFDBFE] rounded-md p-3.5 shadow-2xs flex items-center justify-between gap-3">
             <div>
               <h4 className="text-xs font-semibold text-gray-900 font-sora">
                 Need something custom?
@@ -501,7 +501,7 @@ export default function GuestPortalClient({
                   price: 0,
                 })
               }}
-              className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-8 px-3 rounded-md cursor-pointer shrink-0 font-medium"
+              className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-8 px-3 rounded-md cursor-pointer shrink-0 font-medium"
             >
               <Plus className="h-3.5 w-3.5 mr-1" />
               Write Request
@@ -519,7 +519,7 @@ export default function GuestPortalClient({
                 placeholder="Search food items, drinks, snacks..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                className="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
               />
             </div>
 
@@ -531,7 +531,7 @@ export default function GuestPortalClient({
                   onClick={() => setSelectedFoodCategory('all')}
                   className={`px-3 py-1 rounded-md text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
                     selectedFoodCategory === 'all'
-                      ? 'bg-[#5e2b9d] text-white shadow-2xs'
+                      ? 'bg-[#1868DB] text-white shadow-2xs'
                       : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'
                   }`}
                 >
@@ -544,7 +544,7 @@ export default function GuestPortalClient({
                     onClick={() => setSelectedFoodCategory(fc)}
                     className={`px-3 py-1 rounded-md text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
                       selectedFoodCategory === fc
-                        ? 'bg-[#5e2b9d] text-white shadow-2xs'
+                        ? 'bg-[#1868DB] text-white shadow-2xs'
                         : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'
                     }`}
                   >
@@ -587,7 +587,7 @@ export default function GuestPortalClient({
             return (
               <Card
                 key={item.id}
-                className="border-gray-200 rounded-md shadow-2xs hover:border-[#dfcef6] transition-all bg-white"
+                className="border-gray-200 rounded-md shadow-2xs hover:border-[#BFDBFE] transition-all bg-white"
               >
                 <CardContent className="p-3.5 flex items-start justify-between gap-3">
                   <div className="space-y-1 flex-1">
@@ -637,21 +637,21 @@ export default function GuestPortalClient({
                   <div className="shrink-0 flex items-center">
                     {isDining ? (
                       inCart ? (
-                        <div className="flex items-center gap-1 bg-[#f7f2fd] border border-[#dfcef6] rounded-md px-1.5 py-1">
+                        <div className="flex items-center gap-1 bg-[#EFF6FF] border border-[#BFDBFE] rounded-md px-1.5 py-1">
                           <button
                             type="button"
                             onClick={() => updateQuantity(item.id, -1)}
-                            className="text-[#5e2b9d] font-bold px-1 hover:opacity-80 cursor-pointer"
+                            className="text-[#1868DB] font-bold px-1 hover:opacity-80 cursor-pointer"
                           >
                             <Minus className="h-3 w-3" />
                           </button>
-                          <span className="text-xs font-semibold text-[#5e2b9d] px-1.5">
+                          <span className="text-xs font-semibold text-[#1868DB] px-1.5">
                             {inCart.quantity}
                           </span>
                           <button
                             type="button"
                             onClick={() => updateQuantity(item.id, 1)}
-                            className="text-[#5e2b9d] font-bold px-1 hover:opacity-80 cursor-pointer"
+                            className="text-[#1868DB] font-bold px-1 hover:opacity-80 cursor-pointer"
                           >
                             <Plus className="h-3 w-3" />
                           </button>
@@ -660,7 +660,7 @@ export default function GuestPortalClient({
                         <Button
                           size="sm"
                           onClick={() => addToCart(item)}
-                          className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-7 px-2.5 rounded-md cursor-pointer font-medium"
+                          className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-7 px-2.5 rounded-md cursor-pointer font-medium"
                         >
                           <Plus className="h-3 w-3 mr-1" />
                           Add
@@ -678,7 +678,7 @@ export default function GuestPortalClient({
                             price: item.price,
                           })
                         }}
-                        className="text-xs h-7 px-2.5 rounded-md cursor-pointer border-[#dfcef6] text-[#5e2b9d] hover:bg-[#f7f2fd]"
+                        className="text-xs h-7 px-2.5 rounded-md cursor-pointer border-[#BFDBFE] text-[#1868DB] hover:bg-[#EFF6FF]"
                       >
                         Request &rarr;
                       </Button>
@@ -697,7 +697,7 @@ export default function GuestPortalClient({
           <button
             type="button"
             onClick={() => setIsCartOpen(true)}
-            className="w-full bg-[#5e2b9d] text-white p-3 rounded-md shadow-lg flex items-center justify-between cursor-pointer hover:bg-[#4d2282] transition-colors"
+            className="w-full bg-[#1868DB] text-white p-3 rounded-md shadow-lg flex items-center justify-between cursor-pointer hover:bg-[#1355B5] transition-colors"
           >
             <div className="flex items-center gap-2">
               <div className="bg-white/20 px-2 py-0.5 rounded text-xs font-bold">
@@ -783,7 +783,7 @@ export default function GuestPortalClient({
                 </div>
                 <div className="flex justify-between font-semibold text-gray-900 text-sm pt-2 border-t border-gray-100">
                   <span>Total Amount</span>
-                  <span className="text-[#5e2b9d]">{formatCurrency(cartTotal)}</span>
+                  <span className="text-[#1868DB]">{formatCurrency(cartTotal)}</span>
                 </div>
               </div>
 
@@ -798,7 +798,7 @@ export default function GuestPortalClient({
                     value={guestNameInput}
                     onChange={(e) => setGuestNameInput(e.target.value)}
                     placeholder="Guest Name"
-                    className="w-full px-2.5 py-1.5 text-xs border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-2.5 py-1.5 text-xs border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
 
@@ -811,7 +811,7 @@ export default function GuestPortalClient({
                     value={guestPhone}
                     onChange={(e) => setGuestPhone(e.target.value)}
                     placeholder="+91 98765 43210"
-                    className="w-full px-2.5 py-1.5 text-xs border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-2.5 py-1.5 text-xs border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
 
@@ -824,7 +824,7 @@ export default function GuestPortalClient({
                     value={specialInstructions}
                     onChange={(e) => setSpecialInstructions(e.target.value)}
                     placeholder="e.g. Less spicy, extra ketchup, serve water"
-                    className="w-full px-2.5 py-1.5 text-xs border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-2.5 py-1.5 text-xs border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
 
@@ -850,7 +850,7 @@ export default function GuestPortalClient({
               <Button
                 onClick={handlePlaceOrder}
                 disabled={isSubmitting}
-                className="w-full bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-10 font-semibold rounded-md cursor-pointer shadow-md"
+                className="w-full bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-10 font-semibold rounded-md cursor-pointer shadow-md"
               >
                 {isSubmitting ? (
                   <>
@@ -898,7 +898,7 @@ export default function GuestPortalClient({
                   onChange={(e) => setRequestNotes(e.target.value)}
                   rows={2}
                   placeholder="e.g. Please send by 4:00 PM, extra 2 towels please."
-                  className="w-full px-2.5 py-1.5 text-xs border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                  className="w-full px-2.5 py-1.5 text-xs border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                 />
               </div>
 
@@ -927,7 +927,7 @@ export default function GuestPortalClient({
                     value={guestNameInput}
                     onChange={(e) => setGuestNameInput(e.target.value)}
                     placeholder="Guest Name"
-                    className="w-full px-2.5 py-1.5 text-xs border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-2.5 py-1.5 text-xs border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
 
@@ -940,7 +940,7 @@ export default function GuestPortalClient({
                     value={guestPhone}
                     onChange={(e) => setGuestPhone(e.target.value)}
                     placeholder="+91 98765 43210"
-                    className="w-full px-2.5 py-1.5 text-xs border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-2.5 py-1.5 text-xs border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
               </div>
@@ -979,11 +979,11 @@ export default function GuestPortalClient({
                     />
                     <label
                       htmlFor="guestMediaUploadInput"
-                      className="flex items-center justify-center gap-2 p-2 border border-dashed border-gray-300 hover:border-[#5e2b9d] rounded-md text-xs text-gray-600 cursor-pointer bg-gray-50/50 hover:bg-[#f7f2fd]/20 transition-colors"
+                      className="flex items-center justify-center gap-2 p-2 border border-dashed border-gray-300 hover:border-[#1868DB] rounded-md text-xs text-gray-600 cursor-pointer bg-gray-50/50 hover:bg-[#EFF6FF]/20 transition-colors"
                     >
                       {isUploadingMedia ? (
                         <>
-                          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#5e2b9d]" />
+                          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#1868DB]" />
                           <span>Uploading to ImageKit...</span>
                         </>
                       ) : (
@@ -1011,7 +1011,7 @@ export default function GuestPortalClient({
                   type="submit"
                   disabled={isSubmitting}
                   size="sm"
-                  className="bg-[#5e2b9d] text-white text-xs h-8 rounded-md cursor-pointer font-medium"
+                  className="bg-[#1868DB] text-white text-xs h-8 rounded-md cursor-pointer font-medium"
                 >
                   {isSubmitting ? 'Sending Request...' : 'Submit Request'}
                 </Button>
@@ -1034,7 +1034,7 @@ export default function GuestPortalClient({
               <Link
                 key={act.tracking_token}
                 href={`/guest/track/${act.tracking_token}`}
-                className="flex items-center justify-between p-2.5 bg-white border border-gray-200 rounded-md hover:border-[#5e2b9d] transition-all cursor-pointer text-xs shadow-2xs"
+                className="flex items-center justify-between p-2.5 bg-white border border-gray-200 rounded-md hover:border-[#1868DB] transition-all cursor-pointer text-xs shadow-2xs"
               >
                 <div>
                   <div className="font-medium text-gray-900">{act.title}</div>

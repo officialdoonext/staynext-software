@@ -150,14 +150,14 @@ export function ExpensesClient({ initialExpenses, categories = [], propertyId }:
         <div className="flex items-center gap-2">
           <Link href="/expenses/categories">
             <Button variant="outline" size="sm" className="text-xs h-9 cursor-pointer rounded-md font-medium">
-              <FolderTree className="h-4 w-4 mr-1.5 text-[#5e2b9d]" />
+              <FolderTree className="h-4 w-4 mr-1.5 text-[#1868DB]" />
               Categories &amp; Budgets
             </Button>
           </Link>
           <Link href="/expenses/new">
             <Button
               size="sm"
-              className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
+              className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-9 cursor-pointer rounded-md font-medium"
             >
               <Plus className="h-4 w-4 mr-1.5" />
               Record Expense
@@ -196,11 +196,11 @@ export function ExpensesClient({ initialExpenses, categories = [], propertyId }:
         </div>
 
         <div className="bg-white p-4 rounded-md border border-gray-200 shadow-2xs">
-          <div className="flex items-center gap-2 text-[#5e2b9d]">
+          <div className="flex items-center gap-2 text-[#1868DB]">
             <TrendingDown className="h-5 w-5" />
             <span className="text-xs font-medium text-gray-600">Average Expense</span>
           </div>
-          <p className="text-2xl font-medium text-[#5e2b9d] mt-2">
+          <p className="text-2xl font-medium text-[#1868DB] mt-2">
             {formatCurrency(expenses.length > 0 ? totalSpent / expenses.length : 0)}
           </p>
           <p className="text-[11px] text-gray-500 mt-0.5">Per recorded transaction</p>
@@ -218,7 +218,7 @@ export function ExpensesClient({ initialExpenses, categories = [], propertyId }:
               placeholder="Search expense, vendor, category..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+              className="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
             />
           </div>
 
@@ -290,7 +290,7 @@ export function ExpensesClient({ initialExpenses, categories = [], propertyId }:
         {/* Date Range Row */}
         <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-gray-100 text-xs text-gray-600">
           <div className="flex items-center gap-1.5 font-medium text-gray-700 shrink-0">
-            <Calendar className="h-3.5 w-3.5 text-[#5e2b9d]" />
+            <Calendar className="h-3.5 w-3.5 text-[#1868DB]" />
             <span>Date Range:</span>
           </div>
 
@@ -319,7 +319,7 @@ export function ExpensesClient({ initialExpenses, categories = [], propertyId }:
                 setStartDate('')
                 setEndDate('')
               }}
-              className="text-[11px] text-[#5e2b9d] hover:underline font-medium cursor-pointer ml-1"
+              className="text-[11px] text-[#1868DB] hover:underline font-medium cursor-pointer ml-1"
             >
               Reset dates
             </button>
@@ -333,7 +333,7 @@ export function ExpensesClient({ initialExpenses, categories = [], propertyId }:
 
       {filtered.length === 0 ? (
         <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto my-8 shadow-2xs">
-          <div className="w-12 h-12 bg-[#f7f2fd] text-[#5e2b9d] rounded-md flex items-center justify-center mx-auto mb-4">
+          <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <Receipt className="h-6 w-6" />
           </div>
           <h3 className="text-base font-medium text-gray-900 font-sora">No Expenses Recorded</h3>
@@ -342,7 +342,7 @@ export function ExpensesClient({ initialExpenses, categories = [], propertyId }:
           </p>
           <div className="mt-6">
             <Link href="/expenses/new">
-              <Button size="sm" className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white font-medium cursor-pointer rounded-md">
+              <Button size="sm" className="bg-[#1868DB] hover:bg-[#1355B5] text-white font-medium cursor-pointer rounded-md">
                 <Plus className="h-4 w-4 mr-1.5" />
                 Record First Expense
               </Button>

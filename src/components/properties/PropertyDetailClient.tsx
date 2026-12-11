@@ -164,13 +164,13 @@ export default function PropertyDetailClient({
 
         <div className="flex items-center gap-2">
           <Link href={`/properties/${property.id}/edit`}>
-            <Button variant="outline" size="sm" className="text-xs h-8 rounded-md cursor-pointer border-[#dfcef6] text-[#5e2b9d] hover:bg-[#f7f2fd]">
+            <Button variant="outline" size="sm" className="text-xs h-8 rounded-md cursor-pointer border-[#BFDBFE] text-[#1868DB] hover:bg-[#EFF6FF]">
               <Edit className="h-3.5 w-3.5 mr-1.5" />
               Edit Property
             </Button>
           </Link>
           <Link href="/rooms/new">
-            <Button size="sm" className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-8 rounded-md cursor-pointer">
+            <Button size="sm" className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-8 rounded-md cursor-pointer">
               <Plus className="h-3.5 w-3.5 mr-1.5" />
               Add Room
             </Button>
@@ -197,7 +197,7 @@ export default function PropertyDetailClient({
               onClick={() => setActiveTab(tab.id as any)}
               className={`flex items-center gap-2 px-3.5 py-2.5 text-xs font-medium border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
                 isActive
-                  ? 'border-[#5e2b9d] text-[#5e2b9d]'
+                  ? 'border-[#1868DB] text-[#1868DB]'
                   : 'border-transparent text-gray-500 hover:text-gray-700'
               }`}
             >
@@ -249,7 +249,7 @@ export default function PropertyDetailClient({
             <Card className="border-gray-200 rounded-md">
               <CardHeader className="pb-3 border-b border-gray-100">
                 <CardTitle className="text-xs font-medium text-gray-900 flex items-center gap-2">
-                  <MapPin className="h-4 w-4 text-[#5e2b9d]" />
+                  <MapPin className="h-4 w-4 text-[#1868DB]" />
                   Address &amp; Contact Details
                 </CardTitle>
               </CardHeader>
@@ -284,7 +284,7 @@ export default function PropertyDetailClient({
             <Card className="border-gray-200 rounded-md">
               <CardHeader className="pb-3 border-b border-gray-100">
                 <CardTitle className="text-xs font-medium text-gray-900 flex items-center gap-2">
-                  <Clock className="h-4 w-4 text-[#5e2b9d]" />
+                  <Clock className="h-4 w-4 text-[#1868DB]" />
                   Operations &amp; Policies
                 </CardTitle>
               </CardHeader>
@@ -330,7 +330,7 @@ export default function PropertyDetailClient({
             <Button
               size="sm"
               onClick={() => setShowAddBuilding(!showAddBuilding)}
-              className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-8 rounded-md cursor-pointer"
+              className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-8 rounded-md cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5 mr-1.5" />
               {showAddBuilding ? 'Close Form' : 'Add Building'}
@@ -338,7 +338,7 @@ export default function PropertyDetailClient({
           </div>
 
           {showAddBuilding && (
-            <Card className="border-[#dfcef6] bg-[#f7f2fd]/40 rounded-md p-4">
+            <Card className="border-[#BFDBFE] bg-[#EFF6FF]/40 rounded-md p-4">
               <form onSubmit={handleAddBuilding} className="flex flex-col sm:flex-row gap-3 items-end">
                 <div className="flex-1">
                   <label className="block text-xs font-medium text-gray-700 mb-1">Building Name *</label>
@@ -347,7 +347,7 @@ export default function PropertyDetailClient({
                     value={newBuildingName}
                     onChange={(e) => setNewBuildingName(e.target.value)}
                     placeholder="e.g. Tower A, East Wing, Heritage Block"
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                     required
                   />
                 </div>
@@ -358,10 +358,10 @@ export default function PropertyDetailClient({
                     value={newBuildingCode}
                     onChange={(e) => setNewBuildingCode(e.target.value)}
                     placeholder="e.g. BLD-A"
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
-                <Button type="submit" size="sm" className="bg-[#5e2b9d] text-white text-xs h-8 rounded-md cursor-pointer">
+                <Button type="submit" size="sm" className="bg-[#1868DB] text-white text-xs h-8 rounded-md cursor-pointer">
                   Save Building
                 </Button>
               </form>
@@ -406,7 +406,7 @@ export default function PropertyDetailClient({
             <Button
               size="sm"
               onClick={() => setShowAddFloor(!showAddFloor)}
-              className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-8 rounded-md cursor-pointer"
+              className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-8 rounded-md cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5 mr-1.5" />
               {showAddFloor ? 'Close Form' : 'Add Floor'}
@@ -414,7 +414,7 @@ export default function PropertyDetailClient({
           </div>
 
           {showAddFloor && (
-            <Card className="border-[#dfcef6] bg-[#f7f2fd]/40 rounded-md p-4">
+            <Card className="border-[#BFDBFE] bg-[#EFF6FF]/40 rounded-md p-4">
               <form onSubmit={handleAddFloor} className="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
                 <div>
                   <label className="block text-xs font-medium text-gray-700 mb-1">Floor Number *</label>
@@ -423,7 +423,7 @@ export default function PropertyDetailClient({
                     value={newFloorNumber}
                     onChange={(e) => setNewFloorNumber(e.target.value === '' ? '' : Number(e.target.value))}
                     placeholder="e.g. 1"
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                     required
                   />
                 </div>
@@ -434,7 +434,7 @@ export default function PropertyDetailClient({
                     value={newFloorName}
                     onChange={(e) => setNewFloorName(e.target.value)}
                     placeholder={newFloorNumber ? `e.g. Floor ${newFloorNumber}` : 'e.g. Floor 1'}
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#5e2b9d]"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1868DB]"
                   />
                 </div>
                 <div>
@@ -450,7 +450,7 @@ export default function PropertyDetailClient({
                     addNewLabel="Add Building Block"
                   />
                 </div>
-                <Button type="submit" size="sm" className="bg-[#5e2b9d] text-white text-xs h-8 rounded-md cursor-pointer">
+                <Button type="submit" size="sm" className="bg-[#1868DB] text-white text-xs h-8 rounded-md cursor-pointer">
                   Save Floor
                 </Button>
               </form>
@@ -489,7 +489,7 @@ export default function PropertyDetailClient({
               <p className="text-xs text-gray-500">All room units registered under {property.name}.</p>
             </div>
             <Link href="/rooms/new">
-              <Button size="sm" className="bg-[#5e2b9d] hover:bg-[#4d2282] text-white text-xs h-8 rounded-md cursor-pointer">
+              <Button size="sm" className="bg-[#1868DB] hover:bg-[#1355B5] text-white text-xs h-8 rounded-md cursor-pointer">
                 <Plus className="h-3.5 w-3.5 mr-1.5" />
                 Add Room
               </Button>
@@ -498,7 +498,7 @@ export default function PropertyDetailClient({
 
           <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
             {rooms.map((r: any) => (
-              <Card key={r.id} className="border-gray-200 rounded-md shadow-2xs hover:border-[#dfcef6] transition-all">
+              <Card key={r.id} className="border-gray-200 rounded-md shadow-2xs hover:border-[#BFDBFE] transition-all">
                 <CardContent className="p-3 text-center">
                   <div className="text-sm font-medium text-gray-900">{r.room_number}</div>
                   <div className="text-[10px] text-gray-400 mt-0.5 truncate">{r.room_type_name || 'Standard'}</div>
@@ -527,14 +527,14 @@ export default function PropertyDetailClient({
                 onClick={() => handleToggleFacility(fac.id, !!fac.is_available)}
                 className={`border rounded-md cursor-pointer transition-all ${
                   fac.is_available
-                    ? 'border-[#dfcef6] bg-[#f7f2fd]/40 shadow-xs'
+                    ? 'border-[#BFDBFE] bg-[#EFF6FF]/40 shadow-xs'
                     : 'border-gray-200 opacity-60 hover:opacity-100'
                 }`}
               >
                 <CardContent className="p-3.5 flex items-start justify-between gap-3">
                   <div className="space-y-1">
                     <div className="text-xs font-medium text-gray-900 flex items-center gap-1.5">
-                      <Sparkles className="h-3.5 w-3.5 text-[#5e2b9d]" />
+                      <Sparkles className="h-3.5 w-3.5 text-[#1868DB]" />
                       {fac.name}
                     </div>
                     {fac.description && (
@@ -560,7 +560,7 @@ export default function PropertyDetailClient({
           <Card className="border-gray-200 rounded-md">
             <CardHeader className="pb-3 border-b border-gray-100">
               <CardTitle className="text-xs font-medium text-gray-900 flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-[#5e2b9d]" />
+                <ShieldCheck className="h-4 w-4 text-[#1868DB]" />
                 Tax Registration &amp; Billing Prefixes
               </CardTitle>
             </CardHeader>

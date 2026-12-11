@@ -75,9 +75,9 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
 
   // Room status data formatted for the donut chart
   const occupancyChartData = [
-    { name: 'Occupied', value: stats.occupiedRooms, color: '#5e2b9d' },
+    { name: 'Occupied', value: stats.occupiedRooms, color: '#1868DB' },
     { name: 'Available', value: stats.availableRooms, color: '#10b981' },
-    { name: 'Reserved', value: stats.reservedRooms, color: '#7e3ec2' },
+    { name: 'Reserved', value: stats.reservedRooms, color: '#2E7CF0' },
     { name: 'Dirty / Cleaning', value: stats.dirtyRooms + stats.cleaningRooms, color: '#f59e0b' },
     { name: 'Maintenance', value: stats.maintenanceRooms + stats.outOfOrderRooms, color: '#ef4444' },
   ]
@@ -149,17 +149,17 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         <div className={`p-3 rounded-md border flex items-center justify-between text-xs ${
           stats.nightAuditCompleted
             ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-            : 'bg-purple-50 border-purple-200 text-purple-900'
+            : 'bg-[#EFF6FF] border-[#BFDBFE] text-[#0E4392]'
         }`}>
           <div className="flex items-center gap-2.5">
-            <Moon className="h-4 w-4 shrink-0 text-[#5e2b9d]" />
+            <Moon className="h-4 w-4 shrink-0 text-[#1868DB]" />
             <div>
               <span className="font-semibold">Night Audit:</span>{' '}
               <span>{stats.nightAuditCompleted ? 'Today’s closing completed' : 'Daily night closing pending'}</span>
             </div>
           </div>
           <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${
-            stats.nightAuditCompleted ? 'bg-emerald-100 text-emerald-800' : 'bg-purple-100 text-[#5e2b9d]'
+            stats.nightAuditCompleted ? 'bg-emerald-100 text-emerald-800' : 'bg-[#DBEAFE] text-[#1868DB]'
           }`}>
             {stats.nightAuditCompleted ? 'Balanced' : 'Pending'}
           </span>
@@ -180,8 +180,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             title="Walk-in Guests"
             value={stats.walkInGuests}
             icon={DoorOpen}
-            iconColor="text-indigo-600"
-            iconBg="bg-indigo-50"
+            tone="primary"
             href="/front-desk"
             subtitle="Today's direct arrivals"
           />
@@ -189,8 +188,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             title="Foreign Arrivals"
             value={stats.foreignGuestArrivals}
             icon={Globe}
-            iconColor="text-blue-600"
-            iconBg="bg-blue-50"
+            tone="sky"
             href="/front-desk"
             subtitle="Require Form III"
           />
@@ -198,8 +196,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             title="Form III Pending"
             value={stats.formIIIPending}
             icon={AlertTriangle}
-            iconColor={stats.formIIIPending > 0 ? "text-amber-600" : "text-gray-400"}
-            iconBg={stats.formIIIPending > 0 ? "bg-amber-50" : "bg-gray-100"}
+            tone={stats.formIIIPending > 0 ? "amber" : "slate"}
             href="/front-desk"
             subtitle="Due within 24h"
           />
@@ -207,8 +204,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             title="Form III Submitted"
             value={stats.formIIISubmitted}
             icon={FileCheck}
-            iconColor="text-emerald-600"
-            iconBg="bg-emerald-50"
+            tone="emerald"
             href="/front-desk"
             subtitle="Reported to portal"
           />
@@ -216,8 +212,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             title="Pending Cleaning"
             value={stats.pendingRoomCleaning}
             icon={Clock}
-            iconColor="text-orange-600"
-            iconBg="bg-orange-50"
+            tone="orange"
             href="/housekeeping"
             subtitle="Dirty & cleaning rooms"
           />
@@ -225,8 +220,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             title="Room Maintenance"
             value={stats.roomMaintenance}
             icon={Wrench}
-            iconColor="text-rose-600"
-            iconBg="bg-rose-50"
+            tone="rose"
             href="/maintenance"
             subtitle="Out of order / repairs"
           />
@@ -239,7 +233,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           <h2 className="text-xs font-medium uppercase tracking-wider text-gray-500">
             Payment Modes &amp; GST Reconciliation
           </h2>
-          <Link href="/billing" className="text-xs font-medium text-[#5e2b9d] hover:text-[#4d2282]">
+          <Link href="/billing" className="text-xs font-medium text-[#1868DB] hover:text-[#1355B5]">
             Detailed Ledger &rarr;
           </Link>
         </div>
@@ -249,8 +243,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             title="Cash Collection"
             value={formatCurrency(stats.cashCollection)}
             icon={Wallet}
-            iconColor="text-emerald-600"
-            iconBg="bg-emerald-50"
+            tone="emerald"
             href="/billing/payments?method=cash"
             subtitle="Front-desk drawer"
           />
@@ -258,8 +251,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             title="UPI Collection"
             value={formatCurrency(stats.upiCollection)}
             icon={QrCode}
-            iconColor="text-[#5e2b9d]"
-            iconBg="bg-[#f7f2fd]"
+            tone="primary"
             href="/billing/payments?method=upi"
             subtitle="PhonePe, GPay, Paytm"
           />
@@ -267,8 +259,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             title="Card Collection"
             value={formatCurrency(stats.cardCollection)}
             icon={CreditCard}
-            iconColor="text-blue-600"
-            iconBg="bg-blue-50"
+            tone="sky"
             href="/billing/payments?method=card"
             subtitle="POS swipe machines"
           />
@@ -276,8 +267,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             title="Credit / Pay Later"
             value={formatCurrency(stats.payLaterBalance)}
             icon={Landmark}
-            iconColor="text-rose-600"
-            iconBg="bg-rose-50"
+            tone="rose"
             href="/billing?filter=pending"
             subtitle="Outstanding receivables"
           />
@@ -285,8 +275,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             title="GST Revenue"
             value={formatCurrency(stats.gstRevenue)}
             icon={FileText}
-            iconColor="text-teal-600"
-            iconBg="bg-teal-50"
+            tone="teal"
             href="/billing/invoices"
             subtitle={`CGST: ${formatCurrency(stats.cgstCollected)} | SGST: ${formatCurrency(stats.sgstCollected)}`}
           />
@@ -299,7 +288,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           <h2 className="text-xs font-medium uppercase tracking-wider text-gray-500">
             Reservation Metrics
           </h2>
-          <Link href="/reservations" className="text-xs font-medium text-[#5e2b9d] hover:text-[#4d2282]">
+          <Link href="/reservations" className="text-xs font-medium text-[#1868DB] hover:text-[#1355B5]">
             View All Reservations &rarr;
           </Link>
         </div>
@@ -309,48 +298,42 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             title="Total Reservations"
             value={stats.totalReservations}
             icon={Calendar}
-            iconColor="text-[#5e2b9d]"
-            iconBg="bg-[#f7f2fd]"
+            tone="primary"
             href="/reservations"
           />
           <StatCard
             title="Today's Check-ins"
             value={stats.todayCheckIns}
             icon={DoorOpen}
-            iconColor="text-emerald-600"
-            iconBg="bg-emerald-50"
+            tone="emerald"
             href="/front-desk"
           />
           <StatCard
             title="Today's Check-outs"
             value={stats.todayCheckOuts}
             icon={DoorClosed}
-            iconColor="text-[#7e3ec2]"
-            iconBg="bg-[#f7f2fd]"
+            tone="cyan"
             href="/front-desk"
           />
           <StatCard
             title="Upcoming Bookings"
             value={stats.upcomingReservations}
             icon={Clock}
-            iconColor="text-amber-600"
-            iconBg="bg-amber-50"
+            tone="amber"
             href="/reservations?filter=upcoming"
           />
           <StatCard
             title="Pending Approval"
             value={stats.pendingReservations}
             icon={AlertCircle}
-            iconColor="text-orange-600"
-            iconBg="bg-orange-50"
+            tone="orange"
             href="/reservations?status=pending"
           />
           <StatCard
             title="Cancelled"
             value={stats.cancelledReservations}
             icon={XCircle}
-            iconColor="text-rose-600"
-            iconBg="bg-rose-50"
+            tone="rose"
             href="/reservations?status=cancelled"
           />
         </div>
@@ -362,7 +345,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           <h2 className="text-xs font-medium uppercase tracking-wider text-gray-500">
             Room Inventory Status
           </h2>
-          <Link href="/rooms" className="text-xs font-medium text-[#5e2b9d] hover:text-[#4d2282]">
+          <Link href="/rooms" className="text-xs font-medium text-[#1868DB] hover:text-[#1355B5]">
             Room Management &rarr;
           </Link>
         </div>
@@ -372,64 +355,56 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             title="Total Rooms"
             value={stats.totalRooms}
             icon={BedDouble}
-            iconColor="text-gray-700"
-            iconBg="bg-gray-100"
+            tone="slate"
             href="/rooms"
           />
           <StatCard
             title="Available"
             value={stats.availableRooms}
             icon={CheckSquare}
-            iconColor="text-emerald-600"
-            iconBg="bg-emerald-50"
+            tone="emerald"
             href="/rooms?status=available"
           />
           <StatCard
             title="Occupied"
             value={stats.occupiedRooms}
             icon={Users}
-            iconColor="text-[#5e2b9d]"
-            iconBg="bg-[#f7f2fd]"
+            tone="primary"
             href="/rooms?status=occupied"
           />
           <StatCard
             title="Reserved"
             value={stats.reservedRooms}
             icon={Hotel}
-            iconColor="text-[#7e3ec2]"
-            iconBg="bg-[#f7f2fd]"
+            tone="violet"
             href="/rooms?status=reserved"
           />
           <StatCard
             title="Dirty"
             value={stats.dirtyRooms}
             icon={AlertTriangle}
-            iconColor="text-amber-600"
-            iconBg="bg-amber-50"
+            tone="amber"
             href="/housekeeping?status=pending"
           />
           <StatCard
             title="Cleaning"
             value={stats.cleaningRooms}
             icon={Clock}
-            iconColor="text-cyan-600"
-            iconBg="bg-cyan-50"
+            tone="cyan"
             href="/housekeeping?status=in_progress"
           />
           <StatCard
             title="Maintenance"
             value={stats.maintenanceRooms}
             icon={Wrench}
-            iconColor="text-orange-600"
-            iconBg="bg-orange-50"
+            tone="orange"
             href="/maintenance"
           />
           <StatCard
             title="Out of Order"
             value={stats.outOfOrderRooms}
             icon={XCircle}
-            iconColor="text-rose-600"
-            iconBg="bg-rose-50"
+            tone="rose"
             href="/rooms?status=out_of_order"
           />
         </div>
@@ -441,7 +416,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           <h2 className="text-xs font-medium uppercase tracking-wider text-gray-500">
             Financial Ledger &amp; Revenue
           </h2>
-          <Link href="/billing" className="text-xs font-medium text-[#5e2b9d] hover:text-[#4d2282]">
+          <Link href="/billing" className="text-xs font-medium text-[#1868DB] hover:text-[#1355B5]">
             Billing &amp; Payments &rarr;
           </Link>
         </div>
@@ -451,48 +426,42 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             title="Today's Revenue"
             value={formatCurrency(stats.todayRevenue)}
             icon={DollarSign}
-            iconColor="text-emerald-600"
-            iconBg="bg-emerald-50"
+            tone="emerald"
             href="/billing/payments"
           />
           <StatCard
             title="Monthly Revenue"
             value={formatCurrency(stats.monthlyRevenue)}
             icon={TrendingUp}
-            iconColor="text-[#5e2b9d]"
-            iconBg="bg-[#f7f2fd]"
+            tone="primary"
             href="/reports/revenue"
           />
           <StatCard
             title="Payments Received"
             value={formatCurrency(stats.totalPaymentsReceived)}
             icon={CreditCard}
-            iconColor="text-[#7e3ec2]"
-            iconBg="bg-[#f7f2fd]"
+            tone="teal"
             href="/billing/payments"
           />
           <StatCard
             title="Pending Payments"
             value={formatCurrency(stats.pendingPayments)}
             icon={Clock}
-            iconColor="text-amber-600"
-            iconBg="bg-amber-50"
+            tone="amber"
             href="/billing?filter=pending"
           />
           <StatCard
             title="Outstanding Balances"
             value={formatCurrency(stats.outstandingBalance)}
             icon={AlertCircle}
-            iconColor="text-rose-600"
-            iconBg="bg-rose-50"
+            tone="rose"
             href="/billing?filter=unpaid"
           />
           <StatCard
             title="Today's Expenses"
             value={formatCurrency(stats.todayExpenses)}
             icon={Receipt}
-            iconColor="text-gray-600"
-            iconBg="bg-gray-100"
+            tone="slate"
             href="/expenses"
           />
         </div>
@@ -507,7 +476,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
               <h3 className="text-sm font-semibold text-gray-900">Revenue &amp; Expense Velocity</h3>
               <p className="text-xs text-gray-500 mt-0.5">Daily cash flow trends for past 30 days</p>
             </div>
-            <Link href="/reports/revenue" className="text-xs font-medium text-[#5e2b9d] hover:text-[#4d2282]">
+            <Link href="/reports/revenue" className="text-xs font-medium text-[#1868DB] hover:text-[#1355B5]">
               Detailed Report
             </Link>
           </div>
@@ -519,7 +488,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           <div>
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-sm font-medium text-gray-900">Occupancy Distribution</h3>
-              <span className="text-xs px-2 py-0.5 font-medium bg-[#f7f2fd] text-[#5e2b9d] rounded-md border border-[#dfcef6]">
+              <span className="text-xs px-2 py-0.5 font-medium bg-[#EFF6FF] text-[#1868DB] rounded-md border border-[#BFDBFE]">
                 {stats.totalRooms > 0
                   ? `${Math.round((stats.occupiedRooms / stats.totalRooms) * 100)}% Occupied`
                   : '0% Occupancy'}
@@ -557,7 +526,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         <div className="bg-white border border-gray-200 rounded-md p-5 shadow-sm flex flex-col">
           <div className="flex items-center justify-between mb-3">
             <h3 className="text-sm font-medium text-gray-900">Room Type Performance</h3>
-            <Link href="/rooms" className="text-xs font-medium text-[#5e2b9d] hover:text-[#4d2282]">
+            <Link href="/rooms" className="text-xs font-medium text-[#1868DB] hover:text-[#1355B5]">
               Manage
             </Link>
           </div>
@@ -576,7 +545,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
                     <p className="text-xs font-medium text-gray-900">{formatCurrency(rt.revenue)}</p>
                     <div className="w-16 bg-gray-100 rounded-md h-1.5 mt-1 overflow-hidden">
                       <div
-                        className="bg-[#5e2b9d] h-1.5 rounded-md"
+                        className="bg-[#1868DB] h-1.5 rounded-md"
                         style={{ width: `${Math.min(100, rt.occupancyRate)}%` }}
                       />
                     </div>
@@ -602,7 +571,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
               Today&apos;s Arrivals ({arrivals.length})
             </h3>
           </div>
-          <Link href="/front-desk" className="text-xs font-medium text-[#5e2b9d] hover:text-[#4d2282]">
+          <Link href="/front-desk" className="text-xs font-medium text-[#1868DB] hover:text-[#1355B5]">
             Front Desk View All &rarr;
           </Link>
         </div>
@@ -618,7 +587,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
               Today&apos;s Departures ({departures.length})
             </h3>
           </div>
-          <Link href="/front-desk" className="text-xs font-medium text-[#5e2b9d] hover:text-[#4d2282]">
+          <Link href="/front-desk" className="text-xs font-medium text-[#1868DB] hover:text-[#1355B5]">
             Front Desk View All &rarr;
           </Link>
         </div>
@@ -629,12 +598,12 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
       <div className="bg-white border border-gray-200 rounded-md shadow-sm overflow-hidden">
         <div className="flex items-center justify-between p-4 sm:p-5 border-b border-gray-200 bg-white">
           <div className="flex items-center gap-2">
-            <Calendar className="h-4 w-4 text-[#5e2b9d]" />
+            <Calendar className="h-4 w-4 text-[#1868DB]" />
             <h3 className="text-sm font-medium text-gray-900">
               Recent Reservations
             </h3>
           </div>
-          <Link href="/reservations" className="text-xs font-medium text-[#5e2b9d] hover:text-[#4d2282]">
+          <Link href="/reservations" className="text-xs font-medium text-[#1868DB] hover:text-[#1355B5]">
             Reservations Ledger &rarr;
           </Link>
         </div>
@@ -647,7 +616,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         <div className="bg-white border border-gray-200 rounded-md p-5 shadow-sm">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-sm font-medium text-gray-900">Housekeeping &amp; Room Turnover</h3>
-            <Link href="/housekeeping" className="text-xs text-[#5e2b9d] hover:text-[#4d2282] font-medium">
+            <Link href="/housekeeping" className="text-xs text-[#1868DB] hover:text-[#1355B5] font-medium">
               Task Board &rarr;
             </Link>
           </div>

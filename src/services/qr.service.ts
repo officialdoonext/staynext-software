@@ -137,7 +137,7 @@ export async function generateRoomQRCode(
         width: 512,
         margin: 2,
         color: {
-          dark: '#5e2b9d',
+          dark: '#1868DB',
           light: '#ffffff',
         },
         errorCorrectionLevel: 'H',
@@ -146,7 +146,7 @@ export async function generateRoomQRCode(
         type: 'svg',
         margin: 2,
         color: {
-          dark: '#5e2b9d',
+          dark: '#1868DB',
           light: '#ffffff',
         },
         errorCorrectionLevel: 'H',
@@ -233,13 +233,13 @@ export async function bulkGenerateRoomQRCodes(
           QRCode.toDataURL(guestUrl, {
             width: 512,
             margin: 2,
-            color: { dark: '#5e2b9d', light: '#ffffff' },
+            color: { dark: '#1868DB', light: '#ffffff' },
             errorCorrectionLevel: 'H',
           }),
           QRCode.toString(guestUrl, {
             type: 'svg',
             margin: 2,
-            color: { dark: '#5e2b9d', light: '#ffffff' },
+            color: { dark: '#1868DB', light: '#ffffff' },
             errorCorrectionLevel: 'H',
           }),
         ])

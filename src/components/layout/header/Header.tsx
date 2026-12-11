@@ -65,7 +65,7 @@ export default function Header({
               "hidden md:flex items-center gap-1.5 px-2 py-1.5 text-xs font-medium rounded-md transition-colors focus:outline-none cursor-pointer border",
               sidebarOpen
                 ? "text-gray-500 hover:text-gray-900 hover:bg-gray-100 border-transparent"
-                : "text-[#5e2b9d] bg-[#f7f2fd] border-[#dfcef6] hover:bg-[#eee4fa]"
+                : "text-[#1868DB] bg-[#EFF6FF] border-[#BFDBFE] hover:bg-[#DBEAFE]"
             )}
             title={sidebarOpen ? "Collapse Sidebar to Icons" : "Expand Full Sidebar"}
             aria-label={sidebarOpen ? "Collapse Sidebar" : "Expand Sidebar"}
@@ -73,7 +73,7 @@ export default function Header({
             {sidebarOpen ? (
               <PanelLeftClose className="h-4 w-4" />
             ) : (
-              <PanelLeftOpen className="h-4 w-4 text-[#5e2b9d]" />
+              <PanelLeftOpen className="h-4 w-4 text-[#1868DB]" />
             )}
           </button>
 
@@ -129,7 +129,7 @@ export default function Header({
 
           {/* Date Indicator */}
           {/* <div className="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 text-xs text-gray-600 bg-gray-50 border border-gray-200 rounded-md">
-            <Calendar className="h-3.5 w-3.5 text-[#5e2b9d] shrink-0" />
+            <Calendar className="h-3.5 w-3.5 text-[#1868DB] shrink-0" />
             <span suppressHydrationWarning className="font-medium">{todayFormatted}</span>
           </div> */}
 

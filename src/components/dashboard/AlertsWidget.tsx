@@ -86,7 +86,7 @@ export default function AlertsWidget({ stats }: AlertsWidgetProps) {
             : alert.severity === 'warning'
             ? 'bg-amber-50 text-amber-700 border-amber-200'
             : alert.severity === 'info'
-            ? 'bg-[#f7f2fd] text-[#5e2b9d] border-[#dfcef6]'
+            ? 'bg-[#EFF6FF] text-[#1868DB] border-[#BFDBFE]'
             : 'bg-emerald-50 text-emerald-700 border-emerald-200'
 
         return (
@@ -100,7 +100,7 @@ export default function AlertsWidget({ stats }: AlertsWidgetProps) {
                 <Icon className="h-4 w-4 text-gray-600" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-medium text-gray-900 group-hover:text-[#5e2b9d] truncate">
+                <p className="text-xs font-medium text-gray-900 group-hover:text-[#1868DB] truncate">
                   {alert.title}
                 </p>
                 <p className="text-[11px] text-gray-500 truncate font-normal">{alert.description}</p>
@@ -111,7 +111,7 @@ export default function AlertsWidget({ stats }: AlertsWidgetProps) {
               <span className={`text-[11px] font-medium px-2 py-0.5 rounded-md border ${badgeColor}`}>
                 {alert.count}
               </span>
-              <ChevronRight className="h-4 w-4 text-gray-400 group-hover:text-[#5e2b9d]" />
+              <ChevronRight className="h-4 w-4 text-gray-400 group-hover:text-[#1868DB]" />
             </div>
           </Link>
         )
