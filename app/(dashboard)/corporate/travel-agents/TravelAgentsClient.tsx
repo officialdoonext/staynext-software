@@ -152,7 +152,7 @@ export function TravelAgentsClient({ initialAgents, propertyId }: TravelAgentsCl
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
               Travel Agents &amp; Booking Intermediaries
             </h1>
             <p className="text-xs text-gray-500 mt-0.5">
@@ -200,7 +200,7 @@ export function TravelAgentsClient({ initialAgents, propertyId }: TravelAgentsCl
           <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <Users className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-medium text-gray-900 font-sora">No Travel Agents Registered</h3>
+          <h3 className="text-base font-medium text-gray-900 font-sans">No Travel Agents Registered</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             Register independent travel advisors, tour operators, and destination management companies (DMCs).
           </p>
@@ -237,7 +237,7 @@ export function TravelAgentsClient({ initialAgents, propertyId }: TravelAgentsCl
                   </Button>
                 </div>
 
-                <h3 className="text-base font-medium text-gray-900 mt-2 font-sora">{agent.name}</h3>
+                <h3 className="text-base font-medium text-gray-900 mt-2 font-sans">{agent.name}</h3>
                 {agent.agencyName && (
                   <p className="text-xs text-gray-600 mt-0.5 font-medium">{agent.agencyName}</p>
                 )}
@@ -273,7 +273,7 @@ export function TravelAgentsClient({ initialAgents, propertyId }: TravelAgentsCl
       <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
         <DialogContent className="max-w-md rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Register Travel Agent</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Register Travel Agent</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Set up agency affiliation, accreditation numbers, and standard commission rate.
             </DialogDescription>
@@ -384,7 +384,7 @@ export function TravelAgentsClient({ initialAgents, propertyId }: TravelAgentsCl
       <Dialog open={!!deleteId} onOpenChange={(open) => !open && setDeleteId(null)}>
         <DialogContent className="max-w-sm rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Delete Travel Agent</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Delete Travel Agent</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Are you sure you want to delete this travel agent profile?
             </DialogDescription>

@@ -427,7 +427,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
               Menu Items &amp; Food Catalog
             </h1>
             <p className="text-xs text-gray-500 mt-0.5">
@@ -533,7 +533,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
           <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <UtensilsCrossed className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-medium text-gray-900 font-sora">No Dishes Found</h3>
+          <h3 className="text-base font-medium text-gray-900 font-sans">No Dishes Found</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             Add starters, main courses, desserts, and beverages to make them available on the POS and Guest QR app.
           </p>
@@ -607,7 +607,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
                   </Button>
                 </div>
 
-                <h3 className="text-sm font-medium text-gray-900 mt-2 font-sora">{item.name}</h3>
+                <h3 className="text-sm font-medium text-gray-900 mt-2 font-sans">{item.name}</h3>
                 <p className="text-xs text-gray-500 mt-1 line-clamp-2">
                   {item.description || 'Freshly prepared specialty dish'}
                 </p>
@@ -638,7 +638,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
       <Dialog open={isAddItemOpen} onOpenChange={setIsAddItemOpen}>
         <DialogContent className="max-w-md rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Add Menu Dish / Item</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Add Menu Dish / Item</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Provide dish name, category, price, and dietary attributes.
             </DialogDescription>
@@ -751,7 +751,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
       <Dialog open={isAddCatOpen} onOpenChange={setIsAddCatOpen}>
         <DialogContent className="max-w-sm rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">New Menu Category</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">New Menu Category</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               e.g. Starters, Main Course, Breads, Beverages, Desserts
             </DialogDescription>
@@ -797,7 +797,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
       <Dialog open={!!deleteId} onOpenChange={(open) => !open && setDeleteId(null)}>
         <DialogContent className="max-w-sm rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Delete Menu Item</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Delete Menu Item</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Are you sure you want to permanently delete this item from the restaurant catalog?
             </DialogDescription>
@@ -827,7 +827,7 @@ export function MenuClient({ initialItems, categories, propertyId, properties = 
       <Dialog open={isBulkOpen} onOpenChange={(open) => !open && setIsBulkOpen(false)}>
         <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora flex items-center gap-2">
+            <DialogTitle className="text-base font-medium font-sans flex items-center gap-2">
               <UploadCloud className="h-5 w-5 text-[#1868DB]" />
               Bulk Upload Menu Items
             </DialogTitle>

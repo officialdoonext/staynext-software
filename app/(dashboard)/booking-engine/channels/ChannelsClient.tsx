@@ -110,7 +110,7 @@ export function ChannelsClient() {
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
               Channel Manager &amp; 2-Way OTA Synchronization
             </h1>
             <p className="text-xs text-gray-500 mt-0.5">
@@ -139,7 +139,7 @@ export function ChannelsClient() {
             <div>
               <div className="flex items-start justify-between">
                 <div>
-                  <h3 className="text-base font-medium text-gray-900 font-sora">{ch.name}</h3>
+                  <h3 className="text-base font-medium text-gray-900 font-sans">{ch.name}</h3>
                   <Badge variant="outline" className="font-mono text-[10px] bg-gray-50 mt-1 rounded-sm">
                     {ch.code}
                   </Badge>
@@ -199,7 +199,7 @@ export function ChannelsClient() {
       <Dialog open={isConnectOpen} onOpenChange={setIsConnectOpen}>
         <DialogContent className="max-w-md rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Connect Distribution Partner</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Connect Distribution Partner</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Provide OTA partner details and API hotel ID / authentication credentials.
             </DialogDescription>

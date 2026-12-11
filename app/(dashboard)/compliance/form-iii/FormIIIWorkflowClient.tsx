@@ -134,7 +134,7 @@ export default function FormIIIWorkflowClient({
           </Link>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sora">
+              <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sans">
                 Form III 24-Hour Statutory Filing Console
               </h1>
               <Badge variant="outline" className="text-[10px] bg-purple-50 text-purple-700 border-purple-200">

@@ -130,7 +130,7 @@ export function SuppliersClient({ initialSuppliers, propertyId }: SuppliersClien
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
               Suppliers &amp; Procurement Vendors
             </h1>
             <p className="text-xs text-gray-500 mt-0.5">
@@ -167,7 +167,7 @@ export function SuppliersClient({ initialSuppliers, propertyId }: SuppliersClien
           <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <Building2 className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-medium text-gray-900 font-sora">No Vendors Registered</h3>
+          <h3 className="text-base font-medium text-gray-900 font-sans">No Vendors Registered</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             Add linen providers, food &amp; dairy distributors, toiletries suppliers, and engineering hardware contractors.
           </p>
@@ -204,7 +204,7 @@ export function SuppliersClient({ initialSuppliers, propertyId }: SuppliersClien
                   </Button>
                 </div>
 
-                <h3 className="text-base font-medium text-gray-900 mt-2 font-sora">{s.name}</h3>
+                <h3 className="text-base font-medium text-gray-900 mt-2 font-sans">{s.name}</h3>
                 {s.contactPerson && (
                   <p className="text-xs text-gray-600 mt-0.5">Contact: {s.contactPerson}</p>
                 )}
@@ -245,7 +245,7 @@ export function SuppliersClient({ initialSuppliers, propertyId }: SuppliersClien
       <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
         <DialogContent className="max-w-md rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Register Supply Partner</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Register Supply Partner</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Provide corporate details, contact email, GSTIN, and credit payment terms.
             </DialogDescription>
@@ -370,7 +370,7 @@ export function SuppliersClient({ initialSuppliers, propertyId }: SuppliersClien
       <Dialog open={!!deleteId} onOpenChange={(open) => !open && setDeleteId(null)}>
         <DialogContent className="max-w-sm rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Delete Vendor</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Delete Vendor</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Are you sure you want to delete this supplier profile?
             </DialogDescription>

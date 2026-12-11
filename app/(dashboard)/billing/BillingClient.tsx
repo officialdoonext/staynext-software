@@ -281,7 +281,7 @@ export function BillingClient({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-gray-200">
         <div>
-          <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+          <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
             Billing, Invoices &amp; Folios
           </h1>
           <p className="text-xs text-gray-500 mt-1">
@@ -460,7 +460,7 @@ export function BillingClient({
           <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <Receipt className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-medium text-gray-900 font-sora">No Folios Found</h3>
+          <h3 className="text-base font-medium text-gray-900 font-sans">No Folios Found</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             {searchTerm || statusFilter !== 'all'
               ? 'No guest folios match your current search criteria.'
@@ -574,7 +574,7 @@ export function BillingClient({
       <Dialog open={isViewOpen} onOpenChange={setIsViewOpen}>
         <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora flex items-center justify-between">
+            <DialogTitle className="text-base font-medium font-sans flex items-center justify-between">
               <span>Folio Statement: {selectedFolio?.folioNumber}</span>
               <Badge
                 variant={selectedFolio?.status === 'settled' ? 'success' : 'warning'}
@@ -710,7 +710,7 @@ export function BillingClient({
       <Dialog open={isAddChargeOpen} onOpenChange={setIsAddChargeOpen}>
         <DialogContent className="max-w-md rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Post Incidental Charge</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Post Incidental Charge</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Posting charge to folio {selectedFolio?.folioNumber} ({selectedFolio?.guestName})
             </DialogDescription>
@@ -820,7 +820,7 @@ export function BillingClient({
       <Dialog open={isPaymentOpen} onOpenChange={setIsPaymentOpen}>
         <DialogContent className="max-w-md rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Record Guest Payment</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Record Guest Payment</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Folio: {selectedFolio?.folioNumber} • Balance Due: {formatCurrency(selectedFolio?.balance || 0)}
             </DialogDescription>

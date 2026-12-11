@@ -120,7 +120,7 @@ export function TablesClient({ initialTables, propertyId }: TablesClientProps) {
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
               Dining Table Layout &amp; Floor Seating
             </h1>
             <p className="text-xs text-gray-500 mt-0.5">
@@ -170,7 +170,7 @@ export function TablesClient({ initialTables, propertyId }: TablesClientProps) {
           <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <LayoutGrid className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-medium text-gray-900 font-sora">No Tables in Layout</h3>
+          <h3 className="text-base font-medium text-gray-900 font-sans">No Tables in Layout</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             Add tables for Main Dining, Outdoor Patio, or Bar Lounge with seating capacities.
           </p>
@@ -214,7 +214,7 @@ export function TablesClient({ initialTables, propertyId }: TablesClientProps) {
                 </div>
 
                 <div className="my-2">
-                  <h3 className="text-lg font-medium text-gray-900 font-sora">{t.tableNumber}</h3>
+                  <h3 className="text-lg font-medium text-gray-900 font-sans">{t.tableNumber}</h3>
                   <div className="flex items-center justify-center gap-1 text-xs text-gray-500 mt-0.5">
                     <Users className="h-3.5 w-3.5" />
                     <span>{t.capacity} seats</span>
@@ -244,7 +244,7 @@ export function TablesClient({ initialTables, propertyId }: TablesClientProps) {
       <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
         <DialogContent className="max-w-md rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Add Dining Table</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Add Dining Table</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Define the table number, seating capacity, and restaurant section.
             </DialogDescription>
@@ -325,7 +325,7 @@ export function TablesClient({ initialTables, propertyId }: TablesClientProps) {
       <Dialog open={!!deleteId} onOpenChange={(open) => !open && setDeleteId(null)}>
         <DialogContent className="max-w-sm rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Delete Table</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Delete Table</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Are you sure you want to remove this table from the dining floor plan?
             </DialogDescription>

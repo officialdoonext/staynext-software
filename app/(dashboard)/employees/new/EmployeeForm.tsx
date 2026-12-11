@@ -87,7 +87,7 @@ export function EmployeeForm({ departments, propertyId }: EmployeeFormProps) {
             </Button>
           </Link>
           <div>
-            <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sans">
               Onboard New Staff Member
             </h1>
             <p className="text-xs text-gray-500">
@@ -100,7 +100,7 @@ export function EmployeeForm({ departments, propertyId }: EmployeeFormProps) {
       <form onSubmit={handleSubmit} className="space-y-6">
         <Card className="border-gray-200 shadow-2xs rounded-md">
           <CardHeader className="pb-3 border-b border-gray-100">
-            <CardTitle className="text-sm font-medium text-gray-900 flex items-center gap-2 font-sora">
+            <CardTitle className="text-sm font-medium text-gray-900 flex items-center gap-2 font-sans">
               <UserPlus className="h-4 w-4 text-[#1868DB]" />
               Staff Profile Details
             </CardTitle>

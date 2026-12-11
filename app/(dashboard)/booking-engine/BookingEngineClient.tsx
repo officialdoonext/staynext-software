@@ -74,7 +74,7 @@ export function BookingEngineClient({ property, channelsCount }: BookingEngineCl
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-gray-200">
         <div>
-          <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+          <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
             Booking Engine &amp; Channel Manager
           </h1>
           <p className="text-xs text-gray-500 mt-1">
@@ -112,7 +112,7 @@ export function BookingEngineClient({ property, channelsCount }: BookingEngineCl
         <CardHeader className="pb-3 border-b border-gray-100">
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle className="text-base font-medium font-sora text-gray-900">
+              <CardTitle className="text-base font-medium font-sans text-gray-900">
                 Embedded Direct Booking Engine
               </CardTitle>
               <p className="text-xs text-gray-500 mt-0.5">
@@ -161,7 +161,7 @@ export function BookingEngineClient({ property, channelsCount }: BookingEngineCl
       {/* Booking Policies Configuration */}
       <Card className="border-gray-200 shadow-2xs rounded-md">
         <CardHeader className="pb-3 border-b border-gray-100">
-          <CardTitle className="text-base font-medium font-sora text-gray-900 flex items-center gap-2">
+          <CardTitle className="text-base font-medium font-sans text-gray-900 flex items-center gap-2">
             <Sliders className="h-4 w-4 text-[#1868DB]" />
             Direct Booking Rules &amp; Policies
           </CardTitle>

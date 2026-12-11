@@ -125,7 +125,7 @@ export function SeasonalClient({ initialRates, propertyId }: SeasonalClientProps
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
               Seasonal Pricing Multipliers &amp; Surges
             </h1>
             <p className="text-xs text-gray-500 mt-0.5">
@@ -162,7 +162,7 @@ export function SeasonalClient({ initialRates, propertyId }: SeasonalClientProps
           <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <Calendar className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-medium text-gray-900 font-sora">No Seasonal Rates Configured</h3>
+          <h3 className="text-base font-medium text-gray-900 font-sans">No Seasonal Rates Configured</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             Configure dynamic seasonal rules like Festive New Year (1.40x) or Summer Holiday High-Demand (1.25x).
           </p>
@@ -202,7 +202,7 @@ export function SeasonalClient({ initialRates, propertyId }: SeasonalClientProps
                   </Button>
                 </div>
 
-                <h3 className="text-base font-medium text-gray-900 mt-2 font-sora">{r.name}</h3>
+                <h3 className="text-base font-medium text-gray-900 mt-2 font-sans">{r.name}</h3>
                 <p className="text-xs text-gray-500 mt-1">
                   {formatDate(r.startDate)} through {formatDate(r.endDate)}
                 </p>
@@ -232,7 +232,7 @@ export function SeasonalClient({ initialRates, propertyId }: SeasonalClientProps
       <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
         <DialogContent className="max-w-md rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Add Seasonal Surge Multiplier</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Add Seasonal Surge Multiplier</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Apply automated dynamic pricing multiplier across all room types for date periods.
             </DialogDescription>
@@ -315,7 +315,7 @@ export function SeasonalClient({ initialRates, propertyId }: SeasonalClientProps
       <Dialog open={!!deleteId} onOpenChange={(open) => !open && setDeleteId(null)}>
         <DialogContent className="max-w-sm rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Delete Seasonal Rate</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Delete Seasonal Rate</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Are you sure you want to remove this seasonal pricing surge?
             </DialogDescription>

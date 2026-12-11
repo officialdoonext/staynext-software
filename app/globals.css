@@ -1,32 +1,9 @@
-@font-face {
-  font-family: 'Sora';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url('/fonts/sora-300.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'Sora';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/sora-400.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'Sora';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('/fonts/sora-500.ttf') format('truetype');
-}
-
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Sora', var(--font-sora), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: 'Sora', var(--font-sora), serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
 
   /* Primary Brand Color: #1868DB */
   --color-primary: #1868DB;
@@ -71,18 +48,20 @@
   --primary-hover: #1355B5;
   --primary-light: #EFF6FF;
   --brand: #1868DB;
-  --font-sora: 'Sora', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, sans-serif;
 }
 
-/* 1. TYPOGRAPHY: Sora font family for each and every text */
+/* 1. TYPOGRAPHY: Jira / Atlassian UI system grotesque stack */
 *, *::before, *::after {
   box-sizing: border-box;
-  font-family: 'Sora', var(--font-sora), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  font-family: var(--font-ui) !important;
 }
 
 html, body {
-  font-family: 'Sora', var(--font-sora), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-family: var(--font-ui) !important;
   font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* 2. MAXIMUM FONT WEIGHT: Max 500 only across all headings, bold classes and elements */

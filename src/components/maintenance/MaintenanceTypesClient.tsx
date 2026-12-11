@@ -220,7 +220,7 @@ export default function MaintenanceTypesClient({
           </Link>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sora">
+              <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sans">
                 Maintenance Types
               </h1>
               <Badge variant="outline" className="text-[10px] bg-purple-50 text-[#1868DB] border-[#BFDBFE]">
@@ -274,7 +274,7 @@ export default function MaintenanceTypesClient({
       {showAddForm && (
         <Card className="border border-[#BFDBFE] bg-gradient-to-br from-white to-[#faf7fe] shadow-2xs rounded-md overflow-hidden">
           <CardHeader className="py-3 px-4 bg-[#EFF6FF]/60 border-b border-[#BFDBFE] flex flex-row items-center justify-between">
-            <CardTitle className="text-xs font-semibold text-[#1868DB] flex items-center gap-2 font-sora">
+            <CardTitle className="text-xs font-semibold text-[#1868DB] flex items-center gap-2 font-sans">
               <Wrench className="h-4 w-4 text-[#1868DB]" />
               Create Maintenance Type
             </CardTitle>
@@ -477,7 +477,7 @@ export default function MaintenanceTypesClient({
       ) : typesList.length === 0 ? (
         <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto shadow-2xs">
           <Wrench className="h-8 w-8 text-[#1868DB] mx-auto mb-3 opacity-60" />
-          <h3 className="text-sm font-semibold text-gray-900 font-sora">No Maintenance Types Found</h3>
+          <h3 className="text-sm font-semibold text-gray-900 font-sans">No Maintenance Types Found</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             {searchQuery
               ? `No types matched "${searchQuery}". Try a different keyword.`
@@ -514,7 +514,7 @@ export default function MaintenanceTypesClient({
                         <Wrench className="h-4 w-4" />
                       </div>
                       <div>
-                        <h3 className="text-xs font-semibold text-gray-900 line-clamp-1 font-sora">
+                        <h3 className="text-xs font-semibold text-gray-900 line-clamp-1 font-sans">
                           {type.name}
                         </h3>
                         <div className="flex items-center gap-2 text-[10px] text-gray-400 mt-0.5">

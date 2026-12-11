@@ -73,7 +73,7 @@ export function OccupancyReportClient({ data, propertyId }: OccupancyReportClien
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
               Room Occupancy &amp; Inventory Yield
             </h1>
             <p className="text-xs text-gray-500 mt-0.5">
@@ -128,7 +128,7 @@ export function OccupancyReportClient({ data, propertyId }: OccupancyReportClien
           <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <Building className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-medium text-gray-900 font-sora">No Room Types Defined</h3>
+          <h3 className="text-base font-medium text-gray-900 font-sans">No Room Types Defined</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             Configure room types (Deluxe, Suite, Standard) and rooms in Property Management to view yield metrics.
           </p>

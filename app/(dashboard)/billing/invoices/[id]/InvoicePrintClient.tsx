@@ -54,7 +54,7 @@ export function InvoicePrintClient({ invoice }: InvoicePrintClientProps) {
             </Button>
           </Link>
           <div>
-            <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sans">
               Tax Invoice {invoice.invoice_number}
             </h1>
             <p className="text-xs text-gray-500">Official GST Compliance Document</p>
@@ -78,7 +78,7 @@ export function InvoicePrintClient({ invoice }: InvoicePrintClientProps) {
         <div className="flex flex-col sm:flex-row justify-between items-start gap-6 border-b border-gray-200 pb-8">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-2xl font-bold tracking-tight text-[#1868DB] font-sora">
+              <span className="text-2xl font-bold tracking-tight text-[#1868DB] font-sans">
                 {property.name || 'StayNext Hotel & Suites'}
               </span>
             </div>

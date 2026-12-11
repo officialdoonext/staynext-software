@@ -176,7 +176,7 @@ export function ContractsClient({
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
               Corporate Rate Contracts &amp; Agreements
             </h1>
             <p className="text-xs text-gray-500 mt-0.5">
@@ -224,7 +224,7 @@ export function ContractsClient({
           <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <FileText className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-medium text-gray-900 font-sora">No Contracts Found</h3>
+          <h3 className="text-base font-medium text-gray-900 font-sans">No Contracts Found</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             Create negotiated master service agreements with fixed room discounts and breakfast inclusions.
           </p>
@@ -297,7 +297,7 @@ export function ContractsClient({
       <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
         <DialogContent className="max-w-md rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Issue Corporate Rate Agreement</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Issue Corporate Rate Agreement</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Contract negotiated room discounts and amenities for an enterprise partner.
             </DialogDescription>
@@ -407,7 +407,7 @@ export function ContractsClient({
       <Dialog open={!!deleteId} onOpenChange={(open) => !open && setDeleteId(null)}>
         <DialogContent className="max-w-sm rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Archive Contract</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Archive Contract</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Are you sure you want to archive this corporate contract?
             </DialogDescription>

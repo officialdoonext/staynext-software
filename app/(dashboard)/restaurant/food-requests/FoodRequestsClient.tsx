@@ -236,7 +236,7 @@ export function FoodRequestsClient({ initialRequests, propertyId, properties = [
           </Link>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+              <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
                 Food Requests &amp; In-Room Dining
               </h1>
               {placedCount > 0 && (
@@ -368,7 +368,7 @@ export function FoodRequestsClient({ initialRequests, propertyId, properties = [
       {filteredRequests.length === 0 ? (
         <div className="bg-white border border-gray-200 rounded-md p-12 text-center space-y-3">
           <UtensilsCrossed className="h-10 w-10 text-gray-300 mx-auto" />
-          <h3 className="text-sm font-semibold text-gray-900 font-sora">No Food Requests Found</h3>
+          <h3 className="text-sm font-semibold text-gray-900 font-sans">No Food Requests Found</h3>
           <p className="text-xs text-gray-500 max-w-sm mx-auto">
             {searchTerm || statusFilter !== 'all'
               ? 'No requests match the current filters. Try changing or clearing your search filter.'
@@ -590,7 +590,7 @@ export function FoodRequestsClient({ initialRequests, propertyId, properties = [
       <Dialog open={!!cancelModalOrder} onOpenChange={(open) => !open && setCancelModalOrder(null)}>
         <DialogContent className="max-w-sm rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Cancel Food Request</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Cancel Food Request</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Are you sure you want to cancel order #{cancelModalOrder?.orderNumber} for Room{' '}
               {cancelModalOrder?.roomNumber}?
@@ -625,7 +625,7 @@ export function FoodRequestsClient({ initialRequests, propertyId, properties = [
       <Dialog open={!!printOrder} onOpenChange={(open) => !open && setPrintOrder(null)}>
         <DialogContent className="max-w-sm rounded-md font-mono text-xs">
           <DialogHeader>
-            <DialogTitle className="text-sm font-bold font-sora text-center">
+            <DialogTitle className="text-sm font-bold font-sans text-center">
               KITCHEN ORDER TICKET (KOT)
             </DialogTitle>
           </DialogHeader>

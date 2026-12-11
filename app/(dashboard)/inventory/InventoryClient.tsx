@@ -245,7 +245,7 @@ export function InventoryClient({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-gray-200">
         <div>
-          <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+          <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
             Inventory &amp; Supplies Control
           </h1>
           <p className="text-xs text-gray-500 mt-1">
@@ -341,7 +341,7 @@ export function InventoryClient({
           <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <Boxes className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-medium text-gray-900 font-sora">No Items Found</h3>
+          <h3 className="text-base font-medium text-gray-900 font-sans">No Items Found</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             {searchTerm || lowStockOnly
               ? 'No items match your selected filters.'
@@ -443,7 +443,7 @@ export function InventoryClient({
       <Dialog open={isAddItemOpen} onOpenChange={setIsAddItemOpen}>
         <DialogContent className="max-w-md rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Add Inventory Item</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Add Inventory Item</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Register stock SKU, procurement cost, and minimum threshold.
             </DialogDescription>
@@ -582,7 +582,7 @@ export function InventoryClient({
       <Dialog open={!!adjustItem} onOpenChange={(open) => !open && setAdjustItem(null)}>
         <DialogContent className="max-w-md rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Adjust Stock Level</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Adjust Stock Level</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               {adjustItem?.name} ({adjustItem?.sku}) • Current Stock: {adjustItem?.currentStock} {adjustItem?.unit}
             </DialogDescription>
@@ -679,7 +679,7 @@ export function InventoryClient({
       <Dialog open={!!deleteId} onOpenChange={(open) => !open && setDeleteId(null)}>
         <DialogContent className="max-w-sm rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Delete Inventory Item</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Delete Inventory Item</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Are you sure you want to permanently delete this SKU item and its transaction history?
             </DialogDescription>

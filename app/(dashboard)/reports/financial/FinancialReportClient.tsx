@@ -61,7 +61,7 @@ export function FinancialReportClient({ pnl, propertyId }: FinancialReportClient
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
               Profit &amp; Loss (P&amp;L) Statement
             </h1>
             <p className="text-xs text-gray-500 mt-0.5">
@@ -123,7 +123,7 @@ export function FinancialReportClient({ pnl, propertyId }: FinancialReportClient
       {/* P&L Detailed Ledger Paper */}
       <div className="bg-white border border-gray-200 rounded-md p-6 sm:p-8 shadow-2xs space-y-6">
         <div>
-          <h2 className="text-sm font-medium text-[#1868DB] uppercase tracking-wider font-sora">
+          <h2 className="text-sm font-medium text-[#1868DB] uppercase tracking-wider font-sans">
             1. Operating Revenues (Top Line)
           </h2>
           <div className="mt-3 divide-y divide-gray-100 text-xs">
@@ -153,7 +153,7 @@ export function FinancialReportClient({ pnl, propertyId }: FinancialReportClient
         </div>
 
         <div>
-          <h2 className="text-sm font-medium text-rose-600 uppercase tracking-wider font-sora">
+          <h2 className="text-sm font-medium text-rose-600 uppercase tracking-wider font-sans">
             2. Operating Expenses &amp; Department Outlays
           </h2>
           <div className="mt-3 divide-y divide-gray-100 text-xs">
@@ -181,7 +181,7 @@ export function FinancialReportClient({ pnl, propertyId }: FinancialReportClient
         <div className="border-t border-gray-200 pt-4">
           <div className="flex justify-between items-center bg-[#EFF6FF] p-4 rounded-md">
             <div>
-              <h3 className="text-base font-medium text-[#1868DB] font-sora">
+              <h3 className="text-base font-medium text-[#1868DB] font-sans">
                 Net Operating Income (NOI)
               </h3>
               <p className="text-xs text-gray-500 mt-0.5">

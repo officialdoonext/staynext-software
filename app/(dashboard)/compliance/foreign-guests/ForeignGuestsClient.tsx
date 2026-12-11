@@ -91,7 +91,7 @@ export default function ForeignGuestsClient({ initialGuests }: ForeignGuestsClie
           </Link>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sora">
+              <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sans">
                 Foreign Guest Register (Form III / Rule 17)
               </h1>
               <Badge variant="purple" className="text-[10px]">Statutory Register</Badge>

@@ -16,7 +16,7 @@ export default async function RoomsFloorsPage() {
 
   if (!primaryProp) {
     return (
-      <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto my-8 font-sora">
+      <div className="bg-white rounded-md border border-gray-200 p-12 text-center max-w-lg mx-auto my-8 font-sans">
         <Building2 className="h-8 w-8 text-[#1868DB] mx-auto mb-3" />
         <h3 className="text-sm font-medium text-gray-900">No Hotel Properties Found</h3>
         <p className="text-xs text-gray-500 mt-1">Please register a property branch first.</p>

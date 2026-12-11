@@ -143,7 +143,7 @@ export function PromotionsClient({ initialPromotions, propertyId }: PromotionsCl
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
               Promotional Codes &amp; Coupons
             </h1>
             <p className="text-xs text-gray-500 mt-0.5">
@@ -180,7 +180,7 @@ export function PromotionsClient({ initialPromotions, propertyId }: PromotionsCl
           <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <Percent className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-medium text-gray-900 font-sora">No Active Promotions</h3>
+          <h3 className="text-base font-medium text-gray-900 font-sans">No Active Promotions</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             Create discount vouchers like SUMMER15 or EARLYBIRD for guests on your direct booking website.
           </p>
@@ -217,7 +217,7 @@ export function PromotionsClient({ initialPromotions, propertyId }: PromotionsCl
                   </Button>
                 </div>
 
-                <h3 className="text-base font-medium text-gray-900 mt-2 font-sora">{promo.name}</h3>
+                <h3 className="text-base font-medium text-gray-900 mt-2 font-sans">{promo.name}</h3>
                 <p className="text-lg font-medium text-emerald-600 mt-1 font-mono">
                   {promo.discountType === 'percentage'
                     ? `${promo.discountValue}% OFF`
@@ -255,7 +255,7 @@ export function PromotionsClient({ initialPromotions, propertyId }: PromotionsCl
       <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
         <DialogContent className="max-w-md rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Create Promotion Coupon</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Create Promotion Coupon</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Provide coupon voucher code, discount amount, and validity dates.
             </DialogDescription>
@@ -389,7 +389,7 @@ export function PromotionsClient({ initialPromotions, propertyId }: PromotionsCl
       <Dialog open={!!deleteId} onOpenChange={(open) => !open && setDeleteId(null)}>
         <DialogContent className="max-w-sm rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Delete Promo Code</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Delete Promo Code</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Are you sure you want to delete this promotional coupon?
             </DialogDescription>

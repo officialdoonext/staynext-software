@@ -433,7 +433,7 @@ export default function GuestPortalClient({
       </header>
 
       {/* 2. CATEGORY HORIZONTAL BAR (STREAMLINED: FOOD, HOUSEKEEPING, MAINTENANCE) */}
-      <nav className="bg-white border-b border-gray-200 px-3 py-2 flex items-center justify-around gap-2 sticky top-14 z-20 font-sora">
+      <nav className="bg-white border-b border-gray-200 px-3 py-2 flex items-center justify-around gap-2 sticky top-14 z-20 font-sans">
         {[
           { slug: 'food-beverage', label: 'Food & Dining', icon: Utensils },
           { slug: 'housekeeping', label: 'Housekeeping', icon: Sparkles },
@@ -484,7 +484,7 @@ export default function GuestPortalClient({
         {activeCategorySlug !== 'food-beverage' && (
           <div className="bg-white border border-[#BFDBFE] rounded-md p-3.5 shadow-2xs flex items-center justify-between gap-3">
             <div>
-              <h4 className="text-xs font-semibold text-gray-900 font-sora">
+              <h4 className="text-xs font-semibold text-gray-900 font-sans">
                 Need something custom?
               </h4>
               <p className="text-[11px] text-gray-500 mt-0.5">

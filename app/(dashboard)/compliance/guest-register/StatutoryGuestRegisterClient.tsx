@@ -96,7 +96,7 @@ export default function StatutoryGuestRegisterClient({ initialRecords }: Statuto
           </Link>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sora">
+              <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sans">
                 Statutory Police Guest Register
               </h1>
               <Badge variant="outline" className="text-[10px] bg-blue-50 text-blue-700 border-blue-200">

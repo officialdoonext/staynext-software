@@ -110,7 +110,7 @@ export function EmployeesClient({ initialEmployees, propertyId }: EmployeesClien
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-gray-200">
         <div>
-          <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+          <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
             Employee &amp; Staff Directory
           </h1>
           <p className="text-xs text-gray-500 mt-1">
@@ -189,7 +189,7 @@ export function EmployeesClient({ initialEmployees, propertyId }: EmployeesClien
           <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <Users className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-medium text-gray-900 font-sora">No Staff Members Found</h3>
+          <h3 className="text-base font-medium text-gray-900 font-sans">No Staff Members Found</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             {searchTerm
               ? 'No employees match your search query.'
@@ -266,7 +266,7 @@ export function EmployeesClient({ initialEmployees, propertyId }: EmployeesClien
       <Dialog open={!!deleteId} onOpenChange={(open) => !open && setDeleteId(null)}>
         <DialogContent className="max-w-sm rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Remove Staff Member</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Remove Staff Member</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Are you sure you want to remove this employee from your property directory?
             </DialogDescription>

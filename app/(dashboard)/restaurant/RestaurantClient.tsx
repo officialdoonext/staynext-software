@@ -218,7 +218,7 @@ export function RestaurantClient({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-gray-200">
         <div>
-          <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+          <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
             Restaurant POS &amp; F&amp;B Console
           </h1>
           <p className="text-xs text-gray-500 mt-1">
@@ -325,7 +325,7 @@ export function RestaurantClient({
           <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <UtensilsCrossed className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-medium text-gray-900 font-sora">No POS Orders Found</h3>
+          <h3 className="text-base font-medium text-gray-900 font-sans">No POS Orders Found</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             Create kitchen order tickets for dine-in tables, room service deliveries, or takeaways.
           </p>
@@ -445,7 +445,7 @@ export function RestaurantClient({
       <Dialog open={isNewOrderOpen} onOpenChange={setIsNewOrderOpen}>
         <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Create Kitchen Order Ticket (KOT)</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Create Kitchen Order Ticket (KOT)</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Select order destination and click items from the restaurant catalog to add to order.
             </DialogDescription>
@@ -633,7 +633,7 @@ export function RestaurantClient({
       <Dialog open={!!settleOrder} onOpenChange={(open) => !open && setSettleOrder(null)}>
         <DialogContent className="max-w-md rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Settle Restaurant Bill</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Settle Restaurant Bill</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Order #{settleOrder?.id.slice(0, 8).toUpperCase()} • Total Due: {formatCurrency(settleOrder?.totalAmount || 0)}
             </DialogDescription>

@@ -71,7 +71,7 @@ export default function ComplianceAuditLogsClient({ initialLogs }: ComplianceAud
           </Link>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sora">
+              <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sans">
                 DPDP Act 2023 / 2025 Privacy &amp; Access Audit Logs
               </h1>
               <Badge variant="outline" className="text-[10px] bg-emerald-50 text-emerald-700 border-emerald-200">

@@ -159,7 +159,7 @@ export function ExpenseForm({ categories: initialCategories, propertyId }: Expen
             </Button>
           </Link>
           <div>
-            <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sans">
               Record Operational Expense
             </h1>
             <p className="text-xs text-gray-500">
@@ -172,7 +172,7 @@ export function ExpenseForm({ categories: initialCategories, propertyId }: Expen
       <form onSubmit={handleSubmit} className="space-y-6">
         <Card className="border-gray-200 shadow-2xs rounded-md">
           <CardHeader className="pb-3 border-b border-gray-100">
-            <CardTitle className="text-sm font-medium text-gray-900 flex items-center gap-2 font-sora">
+            <CardTitle className="text-sm font-medium text-gray-900 flex items-center gap-2 font-sans">
               <Receipt className="h-4 w-4 text-[#1868DB]" />
               Expense Details
             </CardTitle>
@@ -342,7 +342,7 @@ export function ExpenseForm({ categories: initialCategories, propertyId }: Expen
       <Dialog open={isAddCategoryOpen} onOpenChange={setIsAddCategoryOpen}>
         <DialogContent className="max-w-md rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora flex items-center gap-2">
+            <DialogTitle className="text-base font-medium font-sans flex items-center gap-2">
               <FolderTree className="h-4 w-4 text-[#1868DB]" />
               Create Expense Category
             </DialogTitle>

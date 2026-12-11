@@ -77,7 +77,7 @@ export function RevenueReportClient({ payments, propertyId }: RevenueReportClien
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
               Gross Revenue &amp; Cashflow Audit
             </h1>
             <p className="text-xs text-gray-500 mt-0.5">
@@ -137,7 +137,7 @@ export function RevenueReportClient({ payments, propertyId }: RevenueReportClien
           <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <DollarSign className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-medium text-gray-900 font-sora">No Revenue Transactions</h3>
+          <h3 className="text-base font-medium text-gray-900 font-sans">No Revenue Transactions</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             Payment transactions will appear here as guests make advance deposits or settle their folio bills.
           </p>

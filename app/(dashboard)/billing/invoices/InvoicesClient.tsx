@@ -88,7 +88,7 @@ export function InvoicesClient({ initialInvoices, propertyId }: InvoicesClientPr
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
               Invoices &amp; Tax Documents
             </h1>
             <p className="text-xs text-gray-500 mt-0.5">
@@ -167,7 +167,7 @@ export function InvoicesClient({ initialInvoices, propertyId }: InvoicesClientPr
           <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <FileText className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-medium text-gray-900 font-sora">No Invoices Found</h3>
+          <h3 className="text-base font-medium text-gray-900 font-sans">No Invoices Found</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             {searchTerm || statusFilter !== 'all'
               ? 'No invoices match your selected search or filter.'

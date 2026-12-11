@@ -61,7 +61,7 @@ export function ReportsClient({ report, propertyId }: ReportsClientProps) {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-gray-200">
         <div>
-          <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+          <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
             Reports &amp; Business Intelligence
           </h1>
           <p className="text-xs text-gray-500 mt-1">
@@ -151,7 +151,7 @@ export function ReportsClient({ report, propertyId }: ReportsClientProps) {
 
       {/* Report Modules Navigation Grid */}
       <div className="pt-2">
-        <h2 className="text-sm font-medium text-gray-700 mb-3 font-sora">
+        <h2 className="text-sm font-medium text-gray-700 mb-3 font-sans">
           Dedicated Audit &amp; Performance Ledgers
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -163,7 +163,7 @@ export function ReportsClient({ report, propertyId }: ReportsClientProps) {
               <div className="w-10 h-10 rounded-md bg-[#EFF6FF] text-[#1868DB] flex items-center justify-center mb-3">
                 <Building className="h-5 w-5" />
               </div>
-              <h3 className="text-sm font-medium text-gray-900 group-hover:text-[#1868DB] flex items-center justify-between font-sora">
+              <h3 className="text-sm font-medium text-gray-900 group-hover:text-[#1868DB] flex items-center justify-between font-sans">
                 Occupancy Yield
                 <ArrowUpRight className="h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" />
               </h3>
@@ -182,7 +182,7 @@ export function ReportsClient({ report, propertyId }: ReportsClientProps) {
               <div className="w-10 h-10 rounded-md bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
                 <DollarSign className="h-5 w-5" />
               </div>
-              <h3 className="text-sm font-medium text-gray-900 group-hover:text-[#1868DB] flex items-center justify-between font-sora">
+              <h3 className="text-sm font-medium text-gray-900 group-hover:text-[#1868DB] flex items-center justify-between font-sans">
                 Revenue Ledger
                 <ArrowUpRight className="h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" />
               </h3>
@@ -201,7 +201,7 @@ export function ReportsClient({ report, propertyId }: ReportsClientProps) {
               <div className="w-10 h-10 rounded-md bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
                 <PieChart className="h-5 w-5" />
               </div>
-              <h3 className="text-sm font-medium text-gray-900 group-hover:text-[#1868DB] flex items-center justify-between font-sora">
+              <h3 className="text-sm font-medium text-gray-900 group-hover:text-[#1868DB] flex items-center justify-between font-sans">
                 Profit &amp; Loss (P&amp;L)
                 <ArrowUpRight className="h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" />
               </h3>
@@ -220,7 +220,7 @@ export function ReportsClient({ report, propertyId }: ReportsClientProps) {
               <div className="w-10 h-10 rounded-md bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
                 <Users className="h-5 w-5" />
               </div>
-              <h3 className="text-sm font-medium text-gray-900 group-hover:text-[#1868DB] flex items-center justify-between font-sora">
+              <h3 className="text-sm font-medium text-gray-900 group-hover:text-[#1868DB] flex items-center justify-between font-sans">
                 Guest Demographics
                 <ArrowUpRight className="h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" />
               </h3>

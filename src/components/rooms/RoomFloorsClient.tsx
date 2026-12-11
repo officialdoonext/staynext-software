@@ -196,7 +196,7 @@ export default function RoomFloorsClient({
   const totalRoomsCount = floors.reduce((acc, f) => acc + (f.total_rooms || 0), 0)
 
   return (
-    <div className="space-y-6 w-full pb-16 font-sora">
+    <div className="space-y-6 w-full pb-16 font-sans">
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-gray-200">
         <div className="flex items-center gap-3">
@@ -413,7 +413,7 @@ export default function RoomFloorsClient({
 
       {/* Add / Edit Modal */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-        <DialogContent className="sm:max-w-[440px] font-sora rounded-md">
+        <DialogContent className="sm:max-w-[440px] font-sans rounded-md">
           <DialogHeader>
             <DialogTitle className="text-base font-medium text-gray-900">
               {editingFloor ? 'Edit Floor Level' : 'Add Floor Level'}
@@ -496,7 +496,7 @@ export default function RoomFloorsClient({
 
       {/* Delete Confirmation Modal */}
       <Dialog open={!!deleteTarget} onOpenChange={(open) => !open && setDeleteTarget(null)}>
-        <DialogContent className="sm:max-w-[400px] font-sora rounded-md">
+        <DialogContent className="sm:max-w-[400px] font-sans rounded-md">
           <DialogHeader>
             <DialogTitle className="text-base font-medium text-gray-900">
               Delete Floor Level

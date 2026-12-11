@@ -160,7 +160,7 @@ export function CorporateClient({ initialAccounts, propertyId }: CorporateClient
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-gray-200">
         <div>
-          <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sora">
+          <h1 className="text-2xl font-medium tracking-tight text-gray-900 font-sans">
             Corporate Clients &amp; B2B Accounts
           </h1>
           <p className="text-xs text-gray-500 mt-1">
@@ -240,7 +240,7 @@ export function CorporateClient({ initialAccounts, propertyId }: CorporateClient
           <div className="w-12 h-12 bg-[#EFF6FF] text-[#1868DB] rounded-md flex items-center justify-center mx-auto mb-4">
             <Briefcase className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-medium text-gray-900 font-sora">No Corporate Accounts Found</h3>
+          <h3 className="text-base font-medium text-gray-900 font-sans">No Corporate Accounts Found</h3>
           <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
             {searchTerm
               ? 'No corporate clients match your search query.'
@@ -271,7 +271,7 @@ export function CorporateClient({ initialAccounts, propertyId }: CorporateClient
                       <Briefcase className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-medium text-gray-900 font-sora">{client.companyName}</h3>
+                      <h3 className="text-sm font-medium text-gray-900 font-sans">{client.companyName}</h3>
                       <p className="text-[11px] text-gray-400">
                         {client.contactPerson ? `${client.contactPerson} • ` : ''}
                         {client.email || 'No email registered'}
@@ -323,7 +323,7 @@ export function CorporateClient({ initialAccounts, propertyId }: CorporateClient
       <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
         <DialogContent className="max-w-md rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Add Corporate Client</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Add Corporate Client</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Establish contracted billing terms, corporate discounts, and credit caps.
             </DialogDescription>
@@ -448,7 +448,7 @@ export function CorporateClient({ initialAccounts, propertyId }: CorporateClient
       <Dialog open={!!deleteId} onOpenChange={(open) => !open && setDeleteId(null)}>
         <DialogContent className="max-w-sm rounded-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-medium font-sora">Delete Corporate Account</DialogTitle>
+            <DialogTitle className="text-base font-medium font-sans">Delete Corporate Account</DialogTitle>
             <DialogDescription className="text-xs text-gray-500">
               Are you sure you want to remove this corporate partner?
             </DialogDescription>

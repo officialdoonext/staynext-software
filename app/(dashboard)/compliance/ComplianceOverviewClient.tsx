@@ -42,7 +42,7 @@ export default function ComplianceOverviewClient({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-gray-200">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sora">
+            <h1 className="text-xl font-medium tracking-tight text-gray-900 font-sans">
               Indian Hospitality Regulatory &amp; Statutory Compliance
             </h1>
             <Badge variant="outline" className="text-[10px] bg-purple-50 text-purple-700 border-purple-200">
